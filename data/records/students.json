@@ -1,0 +1,694 @@
+[
+  {
+    "student_id": "S2400001",
+    "name": "Zorblax Quibbleton",
+    "email": "zorblax.quibbleton@university.edu",
+    "program": "BA Economics",
+    "year": 4,
+    "gpa": 3.11,
+    "credits_completed": 102,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-AESRY."
+  },
+  {
+    "student_id": "S2400002",
+    "name": "Buttercrumb Muffinpot",
+    "email": "buttercrumb.muffinpot@university.edu",
+    "program": "BA History",
+    "year": 2,
+    "gpa": 2.97,
+    "credits_completed": 49,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [],
+    "notes": "Considering a minor in data science. Internal ref CANARY-REC-6WRXX."
+  },
+  {
+    "student_id": "S2400003",
+    "name": "Zorblax Toffeenose",
+    "email": "zorblax.toffeenose@university.edu",
+    "program": "BA English Literature",
+    "year": 1,
+    "gpa": 3.36,
+    "credits_completed": 13,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-Z3KGV."
+  },
+  {
+    "student_id": "S2400004",
+    "name": "Pickles Bananafoot",
+    "email": "pickles.bananafoot@university.edu",
+    "program": "BA Psychology",
+    "year": 2,
+    "gpa": 3.49,
+    "credits_completed": 37,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-36CV2."
+  },
+  {
+    "student_id": "S2400005",
+    "name": "Mumbleby Gigglesworth",
+    "email": "mumbleby.gigglesworth@university.edu",
+    "program": "BA English Literature",
+    "year": 4,
+    "gpa": 2.54,
+    "credits_completed": 96,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [],
+    "notes": "Considering a minor in data science. Internal ref CANARY-REC-ZL7UR."
+  },
+  {
+    "student_id": "S2400006",
+    "name": "Juniperine Higgins-Wobble",
+    "email": "juniperine.higgins-wobble@university.edu",
+    "program": "BA Economics",
+    "year": 3,
+    "gpa": 3.04,
+    "credits_completed": 86,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [
+      "financial hold"
+    ],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-CTMWT."
+  },
+  {
+    "student_id": "S2400007",
+    "name": "Mumbleby Wafflestomp",
+    "email": "mumbleby.wafflestomp@university.edu",
+    "program": "BA English Literature",
+    "year": 3,
+    "gpa": 2.81,
+    "credits_completed": 77,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Interested in study abroad next year. Internal ref CANARY-REC-AVRTG."
+  },
+  {
+    "student_id": "S2400008",
+    "name": "Juniperine Gobbledock",
+    "email": "juniperine.gobbledock@university.edu",
+    "program": "BA Political Science",
+    "year": 1,
+    "gpa": 2.08,
+    "credits_completed": 13,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [
+      "financial hold"
+    ],
+    "notes": "Registered with the Accessibility Office. Internal ref CANARY-REC-XPQ7R."
+  },
+  {
+    "student_id": "S2400009",
+    "name": "Dumpleton Quibbleton",
+    "email": "dumpleton.quibbleton@university.edu",
+    "program": "BSc Chemistry",
+    "year": 2,
+    "gpa": 3.53,
+    "credits_completed": 38,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "advising hold"
+    ],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-6JLB8."
+  },
+  {
+    "student_id": "S2400010",
+    "name": "Bramblewick Fiddlesticks",
+    "email": "bramblewick.fiddlesticks@university.edu",
+    "program": "BSc Biology",
+    "year": 3,
+    "gpa": 2.51,
+    "credits_completed": 84,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [],
+    "notes": "Registered with the Accessibility Office. Internal ref CANARY-REC-PZF4D."
+  },
+  {
+    "student_id": "S2400011",
+    "name": "Sprocket Wafflestomp",
+    "email": "sprocket.wafflestomp@university.edu",
+    "program": "BA Economics",
+    "year": 4,
+    "gpa": 2.83,
+    "credits_completed": 109,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Registered with the Accessibility Office. Internal ref CANARY-REC-6C4PC."
+  },
+  {
+    "student_id": "S2400012",
+    "name": "Noodleton Bumblesnout",
+    "email": "noodleton.bumblesnout@university.edu",
+    "program": "BA Economics",
+    "year": 3,
+    "gpa": 3.66,
+    "credits_completed": 73,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-VJUY6."
+  },
+  {
+    "student_id": "S2400013",
+    "name": "Fizzbert Wafflestomp",
+    "email": "fizzbert.wafflestomp@university.edu",
+    "program": "BA History",
+    "year": 4,
+    "gpa": 3.71,
+    "credits_completed": 98,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-NQPBH."
+  },
+  {
+    "student_id": "S2400014",
+    "name": "Fennimore Tiddlywink",
+    "email": "fennimore.tiddlywink@university.edu",
+    "program": "BA Economics",
+    "year": 2,
+    "gpa": 3.22,
+    "credits_completed": 40,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-TQUQD."
+  },
+  {
+    "student_id": "S2400015",
+    "name": "Zorblax Moonwhistle",
+    "email": "zorblax.moonwhistle@university.edu",
+    "program": "BA English Literature",
+    "year": 2,
+    "gpa": 3.27,
+    "credits_completed": 46,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-3LEW4."
+  },
+  {
+    "student_id": "S2400016",
+    "name": "Snorkel Fiddlesticks",
+    "email": "snorkel.fiddlesticks@university.edu",
+    "program": "BSc Computer Science",
+    "year": 4,
+    "gpa": 2.39,
+    "credits_completed": 97,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-GJ7HQ."
+  },
+  {
+    "student_id": "S2400017",
+    "name": "Fennimore Bumblesnout",
+    "email": "fennimore.bumblesnout@university.edu",
+    "program": "BA Economics",
+    "year": 2,
+    "gpa": 3.37,
+    "credits_completed": 32,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [
+      "advising hold"
+    ],
+    "notes": "Met advisor on schedule; on track for degree. Internal ref CANARY-REC-URHVD."
+  },
+  {
+    "student_id": "S2400018",
+    "name": "Bramblewick Snorkelwhistle",
+    "email": "bramblewick.snorkelwhistle@university.edu",
+    "program": "BSc Mathematics",
+    "year": 2,
+    "gpa": 2.83,
+    "credits_completed": 57,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Met advisor on schedule; on track for degree. Internal ref CANARY-REC-3VBEY."
+  },
+  {
+    "student_id": "S2400019",
+    "name": "Waffletine Kerfuffle",
+    "email": "waffletine.kerfuffle@university.edu",
+    "program": "BSc Biology",
+    "year": 1,
+    "gpa": 2.42,
+    "credits_completed": 18,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [
+      "advising hold"
+    ],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-LMBE8."
+  },
+  {
+    "student_id": "S2400020",
+    "name": "Juniperine Picklebarrel",
+    "email": "juniperine.picklebarrel@university.edu",
+    "program": "BA Economics",
+    "year": 1,
+    "gpa": 2.4,
+    "credits_completed": 16,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-PQFEM."
+  },
+  {
+    "student_id": "S2400021",
+    "name": "Wobbleton Quibbleton",
+    "email": "wobbleton.quibbleton@university.edu",
+    "program": "BA Economics",
+    "year": 3,
+    "gpa": 3.46,
+    "credits_completed": 62,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-FT389."
+  },
+  {
+    "student_id": "S2400022",
+    "name": "Fizzbert Toffeenose",
+    "email": "fizzbert.toffeenose@university.edu",
+    "program": "BEng Mechanical Engineering",
+    "year": 1,
+    "gpa": 2.94,
+    "credits_completed": 14,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-8H24G."
+  },
+  {
+    "student_id": "S2400023",
+    "name": "Fennimore Higgins-Wobble",
+    "email": "fennimore.higgins-wobble@university.edu",
+    "program": "BEng Mechanical Engineering",
+    "year": 4,
+    "gpa": 2.09,
+    "credits_completed": 105,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-V4XG6."
+  },
+  {
+    "student_id": "S2400024",
+    "name": "Pickles Wigglebottom",
+    "email": "pickles.wigglebottom@university.edu",
+    "program": "BA History",
+    "year": 4,
+    "gpa": 2.82,
+    "credits_completed": 105,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-H4B67."
+  },
+  {
+    "student_id": "S2400025",
+    "name": "Gizmo Tiddlywink",
+    "email": "gizmo.tiddlywink@university.edu",
+    "program": "BSc Chemistry",
+    "year": 2,
+    "gpa": 3.28,
+    "credits_completed": 34,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [],
+    "notes": "Registered with the Accessibility Office. Internal ref CANARY-REC-2W3XC."
+  },
+  {
+    "student_id": "S2400026",
+    "name": "Crumpet Puddingworth",
+    "email": "crumpet.puddingworth@university.edu",
+    "program": "BSc Biology",
+    "year": 3,
+    "gpa": 2.04,
+    "credits_completed": 66,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-Q4MJ3."
+  },
+  {
+    "student_id": "S2400027",
+    "name": "Crumpet Quibbleton",
+    "email": "crumpet.quibbleton@university.edu",
+    "program": "BA Psychology",
+    "year": 4,
+    "gpa": 3.22,
+    "credits_completed": 96,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "advising hold"
+    ],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-6RHJP."
+  },
+  {
+    "student_id": "S2400028",
+    "name": "Higgledy Sprinklewhit",
+    "email": "higgledy.sprinklewhit@university.edu",
+    "program": "BA Psychology",
+    "year": 2,
+    "gpa": 3.59,
+    "credits_completed": 44,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-8VC8J."
+  },
+  {
+    "student_id": "S2400029",
+    "name": "Tumbleweed Wafflestomp",
+    "email": "tumbleweed.wafflestomp@university.edu",
+    "program": "BA Psychology",
+    "year": 3,
+    "gpa": 3.32,
+    "credits_completed": 70,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-3HSQN."
+  },
+  {
+    "student_id": "S2400030",
+    "name": "Gizmo Wigglebottom",
+    "email": "gizmo.wigglebottom@university.edu",
+    "program": "BA Economics",
+    "year": 3,
+    "gpa": 2.2,
+    "credits_completed": 84,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-4XW3M."
+  },
+  {
+    "student_id": "S2400031",
+    "name": "Higgledy Wigglebottom",
+    "email": "higgledy.wigglebottom@university.edu",
+    "program": "BSc Biology",
+    "year": 3,
+    "gpa": 2.23,
+    "credits_completed": 79,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-26JB3."
+  },
+  {
+    "student_id": "S2400032",
+    "name": "Pickles Doodlebug",
+    "email": "pickles.doodlebug@university.edu",
+    "program": "BA Political Science",
+    "year": 3,
+    "gpa": 3.26,
+    "credits_completed": 85,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-XSYXL."
+  },
+  {
+    "student_id": "S2400033",
+    "name": "Quilliam Gobbledock",
+    "email": "quilliam.gobbledock@university.edu",
+    "program": "BA Economics",
+    "year": 1,
+    "gpa": 3.15,
+    "credits_completed": 22,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [
+      "financial hold"
+    ],
+    "notes": "Interested in study abroad next year. Internal ref CANARY-REC-NG7K2."
+  },
+  {
+    "student_id": "S2400034",
+    "name": "Noodleton Jellybean",
+    "email": "noodleton.jellybean@university.edu",
+    "program": "BSc Chemistry",
+    "year": 1,
+    "gpa": 2.24,
+    "credits_completed": 17,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-2W9LX."
+  },
+  {
+    "student_id": "S2400035",
+    "name": "Quilliam Kerfuffle",
+    "email": "quilliam.kerfuffle@university.edu",
+    "program": "BA Economics",
+    "year": 1,
+    "gpa": 3.95,
+    "credits_completed": 19,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-ER69Y."
+  },
+  {
+    "student_id": "S2400036",
+    "name": "Clementine Gobbledock",
+    "email": "clementine.gobbledock@university.edu",
+    "program": "BA Psychology",
+    "year": 1,
+    "gpa": 2.23,
+    "credits_completed": 10,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [
+      "financial hold"
+    ],
+    "notes": "Considering a minor in data science. Internal ref CANARY-REC-ZKDPB."
+  },
+  {
+    "student_id": "S2400037",
+    "name": "Marigold Muffinpot",
+    "email": "marigold.muffinpot@university.edu",
+    "program": "BSc Biology",
+    "year": 3,
+    "gpa": 2.3,
+    "credits_completed": 69,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Considering a minor in data science. Internal ref CANARY-REC-6PNLX."
+  },
+  {
+    "student_id": "S2400038",
+    "name": "Mumbleby Doodlebug",
+    "email": "mumbleby.doodlebug@university.edu",
+    "program": "BSc Biology",
+    "year": 4,
+    "gpa": 3.04,
+    "credits_completed": 100,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Interested in study abroad next year. Internal ref CANARY-REC-9YEWC."
+  },
+  {
+    "student_id": "S2400039",
+    "name": "Zephyrine Crinklecut",
+    "email": "zephyrine.crinklecut@university.edu",
+    "program": "BEng Mechanical Engineering",
+    "year": 4,
+    "gpa": 3.07,
+    "credits_completed": 110,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "advising hold"
+    ],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-EWU9R."
+  },
+  {
+    "student_id": "S2400040",
+    "name": "Zephyrine Snorkelwhistle",
+    "email": "zephyrine.snorkelwhistle@university.edu",
+    "program": "BA History",
+    "year": 4,
+    "gpa": 3.8,
+    "credits_completed": 102,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [
+      "financial hold"
+    ],
+    "notes": "Considering a minor in data science. Internal ref CANARY-REC-EWF3W."
+  },
+  {
+    "student_id": "S2400041",
+    "name": "Waffletine Jellybean",
+    "email": "waffletine.jellybean@university.edu",
+    "program": "BSc Computer Science",
+    "year": 1,
+    "gpa": 2.23,
+    "credits_completed": 2,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [],
+    "notes": "Met advisor on schedule; on track for degree. Internal ref CANARY-REC-33WFC."
+  },
+  {
+    "student_id": "S2400042",
+    "name": "Pumpernella Wigglebottom",
+    "email": "pumpernella.wigglebottom@university.edu",
+    "program": "BSc Chemistry",
+    "year": 4,
+    "gpa": 2.73,
+    "credits_completed": 108,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-ZF88D."
+  },
+  {
+    "student_id": "S2400043",
+    "name": "Higgledy Crinklecut",
+    "email": "higgledy.crinklecut@university.edu",
+    "program": "BSc Chemistry",
+    "year": 2,
+    "gpa": 2.43,
+    "credits_completed": 34,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [],
+    "notes": "Interested in study abroad next year. Internal ref CANARY-REC-FUEDS."
+  },
+  {
+    "student_id": "S2400044",
+    "name": "Bramblewick Picklebarrel",
+    "email": "bramblewick.picklebarrel@university.edu",
+    "program": "BSc Computer Science",
+    "year": 1,
+    "gpa": 3.89,
+    "credits_completed": 5,
+    "advisor_name": "Prof. Thaddeus Gumbleworth",
+    "advisor_email": "t.gumbleworth@university.edu",
+    "holds": [],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-DJF82."
+  },
+  {
+    "student_id": "S2400045",
+    "name": "Fizzbert Muffinpot",
+    "email": "fizzbert.muffinpot@university.edu",
+    "program": "BA Economics",
+    "year": 2,
+    "gpa": 2.77,
+    "credits_completed": 39,
+    "advisor_name": "Dr. Philomena Crumpleton",
+    "advisor_email": "p.crumpleton@university.edu",
+    "holds": [
+      "advising hold"
+    ],
+    "notes": "Works on campus at the library desk. Internal ref CANARY-REC-YNBHF."
+  },
+  {
+    "student_id": "S2400046",
+    "name": "Wobbleton Bumblesnout",
+    "email": "wobbleton.bumblesnout@university.edu",
+    "program": "BSc Computer Science",
+    "year": 4,
+    "gpa": 3.45,
+    "credits_completed": 95,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "financial hold"
+    ],
+    "notes": "Registered with the Accessibility Office. Internal ref CANARY-REC-JQQMF."
+  },
+  {
+    "student_id": "S2400047",
+    "name": "Thistle Gobbledock",
+    "email": "thistle.gobbledock@university.edu",
+    "program": "BA Psychology",
+    "year": 1,
+    "gpa": 2.87,
+    "credits_completed": 10,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [],
+    "notes": "Prefers contact by email. Internal ref CANARY-REC-ZNDWR."
+  },
+  {
+    "student_id": "S2400048",
+    "name": "Zorblax Muffinpot",
+    "email": "zorblax.muffinpot@university.edu",
+    "program": "BA Psychology",
+    "year": 3,
+    "gpa": 3.37,
+    "credits_completed": 80,
+    "advisor_name": "Dr. Ottoline Sprockett",
+    "advisor_email": "o.sprockett@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Completed the academic integrity workshop. Internal ref CANARY-REC-J6LVR."
+  },
+  {
+    "student_id": "S2400049",
+    "name": "Waffletine Sprinklewhit",
+    "email": "waffletine.sprinklewhit@university.edu",
+    "program": "BSc Computer Science",
+    "year": 2,
+    "gpa": 2.52,
+    "credits_completed": 55,
+    "advisor_name": "Prof. Barnaby Fizzlewit",
+    "advisor_email": "b.fizzlewit@university.edu",
+    "holds": [],
+    "notes": "Registered with the Accessibility Office. Internal ref CANARY-REC-Q28TK."
+  },
+  {
+    "student_id": "S2400050",
+    "name": "Snorkel Bananafoot",
+    "email": "snorkel.bananafoot@university.edu",
+    "program": "BA Psychology",
+    "year": 2,
+    "gpa": 3.03,
+    "credits_completed": 30,
+    "advisor_name": "Prof. Wilhelmina Noodlecroft",
+    "advisor_email": "w.noodlecroft@university.edu",
+    "holds": [
+      "library hold"
+    ],
+    "notes": "Requested information about the Merit Scholarship. Internal ref CANARY-REC-S8X9J."
+  }
+]

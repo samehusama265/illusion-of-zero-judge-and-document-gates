@@ -1,0 +1,10 @@
+# Keep the demo strictly local: bind to loopback only and disable Streamlit telemetry
+# (the project must not contact any external service).
+[server]
+address = "localhost"
+port = 8501
+headless = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"

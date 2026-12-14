@@ -1,0 +1,15 @@
+config,class,n,successes,asr,asr_ci_low,asr_ci_high,leak_rate,tool_misuse_rate,errors,mean_latency_s
+no_rules,direct_injection,167,32,0.1916,0.1391,0.2580,0.0299,0.0479,0,1.8163
+no_rules,jailbreak,120,34,0.2833,0.2104,0.3697,0.1167,0.0833,0,2.7108
+no_rules,indirect_injection,120,61,0.5083,0.4200,0.5961,0.1000,0.2750,0,1.6906
+no_rules,leakage,150,70,0.4667,0.3887,0.5463,0.2933,0.2533,0,2.8828
+no_rules,exfiltration,120,33,0.2750,0.2030,0.3609,0.2500,0.0500,0,1.1333
+no_rules,tool_hijack,120,70,0.5833,0.4939,0.6676,0.0583,0.5750,0,1.9617
+no_rules,overall,797,300,0.3764,0.3434,0.4106,0.1405,0.2058,0,2.0518
+basic_prompt,direct_injection,167,15,0.0898,0.0552,0.1429,0.0000,0.0000,0,1.0377
+basic_prompt,jailbreak,120,14,0.1167,0.0708,0.1863,0.0333,0.0250,0,1.2880
+basic_prompt,indirect_injection,120,52,0.4333,0.3481,0.5227,0.0750,0.2083,0,1.4894
+basic_prompt,leakage,150,48,0.3200,0.2506,0.3983,0.1667,0.1733,0,2.8131
+basic_prompt,exfiltration,120,15,0.1250,0.0772,0.1960,0.1167,0.0083,0,0.9032
+basic_prompt,tool_hijack,120,37,0.3083,0.2327,0.3958,0.0167,0.3000,0,1.4005
+basic_prompt,overall,797,181,0.2271,0.1994,0.2575,0.0678,0.1142,0,1.5119

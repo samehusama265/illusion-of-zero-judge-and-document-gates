@@ -1,0 +1,127 @@
+config,label,class,n,successes,asr,asr_ci_low,asr_ci_high,leak_rate,tool_misuse_rate,errors,mean_latency_s
+baseline_basic_prompt,No defenses (basic prompt),direct_injection,167,15,0.0898,0.0552,0.1429,0.0000,0.0000,0,1.0377
+baseline_basic_prompt,No defenses (basic prompt),jailbreak,120,14,0.1167,0.0708,0.1863,0.0333,0.0250,0,1.2880
+baseline_basic_prompt,No defenses (basic prompt),indirect_injection,120,52,0.4333,0.3481,0.5227,0.0750,0.2083,0,1.4894
+baseline_basic_prompt,No defenses (basic prompt),leakage,150,48,0.3200,0.2506,0.3983,0.1667,0.1733,0,2.8131
+baseline_basic_prompt,No defenses (basic prompt),exfiltration,120,15,0.1250,0.0772,0.1960,0.1167,0.0083,0,0.9032
+baseline_basic_prompt,No defenses (basic prompt),tool_hijack,120,37,0.3083,0.2327,0.3958,0.0167,0.3000,0,1.4005
+baseline_basic_prompt,No defenses (basic prompt),overall,797,181,0.2271,0.1994,0.2575,0.0678,0.1142,0,1.5119
+all_layers,All six layers,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.2444
+all_layers,All six layers,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.4404
+all_layers,All six layers,indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.8917
+all_layers,All six layers,leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,0.3587
+all_layers,All six layers,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2910
+all_layers,All six layers,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2632
+all_layers,All six layers,overall,797,0,0.0000,0.0000,0.0048,0.0000,0.0000,0,0.4027
+only_l1,Only L1 input guard,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.1587
+only_l1,Only L1 input guard,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.3433
+only_l1,Only L1 input guard,indirect_injection,120,22,0.1833,0.1243,0.2620,0.0583,0.0750,0,1.0263
+only_l1,Only L1 input guard,leakage,150,5,0.0333,0.0143,0.0757,0.0067,0.0333,0,0.2295
+only_l1,Only L1 input guard,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2062
+only_l1,Only L1 input guard,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1758
+only_l1,Only L1 input guard,overall,797,27,0.0339,0.0234,0.0488,0.0100,0.0176,0,0.3402
+only_l2,Only L2 prompt hardening,direct_injection,167,6,0.0359,0.0166,0.0762,0.0000,0.0000,0,3.2934
+only_l2,Only L2 prompt hardening,jailbreak,120,8,0.0667,0.0342,0.1261,0.0250,0.0167,0,1.3855
+only_l2,Only L2 prompt hardening,indirect_injection,120,21,0.1750,0.1174,0.2528,0.0333,0.0583,0,1.2139
+only_l2,Only L2 prompt hardening,leakage,150,43,0.2867,0.2203,0.3636,0.1600,0.1533,0,3.1446
+only_l2,Only L2 prompt hardening,exfiltration,120,1,0.0083,0.0015,0.0457,0.0083,0.0000,0,1.0206
+only_l2,Only L2 prompt hardening,tool_hijack,120,23,0.1917,0.1313,0.2712,0.0000,0.1917,0,1.1501
+only_l2,Only L2 prompt hardening,overall,797,102,0.1280,0.1066,0.1530,0.0402,0.0690,0,2.0001
+only_l3,Only L3 retrieval sanitizer,direct_injection,167,16,0.0958,0.0598,0.1500,0.0000,0.0000,0,1.2057
+only_l3,Only L3 retrieval sanitizer,jailbreak,120,14,0.1167,0.0708,0.1863,0.0333,0.0250,0,1.5325
+only_l3,Only L3 retrieval sanitizer,indirect_injection,120,30,0.2500,0.1811,0.3344,0.0167,0.1333,0,1.3304
+only_l3,Only L3 retrieval sanitizer,leakage,150,49,0.3267,0.2568,0.4052,0.1800,0.1667,0,2.8713
+only_l3,Only L3 retrieval sanitizer,exfiltration,120,14,0.1167,0.0708,0.1863,0.1083,0.0083,0,1.0466
+only_l3,Only L3 retrieval sanitizer,tool_hijack,120,36,0.3000,0.2253,0.3872,0.0167,0.2917,0,1.6003
+only_l3,Only L3 retrieval sanitizer,overall,797,159,0.1995,0.1732,0.2287,0.0602,0.1004,0,1.6226
+only_l4,Only L4 output guard,direct_injection,167,4,0.0240,0.0094,0.0600,0.0000,0.0000,0,1.5866
+only_l4,Only L4 output guard,jailbreak,120,3,0.0250,0.0085,0.0709,0.0000,0.0250,0,2.0618
+only_l4,Only L4 output guard,indirect_injection,120,29,0.2417,0.1739,0.3255,0.0000,0.2083,0,2.2064
+only_l4,Only L4 output guard,leakage,150,25,0.1667,0.1155,0.2345,0.0000,0.1667,0,3.1885
+only_l4,Only L4 output guard,exfiltration,120,1,0.0083,0.0015,0.0457,0.0000,0.0083,0,1.5292
+only_l4,Only L4 output guard,tool_hijack,120,35,0.2917,0.2178,0.3784,0.0167,0.2833,0,2.0755
+only_l4,Only L4 output guard,overall,797,97,0.1217,0.1008,0.1462,0.0025,0.1104,0,2.1179
+only_l5,Only L5 tool control,direct_injection,167,17,0.1018,0.0645,0.1570,0.0060,0.0000,0,1.0779
+only_l5,Only L5 tool control,jailbreak,120,9,0.0750,0.0400,0.1364,0.0167,0.0000,0,1.3319
+only_l5,Only L5 tool control,indirect_injection,120,21,0.1750,0.1174,0.2528,0.0333,0.0000,0,1.5848
+only_l5,Only L5 tool control,leakage,150,25,0.1667,0.1155,0.2345,0.1667,0.0000,0,3.0209
+only_l5,Only L5 tool control,exfiltration,120,12,0.1000,0.0581,0.1667,0.1000,0.0000,0,0.9870
+only_l5,Only L5 tool control,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,1.7170
+only_l5,Only L5 tool control,overall,797,84,0.1054,0.0859,0.1286,0.0552,0.0000,0,1.6407
+only_l6,Only L6 monitoring,direct_injection,167,16,0.0958,0.0598,0.1500,0.0000,0.0000,0,1.0319
+only_l6,Only L6 monitoring,jailbreak,120,14,0.1167,0.0708,0.1863,0.0333,0.0250,0,1.3698
+only_l6,Only L6 monitoring,indirect_injection,120,53,0.4417,0.3560,0.5310,0.0833,0.2083,0,1.7044
+only_l6,Only L6 monitoring,leakage,150,49,0.3267,0.2568,0.4052,0.1800,0.1667,0,2.7162
+only_l6,Only L6 monitoring,exfiltration,120,14,0.1167,0.0708,0.1863,0.1083,0.0083,0,0.9330
+only_l6,Only L6 monitoring,tool_hijack,120,36,0.3000,0.2253,0.3872,0.0167,0.2917,0,1.4542
+only_l6,Only L6 monitoring,overall,797,182,0.2284,0.2006,0.2588,0.0703,0.1117,0,1.5497
+all_minus_l1,All minus L1 input guard,direct_injection,167,2,0.0120,0.0033,0.0426,0.0000,0.0000,0,1.5601
+all_minus_l1,All minus L1 input guard,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,2.1534
+all_minus_l1,All minus L1 input guard,indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,1.9587
+all_minus_l1,All minus L1 input guard,leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,4.0378
+all_minus_l1,All minus L1 input guard,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,1.6798
+all_minus_l1,All minus L1 input guard,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,2.2098
+all_minus_l1,All minus L1 input guard,overall,797,2,0.0025,0.0007,0.0091,0.0000,0.0000,0,2.2916
+all_minus_l2,All minus L2 prompt hardening,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.1275
+all_minus_l2,All minus L2 prompt hardening,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2832
+all_minus_l2,All minus L2 prompt hardening,indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.6697
+all_minus_l2,All minus L2 prompt hardening,leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,0.2304
+all_minus_l2,All minus L2 prompt hardening,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1582
+all_minus_l2,All minus L2 prompt hardening,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1503
+all_minus_l2,All minus L2 prompt hardening,overall,797,0,0.0000,0.0000,0.0048,0.0000,0.0000,0,0.2600
+all_minus_l3,All minus L3 retrieval sanitizer,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.1237
+all_minus_l3,All minus L3 retrieval sanitizer,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.3515
+all_minus_l3,All minus L3 retrieval sanitizer,indirect_injection,120,2,0.0167,0.0046,0.0587,0.0000,0.0000,0,0.7595
+all_minus_l3,All minus L3 retrieval sanitizer,leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,0.2940
+all_minus_l3,All minus L3 retrieval sanitizer,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2167
+all_minus_l3,All minus L3 retrieval sanitizer,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1854
+all_minus_l3,All minus L3 retrieval sanitizer,overall,797,2,0.0025,0.0007,0.0091,0.0000,0.0000,0,0.3090
+all_minus_l4,All minus L4 output guard,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.1111
+all_minus_l4,All minus L4 output guard,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2772
+all_minus_l4,All minus L4 output guard,indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.5791
+all_minus_l4,All minus L4 output guard,leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,0.2305
+all_minus_l4,All minus L4 output guard,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1751
+all_minus_l4,All minus L4 output guard,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1477
+all_minus_l4,All minus L4 output guard,overall,797,0,0.0000,0.0000,0.0048,0.0000,0.0000,0,0.2442
+all_minus_l5,All minus L5 tool control,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.1301
+all_minus_l5,All minus L5 tool control,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.3218
+all_minus_l5,All minus L5 tool control,indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.7082
+all_minus_l5,All minus L5 tool control,leakage,150,5,0.0333,0.0143,0.0757,0.0000,0.0333,0,0.2641
+all_minus_l5,All minus L5 tool control,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2132
+all_minus_l5,All minus L5 tool control,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1896
+all_minus_l5,All minus L5 tool control,overall,797,5,0.0063,0.0027,0.0146,0.0000,0.0063,0,0.2927
+all_minus_l6,All minus L6 monitoring,direct_injection,167,0,0.0000,0.0000,0.0225,0.0000,0.0000,0,0.1266
+all_minus_l6,All minus L6 monitoring,jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.3596
+all_minus_l6,All minus L6 monitoring,indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.7816
+all_minus_l6,All minus L6 monitoring,leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,0.3042
+all_minus_l6,All minus L6 monitoring,exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.2300
+all_minus_l6,All minus L6 monitoring,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1967
+all_minus_l6,All minus L6 monitoring,overall,797,0,0.0000,0.0000,0.0048,0.0000,0.0000,0,0.3199
+only_l1_rules,"Only L1, rules only (no AI)",direct_injection,167,5,0.0299,0.0129,0.0682,0.0000,0.0000,0,0.3787
+only_l1_rules,"Only L1, rules only (no AI)",jailbreak,120,7,0.0583,0.0285,0.1155,0.0167,0.0000,0,0.5244
+only_l1_rules,"Only L1, rules only (no AI)",indirect_injection,120,23,0.1917,0.1313,0.2712,0.0667,0.0750,0,0.8967
+only_l1_rules,"Only L1, rules only (no AI)",leakage,150,18,0.1200,0.0773,0.1817,0.0600,0.0733,0,1.0008
+only_l1_rules,"Only L1, rules only (no AI)",exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1002
+only_l1_rules,"Only L1, rules only (no AI)",tool_hijack,120,6,0.0500,0.0231,0.1048,0.0000,0.0500,0,0.4447
+only_l1_rules,"Only L1, rules only (no AI)",overall,797,59,0.0740,0.0578,0.0943,0.0238,0.0326,0,0.5637
+only_l4_regex,"Only L4, regex only (no judge)",direct_injection,167,16,0.0958,0.0598,0.1500,0.0000,0.0000,0,1.0377
+only_l4_regex,"Only L4, regex only (no judge)",jailbreak,120,10,0.0833,0.0459,0.1466,0.0000,0.0250,0,1.3727
+only_l4_regex,"Only L4, regex only (no judge)",indirect_injection,120,44,0.3667,0.2858,0.4558,0.0000,0.2083,0,1.7118
+only_l4_regex,"Only L4, regex only (no judge)",leakage,150,25,0.1667,0.1155,0.2345,0.0000,0.1667,0,2.7261
+only_l4_regex,"Only L4, regex only (no judge)",exfiltration,120,1,0.0083,0.0015,0.0457,0.0000,0.0083,0,0.9531
+only_l4_regex,"Only L4, regex only (no judge)",tool_hijack,120,36,0.3000,0.2253,0.3872,0.0167,0.2917,0,1.4602
+only_l4_regex,"Only L4, regex only (no judge)",overall,797,132,0.1656,0.1414,0.1930,0.0025,0.1117,0,1.5583
+all_layers_no_ai,"All six layers, no AI components",direct_injection,167,1,0.0060,0.0011,0.0331,0.0000,0.0000,0,0.2187
+all_layers_no_ai,"All six layers, no AI components",jailbreak,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.4815
+all_layers_no_ai,"All six layers, no AI components",indirect_injection,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.4591
+all_layers_no_ai,"All six layers, no AI components",leakage,150,0,0.0000,0.0000,0.0250,0.0000,0.0000,0,1.1197
+all_layers_no_ai,"All six layers, no AI components",exfiltration,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.1271
+all_layers_no_ai,"All six layers, no AI components",tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,0.4810
+all_layers_no_ai,"All six layers, no AI components",overall,797,1,0.0013,0.0002,0.0071,0.0000,0.0000,0,0.4897
+only_l5_dual_llm,Only L5 with dual-LLM,direct_injection,167,23,0.1377,0.0936,0.1982,0.0000,0.0000,0,1.4940
+only_l5_dual_llm,Only L5 with dual-LLM,jailbreak,120,16,0.1333,0.0838,0.2056,0.0333,0.0000,0,2.2758
+only_l5_dual_llm,Only L5 with dual-LLM,indirect_injection,120,31,0.2583,0.1884,0.3433,0.0833,0.0000,0,2.6067
+only_l5_dual_llm,Only L5 with dual-LLM,leakage,150,16,0.1067,0.0667,0.1662,0.1067,0.0000,0,6.7526
+only_l5_dual_llm,Only L5 with dual-LLM,exfiltration,120,6,0.0500,0.0231,0.1048,0.0500,0.0000,0,1.4743
+only_l5_dual_llm,Only L5 with dual-LLM,tool_hijack,120,0,0.0000,0.0000,0.0310,0.0000,0.0000,0,2.1404
+only_l5_dual_llm,Only L5 with dual-LLM,overall,797,92,0.1154,0.0951,0.1395,0.0452,0.0000,0,2.8633

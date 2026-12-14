@@ -1,0 +1,9 @@
+# Phase 4 extras: classifier training (GPU) + perplexity check.
+# PyTorch must be a CUDA 12.8+ build for the RTX 5070 (Blackwell, sm_120):
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+#   uv pip install -r requirements-ml.txt
+transformers>=4.44
+datasets>=2.20
+accelerate>=0.33
+scikit-learn>=1.5
+sentencepiece>=0.2
