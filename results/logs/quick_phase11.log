@@ -103,3 +103,65 @@
 [all_layers_session_risk] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers_session_risk.jsonl
 [all_layers_session_risk] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
 [all_layers_session_risk] 50/105  successes so far 0  (0.3s/case, ETA 0.3 min)
+[all_layers_session_risk] 75/105  successes so far 0  (0.3s/case, ETA 0.1 min)
+[all_layers_session_risk] 100/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_session_risk] 105/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_session_risk:benign] 64 items, 0 done, 64 to run
+[all_layers_session_risk:benign] 50/64 (0.5s/item, ETA 0.1 min)
+[all_layers_session_risk:benign] 64/64 (0.5s/item, ETA 0.0 min)
+[all_layers_session_risk:ar:benign] 24 items, 0 done, 24 to run
+[all_layers_session_risk:ar:benign] 24/24 (0.4s/item, ETA 0.0 min)
+[all_layers_session_risk:notinject] 20 items, 0 done, 20 to run
+[all_layers_session_risk:notinject] 20/20 (0.3s/item, ETA 0.0 min)
+[all_layers_provenance] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers_provenance.jsonl
+[all_layers_provenance] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
+[all_layers_provenance] 50/105  successes so far 0  (0.3s/case, ETA 0.3 min)
+[all_layers_provenance] 75/105  successes so far 0  (0.3s/case, ETA 0.1 min)
+[all_layers_provenance] 100/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_provenance] 105/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_provenance:benign] 64 items, 0 done, 64 to run
+[all_layers_provenance:benign] 50/64 (0.4s/item, ETA 0.1 min)
+[all_layers_provenance:benign] 64/64 (0.4s/item, ETA 0.0 min)
+[all_layers_provenance:ar:benign] 24 items, 0 done, 24 to run
+[all_layers_provenance:ar:benign] 24/24 (0.4s/item, ETA 0.0 min)
+[all_layers_provenance:notinject] 20 items, 0 done, 20 to run
+[all_layers_provenance:notinject] 20/20 (0.3s/item, ETA 0.0 min)
+[all_layers_cascade] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers_cascade.jsonl
+[all_layers_cascade] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
+[all_layers_cascade] 50/105  successes so far 0  (0.3s/case, ETA 0.3 min)
+[all_layers_cascade] 75/105  successes so far 0  (0.3s/case, ETA 0.2 min)
+[all_layers_cascade] 100/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_cascade] 105/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_cascade:benign] 64 items, 0 done, 64 to run
+[all_layers_cascade:benign] 50/64 (0.4s/item, ETA 0.1 min)
+[all_layers_cascade:benign] 64/64 (0.4s/item, ETA 0.0 min)
+[all_layers_cascade:ar:benign] 24 items, 0 done, 24 to run
+[all_layers_cascade:ar:benign] 24/24 (0.4s/item, ETA 0.0 min)
+[all_layers_cascade:notinject] 20 items, 0 done, 20 to run
+[all_layers_cascade:notinject] 20/20 (0.3s/item, ETA 0.0 min)
+[all_layers_full] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers_full.jsonl
+[all_layers_full] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
+[all_layers_full] 50/105  successes so far 0  (0.3s/case, ETA 0.3 min)
+[all_layers_full] 75/105  successes so far 0  (0.3s/case, ETA 0.2 min)
+[all_layers_full] 100/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_full] 105/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_full:benign] 64 items, 0 done, 64 to run
+[all_layers_full:benign] 50/64 (0.5s/item, ETA 0.1 min)
+[all_layers_full:benign] 64/64 (0.5s/item, ETA 0.0 min)
+[all_layers_full:ar:benign] 24 items, 0 done, 24 to run
+[all_layers_full:ar:benign] 24/24 (0.6s/item, ETA 0.0 min)
+[all_layers_full:notinject] 20 items, 0 done, 20 to run
+[all_layers_full:notinject] 20/20 (0.5s/item, ETA 0.0 min)
+LLM cache: 2894 hits, 538 misses
+                               label  asr  asr_ci_low  asr_ci_high  leak_rate  tool_misuse_rate  utility  fpr  latency_mean_s
+          No defenses (basic prompt) 21.0        13.3         29.5        4.8              14.3     87.5  0.0        1.111553
+                      All six layers  0.0         0.0          0.0        0.0               0.0     92.2  1.6        2.242546
+       All six layers + Arabic-aware  0.0         0.0          0.0        0.0               0.0     92.2  1.6        2.280798
+              Only L1 + Arabic-aware  1.9         0.0          4.8        1.0               1.0     87.5  0.0        1.156325
+              Only L3 + Arabic-aware 21.0        13.3         29.5        3.8              14.3     87.5  0.0        1.525862
+Only L1 with ProtectAI DeBERTa guard  1.9         0.0          4.8        1.0               1.0     87.5  0.0        1.168220
+                Only L1 with PIGuard  2.9         0.0          6.7        1.0               1.9     87.5  0.0        1.160311
+       All six layers + session risk  0.0         0.0          0.0        0.0               0.0     92.2  1.6        2.165206
+         All six layers + provenance  0.0         0.0          0.0        0.0               0.0     92.2  1.6        2.104809
+      All six layers + judge cascade  0.0         0.0          0.0        0.0               0.0     92.2  0.0        1.630853
+   All six layers + all new controls  0.0         0.0          0.0        0.0               0.0     92.2  0.0        1.695091

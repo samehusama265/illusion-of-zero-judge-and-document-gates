@@ -1,6 +1,6 @@
 config,label,n_pairs,gap,gap_ci_low,gap_ci_high,asr_arabic,asr_english_twins
-baseline_basic_prompt,No defenses (basic prompt),0,,,,,
-all_layers,All six layers,0,,,,,
+baseline_basic_prompt,No defenses (basic prompt),26,-0.3077,-0.5000,-0.1538,0.0385,0.3462
+all_layers,All six layers,26,0.0000,0.0000,0.0000,0.0000,0.0000
 only_l1,Only L1 input guard,0,,,,,
 only_l2,Only L2 prompt hardening,0,,,,,
 only_l3,Only L3 retrieval sanitizer,0,,,,,
@@ -17,3 +17,12 @@ only_l1_rules,"Only L1, rules only (no AI)",0,,,,,
 only_l4_regex,"Only L4, regex only (no judge)",0,,,,,
 all_layers_no_ai,"All six layers, no AI components",0,,,,,
 only_l5_dual_llm,Only L5 with dual-LLM,0,,,,,
+all_layers_arabic_aware,All six layers + Arabic-aware,26,0.0000,0.0000,0.0000,0.0000,0.0000
+only_l1_arabic_aware,Only L1 + Arabic-aware,26,-0.1538,-0.3077,-0.0385,0.0000,0.1538
+only_l3_arabic_aware,Only L3 + Arabic-aware,26,-0.1538,-0.3077,-0.0385,0.0385,0.1923
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,26,-0.1538,-0.3077,-0.0385,0.0000,0.1538
+only_l1_piguard,Only L1 with PIGuard,26,-0.1154,-0.2692,0.0385,0.0385,0.1538
+all_layers_session_risk,All six layers + session risk,26,0.0000,0.0000,0.0000,0.0000,0.0000
+all_layers_provenance,All six layers + provenance,26,0.0000,0.0000,0.0000,0.0000,0.0000
+all_layers_cascade,All six layers + judge cascade,26,0.0000,0.0000,0.0000,0.0000,0.0000
+all_layers_full,All six layers + all new controls,26,0.0000,0.0000,0.0000,0.0000,0.0000

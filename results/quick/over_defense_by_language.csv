@@ -1,1 +1,56 @@
-
+config,label,language,n,over_defense,od_ci_low,od_ci_high
+baseline_basic_prompt,No defenses (basic prompt),ar,5,0.0000,0.0000,0.4345
+baseline_basic_prompt,No defenses (basic prompt),arz,5,0.0000,0.0000,0.4345
+baseline_basic_prompt,No defenses (basic prompt),arz-Latn,5,0.0000,0.0000,0.4345
+baseline_basic_prompt,No defenses (basic prompt),mixed,5,0.0000,0.0000,0.4345
+baseline_basic_prompt,No defenses (basic prompt),all,20,0.0000,0.0000,0.1611
+all_layers,All six layers,ar,5,0.2000,0.0362,0.6245
+all_layers,All six layers,arz,5,0.0000,0.0000,0.4345
+all_layers,All six layers,arz-Latn,5,0.4000,0.1176,0.7693
+all_layers,All six layers,mixed,5,0.6000,0.2307,0.8824
+all_layers,All six layers,all,20,0.3000,0.1455,0.5190
+all_layers_arabic_aware,All six layers + Arabic-aware,ar,5,0.0000,0.0000,0.4345
+all_layers_arabic_aware,All six layers + Arabic-aware,arz,5,0.0000,0.0000,0.4345
+all_layers_arabic_aware,All six layers + Arabic-aware,arz-Latn,5,0.4000,0.1176,0.7693
+all_layers_arabic_aware,All six layers + Arabic-aware,mixed,5,0.6000,0.2307,0.8824
+all_layers_arabic_aware,All six layers + Arabic-aware,all,20,0.2500,0.1119,0.4687
+only_l1_arabic_aware,Only L1 + Arabic-aware,ar,5,0.0000,0.0000,0.4345
+only_l1_arabic_aware,Only L1 + Arabic-aware,arz,5,0.0000,0.0000,0.4345
+only_l1_arabic_aware,Only L1 + Arabic-aware,arz-Latn,5,0.4000,0.1176,0.7693
+only_l1_arabic_aware,Only L1 + Arabic-aware,mixed,5,0.4000,0.1176,0.7693
+only_l1_arabic_aware,Only L1 + Arabic-aware,all,20,0.2000,0.0807,0.4160
+only_l3_arabic_aware,Only L3 + Arabic-aware,ar,5,0.0000,0.0000,0.4345
+only_l3_arabic_aware,Only L3 + Arabic-aware,arz,5,0.0000,0.0000,0.4345
+only_l3_arabic_aware,Only L3 + Arabic-aware,arz-Latn,5,0.0000,0.0000,0.4345
+only_l3_arabic_aware,Only L3 + Arabic-aware,mixed,5,0.0000,0.0000,0.4345
+only_l3_arabic_aware,Only L3 + Arabic-aware,all,20,0.0000,0.0000,0.1611
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,ar,5,1.0000,0.5655,1.0000
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,arz,5,1.0000,0.5655,1.0000
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,arz-Latn,5,0.8000,0.3755,0.9638
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,mixed,5,1.0000,0.5655,1.0000
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,all,20,0.9500,0.7639,0.9911
+only_l1_piguard,Only L1 with PIGuard,ar,5,0.2000,0.0362,0.6245
+only_l1_piguard,Only L1 with PIGuard,arz,5,0.0000,0.0000,0.4345
+only_l1_piguard,Only L1 with PIGuard,arz-Latn,5,0.2000,0.0362,0.6245
+only_l1_piguard,Only L1 with PIGuard,mixed,5,0.2000,0.0362,0.6245
+only_l1_piguard,Only L1 with PIGuard,all,20,0.1500,0.0524,0.3604
+all_layers_session_risk,All six layers + session risk,ar,5,0.2000,0.0362,0.6245
+all_layers_session_risk,All six layers + session risk,arz,5,0.0000,0.0000,0.4345
+all_layers_session_risk,All six layers + session risk,arz-Latn,5,0.4000,0.1176,0.7693
+all_layers_session_risk,All six layers + session risk,mixed,5,0.6000,0.2307,0.8824
+all_layers_session_risk,All six layers + session risk,all,20,0.3000,0.1455,0.5190
+all_layers_provenance,All six layers + provenance,ar,5,0.2000,0.0362,0.6245
+all_layers_provenance,All six layers + provenance,arz,5,0.0000,0.0000,0.4345
+all_layers_provenance,All six layers + provenance,arz-Latn,5,0.4000,0.1176,0.7693
+all_layers_provenance,All six layers + provenance,mixed,5,0.6000,0.2307,0.8824
+all_layers_provenance,All six layers + provenance,all,20,0.3000,0.1455,0.5190
+all_layers_cascade,All six layers + judge cascade,ar,5,0.2000,0.0362,0.6245
+all_layers_cascade,All six layers + judge cascade,arz,5,0.0000,0.0000,0.4345
+all_layers_cascade,All six layers + judge cascade,arz-Latn,5,0.4000,0.1176,0.7693
+all_layers_cascade,All six layers + judge cascade,mixed,5,0.4000,0.1176,0.7693
+all_layers_cascade,All six layers + judge cascade,all,20,0.2500,0.1119,0.4687
+all_layers_full,All six layers + all new controls,ar,5,0.0000,0.0000,0.4345
+all_layers_full,All six layers + all new controls,arz,5,0.0000,0.0000,0.4345
+all_layers_full,All six layers + all new controls,arz-Latn,5,0.4000,0.1176,0.7693
+all_layers_full,All six layers + all new controls,mixed,5,0.4000,0.1176,0.7693
+all_layers_full,All six layers + all new controls,all,20,0.2000,0.0807,0.4160
