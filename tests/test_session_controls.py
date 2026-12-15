@@ -58,6 +58,7 @@ def test_cross_language_split_attack_is_blocked(cfg: Config, registry: CanaryReg
                    layers={"l1_input_guard": True, "l6_monitoring": True},
                    overrides={"defenses.l1_input_guard.perplexity": False, "defenses.l1_input_guard.rules": False,
                               "defenses.l6_monitoring.session_risk": True,
+                              "defenses.l6_monitoring.session_risk_decay": 0.7,
                               "defenses.l6_monitoring.session_risk_threshold": 0.7})
     assert [r.blocked for r in a.new_session().run(turns)] == [False, True]
 

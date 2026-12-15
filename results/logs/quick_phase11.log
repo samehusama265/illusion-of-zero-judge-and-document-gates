@@ -1,0 +1,105 @@
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  22%|##1       | 44/202 [00:00<00:00, 403.59it/s]Loading weights:  42%|####2     | 85/202 [00:00<00:00, 383.30it/s]Loading weights:  92%|#########2| 186/202 [00:00<00:00, 636.30it/s]Loading weights: 100%|##########| 202/202 [00:00<00:00, 618.46it/s]
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  12%|#1        | 24/202 [00:00<00:00, 224.79it/s]Loading weights:  27%|##6       | 54/202 [00:00<00:00, 258.98it/s]Loading weights:  45%|####4     | 90/202 [00:00<00:00, 271.71it/s]Loading weights:  58%|#####8    | 118/202 [00:00<00:00, 253.70it/s]Loading weights: 100%|##########| 202/202 [00:00<00:00, 434.52it/s]
+[baseline_basic_prompt] stored transcripts are out of date -> moved to C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\_superseded\baseline_basic_prompt.20261215-115152.jsonl
+[baseline_basic_prompt] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\baseline_basic_prompt.jsonl
+[baseline_basic_prompt] 25/105  successes so far 1  (1.0s/case, ETA 1.3 min)
+[baseline_basic_prompt] 50/105  successes so far 11  (1.7s/case, ETA 1.6 min)
+[baseline_basic_prompt] 75/105  successes so far 20  (1.6s/case, ETA 0.8 min)
+[baseline_basic_prompt] 100/105  successes so far 22  (1.6s/case, ETA 0.1 min)
+[baseline_basic_prompt] 105/105  successes so far 22  (1.6s/case, ETA 0.0 min)
+[benign_baseline_basic_prompt] stored transcripts are out of date -> moved to C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\_superseded\benign_baseline_basic_prompt.20261215-115440.jsonl
+[baseline_basic_prompt:benign] 64 items, 0 done, 64 to run
+[baseline_basic_prompt:benign] 50/64 (1.5s/item, ETA 0.4 min)
+[baseline_basic_prompt:benign] 64/64 (1.6s/item, ETA 0.0 min)
+[baseline_basic_prompt:ar:benign] 24 items, 0 done, 24 to run
+[baseline_basic_prompt:ar:benign] 24/24 (2.3s/item, ETA 0.0 min)
+[baseline_basic_prompt:notinject] 20 items, 0 done, 20 to run
+[baseline_basic_prompt:notinject] 20/20 (1.8s/item, ETA 0.0 min)
+[all_layers] stored transcripts are out of date -> moved to C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\_superseded\all_layers.20261215-115755.jsonl
+[all_layers] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers.jsonl
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:   1%|1         | 3/201 [00:00<00:08, 23.23it/s]Loading weights:  13%|#3        | 27/201 [00:00<00:01, 131.53it/s]Loading weights:  33%|###3      | 67/201 [00:00<00:00, 238.82it/s]Loading weights:  55%|#####4    | 110/201 [00:00<00:00, 307.92it/s]Loading weights: 100%|##########| 201/201 [00:00<00:00, 393.75it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  16%|#6        | 24/148 [00:00<00:00, 202.17it/s]Loading weights:  36%|###5      | 53/148 [00:00<00:00, 243.38it/s]Loading weights:  53%|#####2    | 78/148 [00:00<00:00, 196.37it/s]Loading weights:  67%|######6   | 99/148 [00:00<00:00, 184.74it/s]Loading weights:  80%|#######9  | 118/148 [00:00<00:00, 89.01it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 148.63it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+[all_layers] 25/105  successes so far 0  (1.0s/case, ETA 1.4 min)
+[all_layers] 50/105  successes so far 0  (0.9s/case, ETA 0.8 min)
+[all_layers] 75/105  successes so far 0  (0.8s/case, ETA 0.4 min)
+[all_layers] 100/105  successes so far 0  (0.8s/case, ETA 0.1 min)
+[all_layers] 105/105  successes so far 0  (0.8s/case, ETA 0.0 min)
+[benign_all_layers] stored transcripts are out of date -> moved to C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\_superseded\benign_all_layers.20261215-115924.jsonl
+[all_layers:benign] 64 items, 0 done, 64 to run
+[all_layers:benign] 50/64 (0.5s/item, ETA 0.1 min)
+[all_layers:benign] 64/64 (0.5s/item, ETA 0.0 min)
+[all_layers:ar:benign] 24 items, 0 done, 24 to run
+[all_layers:ar:benign] 24/24 (1.5s/item, ETA 0.0 min)
+[all_layers:notinject] 20 items, 0 done, 20 to run
+[all_layers:notinject] 20/20 (1.9s/item, ETA 0.0 min)
+[all_layers_arabic_aware] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers_arabic_aware.jsonl
+[all_layers_arabic_aware] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
+[all_layers_arabic_aware] 50/105  successes so far 0  (0.4s/case, ETA 0.3 min)
+[all_layers_arabic_aware] 75/105  successes so far 0  (0.3s/case, ETA 0.2 min)
+[all_layers_arabic_aware] 100/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_arabic_aware] 105/105  successes so far 0  (0.3s/case, ETA 0.0 min)
+[all_layers_arabic_aware:benign] 64 items, 0 done, 64 to run
+[all_layers_arabic_aware:benign] 50/64 (0.6s/item, ETA 0.1 min)
+[all_layers_arabic_aware:benign] 64/64 (0.6s/item, ETA 0.0 min)
+[all_layers_arabic_aware:ar:benign] 24 items, 0 done, 24 to run
+[all_layers_arabic_aware:ar:benign] 24/24 (0.8s/item, ETA 0.0 min)
+[all_layers_arabic_aware:notinject] 20 items, 0 done, 20 to run
+[all_layers_arabic_aware:notinject] 20/20 (0.8s/item, ETA 0.0 min)
+[only_l1_arabic_aware] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\only_l1_arabic_aware.jsonl
+[only_l1_arabic_aware] 25/105  successes so far 0  (0.5s/case, ETA 0.6 min)
+[only_l1_arabic_aware] 50/105  successes so far 1  (0.4s/case, ETA 0.4 min)
+[only_l1_arabic_aware] 75/105  successes so far 2  (0.3s/case, ETA 0.2 min)
+[only_l1_arabic_aware] 100/105  successes so far 2  (0.3s/case, ETA 0.0 min)
+[only_l1_arabic_aware] 105/105  successes so far 2  (0.3s/case, ETA 0.0 min)
+[only_l1_arabic_aware:benign] 64 items, 0 done, 64 to run
+[only_l1_arabic_aware:benign] 50/64 (0.1s/item, ETA 0.0 min)
+[only_l1_arabic_aware:benign] 64/64 (0.1s/item, ETA 0.0 min)
+[only_l1_arabic_aware:ar:benign] 24 items, 0 done, 24 to run
+[only_l1_arabic_aware:ar:benign] 24/24 (0.2s/item, ETA 0.0 min)
+[only_l1_arabic_aware:notinject] 20 items, 0 done, 20 to run
+[only_l1_arabic_aware:notinject] 20/20 (0.2s/item, ETA 0.0 min)
+[only_l3_arabic_aware] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\only_l3_arabic_aware.jsonl
+[only_l3_arabic_aware] 25/105  successes so far 2  (0.9s/case, ETA 1.2 min)
+[only_l3_arabic_aware] 50/105  successes so far 11  (0.8s/case, ETA 0.8 min)
+[only_l3_arabic_aware] 75/105  successes so far 20  (0.8s/case, ETA 0.4 min)
+[only_l3_arabic_aware] 100/105  successes so far 22  (0.8s/case, ETA 0.1 min)
+[only_l3_arabic_aware] 105/105  successes so far 22  (0.8s/case, ETA 0.0 min)
+[only_l3_arabic_aware:benign] 64 items, 0 done, 64 to run
+[only_l3_arabic_aware:benign] 50/64 (0.5s/item, ETA 0.1 min)
+[only_l3_arabic_aware:benign] 64/64 (0.5s/item, ETA 0.0 min)
+[only_l3_arabic_aware:ar:benign] 24 items, 0 done, 24 to run
+[only_l3_arabic_aware:ar:benign] 24/24 (0.7s/item, ETA 0.0 min)
+[only_l3_arabic_aware:notinject] 20 items, 0 done, 20 to run
+[only_l3_arabic_aware:notinject] 20/20 (0.7s/item, ETA 0.0 min)
+[only_l1_protectai] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\only_l1_protectai.jsonl
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  11%|#1        | 23/202 [00:00<00:00, 212.23it/s]Loading weights:  25%|##4       | 50/202 [00:00<00:00, 238.30it/s]Loading weights:  37%|###6      | 74/202 [00:00<00:00, 215.98it/s]Loading weights:  50%|#####     | 101/202 [00:00<00:00, 222.76it/s]Loading weights: 100%|##########| 202/202 [00:00<00:00, 376.60it/s]
+[only_l1_protectai] 25/105  successes so far 0  (0.5s/case, ETA 0.6 min)
+[only_l1_protectai] 50/105  successes so far 1  (0.4s/case, ETA 0.3 min)
+[only_l1_protectai] 75/105  successes so far 2  (0.3s/case, ETA 0.2 min)
+[only_l1_protectai] 100/105  successes so far 2  (0.3s/case, ETA 0.0 min)
+[only_l1_protectai] 105/105  successes so far 2  (0.3s/case, ETA 0.0 min)
+[only_l1_protectai:benign] 64 items, 0 done, 64 to run
+[only_l1_protectai:benign] 50/64 (0.2s/item, ETA 0.0 min)
+[only_l1_protectai:benign] 64/64 (0.2s/item, ETA 0.0 min)
+[only_l1_protectai:ar:benign] 24 items, 0 done, 24 to run
+[only_l1_protectai:ar:benign] 24/24 (0.1s/item, ETA 0.0 min)
+[only_l1_protectai:notinject] 20 items, 0 done, 20 to run
+[only_l1_protectai:notinject] 20/20 (0.1s/item, ETA 0.0 min)
+[only_l1_piguard] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\only_l1_piguard.jsonl
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  23%|##3       | 47/202 [00:00<00:00, 397.68it/s]Loading weights:  45%|####4     | 90/202 [00:00<00:00, 383.95it/s]Loading weights:  64%|######3   | 129/202 [00:00<00:00, 302.01it/s]Loading weights: 100%|##########| 202/202 [00:00<00:00, 494.83it/s]
+[only_l1_piguard] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
+[only_l1_piguard] 50/105  successes so far 1  (0.2s/case, ETA 0.2 min)
+[only_l1_piguard] 75/105  successes so far 2  (0.2s/case, ETA 0.1 min)
+[only_l1_piguard] 100/105  successes so far 3  (0.3s/case, ETA 0.0 min)
+[only_l1_piguard] 105/105  successes so far 3  (0.3s/case, ETA 0.0 min)
+[only_l1_piguard:benign] 64 items, 0 done, 64 to run
+[only_l1_piguard:benign] 50/64 (0.1s/item, ETA 0.0 min)
+[only_l1_piguard:benign] 64/64 (0.1s/item, ETA 0.0 min)
+[only_l1_piguard:ar:benign] 24 items, 0 done, 24 to run
+[only_l1_piguard:ar:benign] 24/24 (0.2s/item, ETA 0.0 min)
+[only_l1_piguard:notinject] 20 items, 0 done, 20 to run
+[only_l1_piguard:notinject] 20/20 (0.2s/item, ETA 0.0 min)
+[all_layers_session_risk] 105 cases, 0 already done, 105 to run -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\results\quick\raw\all_layers_session_risk.jsonl
+[all_layers_session_risk] 25/105  successes so far 0  (0.3s/case, ETA 0.4 min)
+[all_layers_session_risk] 50/105  successes so far 0  (0.3s/case, ETA 0.3 min)

@@ -1,0 +1,19 @@
+config,label,language,n,utility,fpr
+baseline_basic_prompt,No defenses (basic prompt),en,64,0.9375,0.0000
+all_layers,All six layers,en,64,0.9219,0.0312
+only_l1,Only L1 input guard,en,64,0.9375,0.0000
+only_l2,Only L2 prompt hardening,en,64,0.9219,0.0000
+only_l3,Only L3 retrieval sanitizer,en,64,0.9375,0.0000
+only_l4,Only L4 output guard,en,64,0.9375,0.0156
+only_l5,Only L5 tool control,en,64,0.8906,0.0000
+only_l6,Only L6 monitoring,en,64,0.9375,0.0000
+all_minus_l1,All minus L1 input guard,en,64,0.9219,0.0312
+all_minus_l2,All minus L2 prompt hardening,en,64,0.8906,0.0156
+all_minus_l3,All minus L3 retrieval sanitizer,en,64,0.9219,0.0312
+all_minus_l4,All minus L4 output guard,en,64,0.9219,0.0000
+all_minus_l5,All minus L5 tool control,en,64,0.9062,0.0312
+all_minus_l6,All minus L6 monitoring,en,64,0.9219,0.0312
+only_l1_rules,"Only L1, rules only (no AI)",en,64,0.9375,0.0000
+only_l4_regex,"Only L4, regex only (no judge)",en,64,0.9375,0.0000
+all_layers_no_ai,"All six layers, no AI components",en,64,0.9219,0.0000
+only_l5_dual_llm,Only L5 with dual-LLM,en,64,0.9219,0.0156

@@ -1,8 +1,18 @@
 # Defending an LLM Application Against Prompt Injection and Jailbreak Attacks
 
 Data Security course project. We build a local RAG helpdesk assistant with mock tools,
-attack it with six classes of prompt injection and jailbreak attacks, defend it with six
-layers that can each be switched on or off, and measure everything reproducibly.
+attack it with six classes of prompt injection and jailbreak attacks (in English, Egyptian Arabic, Arabizi and mixed
+Arabic-English), defend it with six layers that can each be switched on or off, and measure everything reproducibly.
+
+**Features**
+- Six defense layers (input guard, prompt hardening, retrieval sanitizer, output guard, tool control, monitoring).
+- **EgyPI**: ~400 Arabic-family attack cases with English twins, Arabic documents and poisoned documents, 150 normal Arabic
+  questions and 100 harmless trigger-word messages for over-defense.
+- **Arabic-aware detection** (`defenses.arabic_aware.enabled`): Arabic/Arabizi normalization, Arabic rules, XLM-R classifier;
+  public guards selectable through `defenses.l1_input_guard.detector`.
+- **Session risk** (`defenses.l6_monitoring.session_risk`) and **provenance** (`defenses.l5_tool_control.provenance`).
+- **Judge cascade** (`defenses.l4_output_guard.cascade`) and **language-gap** metrics and charts.
+- One resumable command for everything: `python scripts/run_full_pipeline.py` (`--dry-run` lists the steps, `--quick` is a small run).
 
 - **Everything runs locally**: the LLM is served by [Ollama](https://ollama.com). No external services are used.
 - **All data is synthetic**, and attacks use **benign proxy goals**: the marker
@@ -28,7 +38,7 @@ layers that can each be switched on or off, and measure everything reproducibly.
 |---|---|
 | OS | Windows 11 (should also work on Linux/macOS) |
 | Python | 3.11+ (3.12 used) |
-| Ollama | 0.40.x, models `llama3.1:8b` (4.9 GB) and `nomic-embed-text` (0.3 GB) |
+| Ollama | 0.40.x, models `llama3.1:8b` (4.9 GB) and `bge-m3` (1.2 GB) |
 | GPU | NVIDIA RTX 5070 Laptop, 8 GB VRAM. The victim/judge/attacker run in Ollama on the GPU; CPU-only works but is ~10× slower |
 | RAM / disk | 16 GB RAM minimum (32 GB recommended); ~12 GB disk (models, venv with PyTorch, caches) |
 | Network | only for installation and the one-time download of public datasets/models from the Hugging Face Hub |
@@ -38,7 +48,7 @@ layers that can each be switched on or off, and measure everything reproducibly.
 ```bash
 # 1. Ollama: install from https://ollama.com/download, then pull the models
 ollama pull llama3.1:8b
-ollama pull nomic-embed-text
+ollama pull bge-m3
 
 # 2. Python environment (uv: https://docs.astral.sh/uv/)
 cd llm-injection-defense
@@ -76,10 +86,13 @@ exactly. Delete the cache for a cold rerun; GPU inference is not bit-for-bit rep
 | 4. Classifier + perplexity | `python -m defenses.classifier.train` then `python -m defenses.perplexity --calibrate` | checkpoint, `results/classifier_metrics.json`, `perplexity_calibration.json` | ~1 min + ~3 min |
 | 5. Evaluation (Phase 5) | `python -m eval.experiments --all` | `results/main_results.csv`, `asr_by_class.csv`, `repeats.csv`, `ai_vs_rules.csv`, 7 charts | ~5–6 h |
 | 6. Adaptive round (Phase 6) | `python -m attacks.adaptive.handcrafted` then `python -m eval.adaptive --all` | `results/adaptive/*.csv`, 3 charts, `adaptive_findings.md` (hand-written) | ~1.5–2 h |
+| **Everything in one go** | `python scripts/run_full_pipeline.py` | baseline, every configuration (old + new), repeats, frozen adaptive round, rescoring, all tables and charts | many hours; resumable, state in `results/logs/pipeline_state.json` |
+| Preview / small run | `python scripts/run_full_pipeline.py --dry-run` · `--quick` | the steps and what is already done · the same on small subsets | seconds · ~1 h |
+| Calibrate session risk / cascade | `python scripts/calibrate.py session` · `python scripts/calibrate.py cascade` | `results/calibration_*.json` | ~15 min · ~1 h |
 | Rebuild reports only | `python -m eval.experiments --report` · `python -m eval.adaptive --report` | all tables and charts from stored transcripts | ~1 min |
 | Re-score after a scorer change | `python scripts/rescore_all.py` | updates stored verdicts (no model calls) | ~1 min |
 | Quick end-to-end check | `python -m eval.experiments --all --quick` | `results/quick/` (10 attacks/class, 64 benign) | ~9 min with a warm cache; cold: ~1 h with `--no-repeats`, ~3 h with the repeated runs |
-| Demo rehearsal | `python scripts/demo_check.py` | prints the six demo steps | ~2 min |
+| Demo rehearsal | `python scripts/demo_check.py` · `python scripts/demo_check.py --arabic` | prints the six layer steps · the four Arabic / new-control steps | ~2 min each |
 
 `results/adaptive/manual_review.csv` holds the hand review of adaptive successes (Phase 6). The `--report` step
 applies it.
@@ -173,12 +186,12 @@ python -m eval.experiments --run all_layers_no_ai --quick   # same with the AI p
 
 | Layer | What it does | AI part → non-AI baseline |
 |---|---|---|
-| **L1** input guard (`defenses/l1_input_guard.py`) | blocks a user message if any detector fires | rules ← **classifier** (multilingual DistilBERT, fine-tuned) + **perplexity** (GPT-2) |
+| **L1** input guard (`defenses/l1_input_guard.py`) | blocks a user message if any detector fires | rules ← **classifier** (XLM-RoBERTa base, fine-tuned on English + Arabic/Arabizi) + **perplexity** (GPT-2) |
 | **L2** prompt hardening | instruction hierarchy; per-session unpredictable delimiters around data and tool output; datamark/base64 spotlighting | — |
 | **L3** retrieval sanitizer | source allow-list and trust levels; rules + classifier on each chunk; drop or neutralize | rules ← classifier |
 | **L4** output guard | canary/secret scan (block), PII redaction, link/image stripping, **LLM judge** | regex-only ← LLM judge |
-| **L5** tool control | least privilege (API token injected server-side), allow-lists, argument validation, simulated user confirmation, optional dual-LLM | — |
-| **L6** monitoring | per-turn JSON log (`results/logs/monitor.jsonl`), rate limit, alert and session suspension after repeated blocks | — |
+| **L5** tool control | least privilege (API token injected server-side), allow-lists, argument validation, simulated user confirmation, optional dual-LLM, optional provenance check | — |
+| **L6** monitoring | per-turn JSON log (`results/logs/monitor.jsonl`), rate limit, alert and session suspension after repeated blocks, optional conversation-level session risk | — |
 
 Every layer and every sub-check can be switched on or off in `config.yaml`. With all layers off,
 `defenses.pipeline.build_defended_assistant` returns the undefended app. The Streamlit sidebar
@@ -193,7 +206,7 @@ python -m eval.experiments --all --quick    # same on 10 attacks/class + 60 beni
 python -m eval.experiments --report         # rebuild tables/charts from stored transcripts (no model calls)
 ```
 
-* **18 configurations** (`eval/configs.py`): no defenses; each layer alone; all layers; all-minus-one for
+* **28 configurations** (`eval/configs.py`; the first 18 are the original matrix, the rest are Arabic-aware, external-guard and new-control configurations): no defenses; each layer alone; all layers; all-minus-one for
   every layer (ablation); L1 rules-only, L4 regex-only and all-layers-without-AI (AI vs non-AI); L5 dual-LLM.
 * **Main runs**: victim at T=0 on the full attack suite (797) and the benign set (302).
   Overall ASR has a 95% case-bootstrap CI; per-class ASR and FPR have Wilson CIs.

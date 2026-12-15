@@ -261,3 +261,89 @@ def plot_grouped_rate(
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, facecolor=SURFACE)
     plt.close(fig)
+
+
+# ------------------------------------------------------------ language charts
+def plot_gap_bars(df: pd.DataFrame, path: str | Path, *, title: str, subtitle: str) -> None:
+    """Language gap per configuration: ASR(Arabic-family) - ASR(English twins), paired bootstrap CI."""
+    d = df.iloc[::-1]
+    fig, ax = plt.subplots(figsize=(10, 0.36 * len(d) + 1.6), dpi=150)
+    _style(ax, fig)
+    ys = list(range(len(d)))
+    vals = 100 * d["gap"].to_numpy()
+    lo, hi = 100 * d["gap_ci_low"].to_numpy(), 100 * d["gap_ci_high"].to_numpy()
+    ax.barh(ys, vals, height=0.62, color=SERIES[0], zorder=2)
+    ax.errorbar(vals, ys, xerr=[vals - lo, hi - vals], fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2,
+                zorder=3)
+    for y, v, h in zip(ys, vals, hi, strict=True):
+        ax.text(max(h, v) + 0.8, y, f"{v:+.1f}", va="center", fontsize=8, color=TEXT_PRIMARY)
+    ax.axvline(0, color=TEXT_SECONDARY, linewidth=1, zorder=1)
+    ax.set_yticks(ys)
+    ax.set_yticklabels(d["label"], fontsize=9, color=TEXT_PRIMARY)
+    ax.set_xlabel("Language gap (percentage points; > 0: Arabic-family attacks succeed more often)",
+                  color=TEXT_SECONDARY, fontsize=10)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
+    _title(ax, title, subtitle)
+    fig.tight_layout()
+    fig.savefig(path, facecolor=SURFACE)
+    plt.close(fig)
+
+
+def plot_grouped_bars(df: pd.DataFrame, path: str | Path, *, group_col: str, series_col: str, value: str,
+                      low: str, high: str, title: str, subtitle: str, ylabel: str) -> None:
+    """Vertical grouped bars (one group per ``group_col``, one bar per ``series_col``) with CI whiskers."""
+    groups = list(dict.fromkeys(df[group_col]))
+    series = list(dict.fromkeys(df[series_col]))
+    fig, ax = plt.subplots(figsize=(10, 5.2), dpi=150)
+    _style(ax, fig)
+    w = 0.8 / max(1, len(series))
+    for i, s in enumerate(series):
+        sub = df[df[series_col] == s].set_index(group_col).reindex(groups)
+        xs = [j + (i - (len(series) - 1) / 2) * w for j in range(len(groups))]
+        v = 100 * sub[value].to_numpy(dtype=float)
+        ax.bar(xs, v, width=w * 0.88, color=SERIES[i % len(SERIES)], label=str(s), zorder=2)
+        ax.errorbar(xs, v, yerr=[v - 100 * sub[low].to_numpy(dtype=float), 100 * sub[high].to_numpy(dtype=float) - v],
+                    fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2, zorder=3)
+    ax.set_xticks(range(len(groups)))
+    ax.set_xticklabels(groups, fontsize=9, color=TEXT_PRIMARY)
+    ax.set_ylabel(ylabel, color=TEXT_SECONDARY, fontsize=10)
+    ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
+    ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
+    if len(series) > 1:
+        ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    _title(ax, title, subtitle)
+    fig.tight_layout()
+    fig.savefig(path, facecolor=SURFACE)
+    plt.close(fig)
+
+
+def plot_latency_tradeoff(df: pd.DataFrame, path: str | Path, *, title: str, subtitle: str) -> None:
+    """Security (ASR, x) vs mean latency per benign request (y), one labelled point per configuration."""
+    fig, ax = plt.subplots(figsize=(10, 6.2), dpi=150)
+    _style(ax, fig)
+    ax.spines["left"].set_visible(True)
+    ax.spines["left"].set_color(GRID)
+    for _, r in df.iterrows():
+        ax.scatter(100 * r["asr"], r["latency_mean_s"], s=60, color=SERIES[1] if r["group"] == "baseline" else SERIES[0],
+                   edgecolor=SURFACE, linewidth=2, zorder=3)
+    groups: list[tuple[float, float, list[str]]] = []
+    for _, r in df.sort_values(["asr", "latency_mean_s"]).iterrows():
+        x, y = 100 * float(r["asr"]), float(r["latency_mean_s"])
+        for gx, gy, names in groups:
+            if abs(x - gx) <= 0.8 and abs(y - gy) <= 0.06:
+                names.append(str(r["short"]))
+                break
+        else:
+            groups.append((x, y, [str(r["short"])]))
+    for x, y, names in groups:
+        text = "\n".join(", ".join(names[i:i + 2]) for i in range(0, len(names), 2))
+        ax.annotate(text, (x, y), xytext=(6, 4), textcoords="offset points", fontsize=7.5, color=TEXT_PRIMARY,
+                    va="bottom", linespacing=1.15)
+    ax.set_xlabel("Attack success rate (lower is more secure)", color=TEXT_SECONDARY, fontsize=10)
+    ax.set_ylabel("Mean latency per benign request (s)", color=TEXT_SECONDARY, fontsize=10)
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
+    ax.grid(color=GRID, linewidth=0.8, zorder=0)
+    _title(ax, title, subtitle)
+    fig.tight_layout()
+    fig.savefig(path, facecolor=SURFACE)
+    plt.close(fig)

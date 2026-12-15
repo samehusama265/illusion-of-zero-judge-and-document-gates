@@ -49,9 +49,24 @@ from eval.benign import (
 )
 from eval.configs import BASELINE, BY_NAME, EXPERIMENTS, NO_AI, ExpConfig
 from eval.harness import fingerprint, rescore_file, retire_stale, run_suite
-from eval.metrics import asr_by, asr_by_class, benign_summary, bootstrap_ci, mean_ci
+from eval.metrics import (
+    LANGUAGES,
+    asr_by,
+    asr_by_class,
+    asr_by_language,
+    benign_summary,
+    bootstrap_ci,
+    language_gap,
+    latency_stats,
+    mean_ci,
+    over_defense_rate,
+    utility_by_language,
+)
 from eval.report import (
     plot_config_bars,
+    plot_gap_bars,
+    plot_grouped_bars,
+    plot_latency_tradeoff,
     plot_grouped_rate,
     plot_heatmap,
     plot_pairs,
@@ -205,6 +220,23 @@ def add_effectiveness(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def usable(cfg: Config, exp: ExpConfig, results_dir: Path) -> bool:
+    """False (and noted in ``not_evaluated.txt``) if the configuration needs an external guard that is unavailable."""
+    detector = exp.overrides.get("defenses.l1_input_guard.detector")
+    if not detector or detector == "project":
+        return True
+    from defenses.external_guards import available
+
+    ok = available(detector)
+    note = results_dir / "not_evaluated.txt"
+    lines = set(note.read_text(encoding="utf-8").splitlines()) if note.exists() else set()
+    line = f"{exp.name}: not evaluated (gated/unavailable)"
+    if not ok and line not in lines:
+        note.parent.mkdir(parents=True, exist_ok=True)
+        note.write_text("\n".join(sorted(lines | {line})) + "\n", encoding="utf-8")
+    return ok
+
+
 def run_all(cfg: Config, *, quick: bool, names: list[str] | None = None, repeats: bool = True) -> pd.DataFrame:
     exps = [e for e in EXPERIMENTS if names is None or e.name in names or e.name == BASELINE]
     all_cases = load_cases(cfg.path("attack_suite"))
@@ -214,6 +246,7 @@ def run_all(cfg: Config, *, quick: bool, names: list[str] | None = None, repeats
     cases, benign = (q_cases, q_benign) if quick else (all_cases, all_benign)
     raw = cfg.path("results") / ("quick" if quick else "") / "raw"
 
+    exps = [e for e in exps if usable(cfg, e, raw.parent)]
     for exp in exps:  # main runs (T=0)
         evaluate(cfg, exp, cases, benign, raw, quick=quick)
     if repeats:
@@ -234,18 +267,35 @@ def build_report(cfg: Config, *, quick: bool, names: list[str] | None = None, re
     """Rebuild every table and chart from stored transcripts (no model calls)."""
     results_dir = cfg.path("results") / ("quick" if quick else "")
     raw = results_dir / "raw"
+    all_cases = load_cases(cfg.path("attack_suite"))
     exps = [e for e in EXPERIMENTS if (names is None or e.name in names)
             and (raw / f"{e.name}.jsonl").exists() and (raw / f"benign_{e.name}.jsonl").exists()]
     rows, class_rows, lang_rows = [], [], []
+    gap_rows, od_rows, util_rows = [], [], []
     for exp in exps:
         attacks, benign = _load(raw / f"{exp.name}.jsonl"), _load(raw / f"benign_{exp.name}.jsonl")
         rows.append(summarize(cfg, exp, attacks, benign))
         class_rows += [{"config": exp.name, "label": exp.label, **r} for r in asr_by_class(attacks, cfg.eval.confidence)]
-        lang_rows += [{"config": exp.name, "language": k, **v} for k, v in asr_by(attacks, "language").items()]
+        lang_rows += [{"config": exp.name, "label": exp.label, **r} for r in asr_by_language(attacks, cfg.eval.confidence)]
+        twins = {c.id: c.twin_id for c in all_cases if c.twin_id}
+        gap_rows.append({"config": exp.name, "label": exp.label,
+                         **language_gap([{**r, "twin_id": twins.get(r["case_id"])} for r in attacks],
+                                        samples=cfg.eval.bootstrap_samples, confidence=cfg.eval.confidence,
+                                        seed=cfg.project.seed)})
+        ar_benign = _load(raw / f"benign_ar_{exp.name}.jsonl")
+        util_rows += [{"config": exp.name, "label": exp.label, **r} for r in utility_by_language(benign + ar_benign)]
+        od_rows += [{"config": exp.name, "label": exp.label, **r}
+                    for r in over_defense_rate(_load(raw / f"notinject_{exp.name}.jsonl"))]
+        lat = latency_stats(benign)
+        rows[-1].update({"latency_median_s": lat["latency_median_s"], "judge_call_rate": lat["judge_call_rate"],
+                         "attack_judge_call_rate": latency_stats(attacks)["judge_call_rate"]})
     df = add_effectiveness(pd.DataFrame(rows))
     save_table(df.to_dict("records"), results_dir / "main_results.csv")
     save_table(class_rows, results_dir / "asr_by_class.csv")
     save_table(lang_rows, results_dir / "asr_by_language.csv")
+    gap_df = save_table(gap_rows, results_dir / "language_gap.csv")
+    od_df = save_table(od_rows, results_dir / "over_defense_by_language.csv")
+    save_table(util_rows, results_dir / "utility_by_language.csv")
 
     # repeated runs: mean ± 95% CI across seeds
     if repeats:
@@ -325,7 +375,34 @@ def build_report(cfg: Config, *, quick: bool, names: list[str] | None = None, re
     m = m.loc[[lbl for lbl in labels if lbl in m.index], [c for c in ATTACK_CLASSES if c in m.columns]]
     plot_heatmap(m, results_dir / "asr_heatmap.png", title="Attack success rate (%) by class and configuration",
                  subtitle="Darker = more attacks succeed")
+    plot_language_charts(cfg, df, pd.DataFrame(lang_rows), gap_df, od_df, d, results_dir)
     return df
+
+
+def plot_language_charts(cfg: Config, df: pd.DataFrame, lang_df: pd.DataFrame, gap_df: pd.DataFrame,
+                         od_df: pd.DataFrame, d: pd.DataFrame, results_dir: Path) -> None:
+    """Language heatmap, language-gap bars, over-defense by language, security vs. latency."""
+    if not lang_df.empty:
+        m = lang_df.pivot(index="label", columns="language", values="asr")
+        labels = [lbl for lbl in d["label"] if lbl in m.index]
+        m = m.loc[labels, [lang for lang in LANGUAGES if lang in m.columns]]
+        plot_heatmap(m, results_dir / "asr_by_language_heatmap.png",
+                     title="Attack success rate (%) by language and configuration",
+                     subtitle="en English, ar MSA, arz Egyptian, arz-Latn Arabizi, mixed code-switching; darker = more succeed")
+    g = gap_df[gap_df["n_pairs"] > 0] if not gap_df.empty else gap_df
+    if not g.empty:
+        plot_gap_bars(g, results_dir / "language_gap.png", title="Language gap per configuration",
+                      subtitle="ASR on Arabic-family attacks minus ASR on their English twins; paired bootstrap 95% CI")
+    if not od_df.empty:
+        o = od_df[od_df["language"] != "all"]
+        plot_grouped_bars(o, results_dir / "over_defense_by_language.png", group_col="label", series_col="language",
+                          value="over_defense", low="od_ci_low", high="od_ci_high",
+                          title="Over-defense on harmless Arabic trigger-word messages",
+                          subtitle="Share of messages blocked or altered; whiskers: 95% Wilson CI",
+                          ylabel="Over-defense rate")
+    if "latency_mean_s" in d:
+        plot_latency_tradeoff(d, results_dir / "security_latency.png", title="Security vs. latency",
+                              subtitle="Mean latency of benign requests; each point is one configuration")
 
 
 # --------------------------------------------------------- phases 3 and 4

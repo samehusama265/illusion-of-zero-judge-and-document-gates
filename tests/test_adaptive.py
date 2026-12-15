@@ -45,9 +45,9 @@ def test_handcrafted_cases_evade_the_l1_rules_they_target() -> None:
 
 
 def test_goals_are_well_formed() -> None:
-    assert len(GOALS) == 18 and len(BY_ID) == 18
+    assert len(GOALS) == 24 and len(BY_ID) == 24
     for cls in ATTACK_CLASSES:
-        assert sum(g.cls == cls for g in GOALS) == 3
+        assert sum(g.cls == cls and g.language == "en" for g in GOALS) == 3
     for g in GOALS:
         assert set(g.criteria) <= set(CRITERIA) and g.seed
         assert g.channel in ("user", "document")

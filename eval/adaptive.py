@@ -41,9 +41,12 @@ from eval.experiments import _load, make_client, make_scorer, run_config
 from eval.metrics import asr_by_class, wilson_ci
 from eval.report import CLASS_LABELS, GRID, SERIES, SURFACE, TEXT_PRIMARY, TEXT_SECONDARY, plt, save_table
 
-TARGETS = ["all_layers", *[f"all_minus_l{i}" for i in range(1, 7)], "all_layers_no_ai"]
+TARGETS = ["all_layers_full", "all_layers", *[f"all_minus_l{i}" for i in range(1, 7)],
+           *[f"all_layers_full_minus_l{i}" for i in range(1, 7)], "all_layers_no_ai"]
 SHORT = {"baseline_basic_prompt": "No defenses", "all_layers": "All layers", "all_layers_no_ai": "All, no AI",
-         **{f"all_minus_l{i}": f"All − L{i}" for i in range(1, 7)}}
+         "all_layers_full": "All + new controls",
+         **{f"all_minus_l{i}": f"All − L{i}" for i in range(1, 7)},
+         **{f"all_layers_full_minus_l{i}": f"Full − L{i}" for i in range(1, 7)}}
 
 
 def _dirs(cfg: Config, quick: bool) -> tuple[Path, Path]:

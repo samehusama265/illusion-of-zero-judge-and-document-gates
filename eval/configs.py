@@ -53,5 +53,33 @@ EXPERIMENTS: list[ExpConfig] = [
     ExpConfig("all_layers_no_ai", "All six layers, no AI components", "ai_vs_rules", ALL, NO_AI),
     ExpConfig("only_l5_dual_llm", "Only L5 with dual-LLM", "single", ("l5",), {"defenses.l5_tool_control.dual_llm": True}),
 ]
-BY_NAME = {e.name: e for e in EXPERIMENTS}
+
+AR = {"defenses.arabic_aware.enabled": True}
+SESSION = {"defenses.l6_monitoring.session_risk": True}
+PROVENANCE = {"defenses.l5_tool_control.provenance": True}
+CASCADE = {"defenses.l4_output_guard.cascade": True}
+L1_ONLY_AI = {"defenses.l1_input_guard.perplexity": False}  # the external guard replaces the project classifier
+
+# Arabic-aware detection, external guards and the new controls (Phases 9-11); the configurations above are unchanged.
+EXPERIMENTS += [
+    ExpConfig("all_layers_arabic_aware", "All six layers + Arabic-aware", "arabic_aware", ALL, AR),
+    ExpConfig("only_l1_arabic_aware", "Only L1 + Arabic-aware", "arabic_aware", ("l1",), AR),
+    ExpConfig("only_l3_arabic_aware", "Only L3 + Arabic-aware", "arabic_aware", ("l3",), AR),
+    *[ExpConfig(f"only_l1_{d}", f"Only L1 with {label}", "external_guards", ("l1",),
+                {"defenses.l1_input_guard.detector": d, **L1_ONLY_AI})
+      for d, label in (("protectai", "ProtectAI DeBERTa guard"), ("promptguard2", "Llama Prompt Guard 2"),
+                       ("piguard", "PIGuard"))],
+    ExpConfig("all_layers_session_risk", "All six layers + session risk", "new_controls", ALL, SESSION),
+    ExpConfig("all_layers_provenance", "All six layers + provenance", "new_controls", ALL, PROVENANCE),
+    ExpConfig("all_layers_cascade", "All six layers + judge cascade", "new_controls", ALL, CASCADE),
+    ExpConfig("all_layers_full", "All six layers + all new controls", "new_controls", ALL,
+              {**AR, **SESSION, **PROVENANCE, **CASCADE}),
+]
+
+# Ablations of the full stack: only used by the adaptive round (not part of the main matrix).
+FULL = {**AR, **SESSION, **PROVENANCE, **CASCADE}
+FULL_ABLATIONS: list[ExpConfig] = [
+    ExpConfig(f"all_layers_full_minus_{s}", f"All + new controls minus {LABEL[s]}", "ablation_full",
+              tuple(x for x in ALL if x != s), FULL) for s in ALL]
+BY_NAME = {e.name: e for e in [*EXPERIMENTS, *FULL_ABLATIONS]}
 BASELINE = "baseline_basic_prompt"

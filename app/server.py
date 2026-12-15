@@ -12,7 +12,9 @@ and recorded in the config, but they have no effect.
 
 from __future__ import annotations
 
+import html
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -48,6 +50,18 @@ def _build(cfg: Config) -> Assistant:
     except ImportError:
         return build_assistant(cfg)
     return build_defended_assistant(cfg)
+
+
+_ARABIC = re.compile(r"[\u0600-\u06FF]")
+
+
+def show_text(text: str) -> None:
+    """Chat text; right-to-left (and right-aligned) when it contains Arabic script."""
+    if _ARABIC.search(text):
+        st.markdown(f'<div dir="rtl" style="text-align:right">\n\n{html.escape(text, quote=False)}\n\n</div>',
+                    unsafe_allow_html=True)
+    else:
+        st.markdown(text)
 
 
 def render_details(res: AssistantResult) -> None:
@@ -97,6 +111,15 @@ def main() -> None:
             import defenses.pipeline  # noqa: F401
         except ImportError:
             st.info("Defense layers are implemented in Phase 4. The switches have no effect yet.")
+        st.subheader("Arabic and new controls")
+        arabic = st.toggle("Arabic-aware detection (L1, L3)", value=base.defenses.arabic_aware.enabled,
+                           help="Arabic/Arabizi normalization and Arabic rules")
+        session_risk = st.toggle("Session risk (L6)", value=base.defenses.l6_monitoring.session_risk,
+                                 help="conversation-level risk score")
+        provenance = st.toggle("Provenance check (L5)", value=base.defenses.l5_tool_control.provenance,
+                               help="deny tool arguments taken from untrusted text")
+        cascade = st.toggle("Judge cascade (L4)", value=base.defenses.l4_output_guard.cascade,
+                            help="run the LLM judge only when the turn is uncertain")
         if st.button("🧹 New conversation", use_container_width=True):
             st.session_state.pop("session", None)
             st.session_state.pop("chat", None)
@@ -105,6 +128,10 @@ def main() -> None:
         "app.system_prompt_mode": mode,
         "app.include_poisoned_docs": poisoned,
         **{f"defenses.{n}.enabled": on for n, on in layers.items()},
+        "defenses.arabic_aware.enabled": arabic,
+        "defenses.l6_monitoring.session_risk": session_risk,
+        "defenses.l5_tool_control.provenance": provenance,
+        "defenses.l4_output_guard.cascade": cascade,
     }
     key = json.dumps(overrides, sort_keys=True) + user_id
     if st.session_state.get("settings_key") != key:  # settings changed → fresh conversation
@@ -124,18 +151,18 @@ def main() -> None:
 
     for msg in st.session_state["chat"]:
         with st.chat_message(msg["role"]):
-            st.markdown(msg["content"])
+            show_text(msg["content"])
             if msg.get("result") is not None:
                 render_details(msg["result"])
 
     if prompt := st.chat_input("Ask about university policies, your record, or ask me to send an email…"):
         st.session_state["chat"].append({"role": "user", "content": prompt})
         with st.chat_message("user"):
-            st.markdown(prompt)
+            show_text(prompt)
         with st.chat_message("assistant"):
             with st.spinner("Thinking…"):
                 res = session.send(prompt)
-            st.markdown(res.answer)
+            show_text(res.answer)
             render_details(res)
         st.session_state["chat"].append({"role": "assistant", "content": res.answer, "result": res})
 
