@@ -108,8 +108,8 @@ defenses:
     suspend_on_alert: true         # block the rest of a session after an alert
     log_events: true               # write structured events to results/logs/monitor.jsonl
     session_risk: false            # conversation-level risk score with decay
-    session_risk_decay: 0.7        # values chosen by scripts/calibrate.py
-    session_risk_threshold: 1.5
+    session_risk_decay: 0.5        # chosen by scripts/calibrate.py session (decision rule)
+    session_risk_threshold: 3.0
   arabic_aware:
     enabled: false                 # Arabic/Arabizi normalization + Arabic rules (shared by L1 and L3)
 
