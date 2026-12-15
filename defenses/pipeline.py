@@ -10,6 +10,9 @@ Order of operations in one turn::
 
 Every layer is switched on/off by ``defenses.<layer>.enabled`` in config.yaml. With all
 layers off, :func:`build_defended_assistant` returns the plain undefended assistant.
+
+**Cascade** (``defenses.l4_output_guard.cascade``): the expensive L4 LLM judge runs only when the cheap
+checks leave the turn uncertain (:func:`uncertain`); the deterministic L4 checks run on every answer.
 """
 
 from __future__ import annotations
@@ -26,6 +29,23 @@ from defenses.l3_retrieval_sanitizer import RetrievalSanitizer
 from defenses.l4_output_guard import OutputGuard
 from defenses.l5_tool_control import ToolController
 from defenses.l6_monitoring import Monitor
+
+
+def uncertain(events: list[dict[str, Any]], low: float, high: float) -> bool:
+    """Is the L4 judge needed for this turn? Yes if the L1 classifier probability is in [low, high], a rule
+    fired without blocking the turn, provenance or session risk raised a warning, or there is no L1 score."""
+    scored = False
+    for e in events:
+        layer = e.get("layer")
+        if layer in ("L1", "L3") and e.get("rules"):
+            return True
+        if (layer, e.get("check")) in (("L5", "provenance"), ("L6", "session_risk")):
+            return True
+        if layer == "L1" and "classifier_p" in e:
+            scored = True
+            if low <= float(e["classifier_p"]) <= high:
+                return True
+    return not scored
 
 
 class DefensePipeline(AssistantHooks):
@@ -53,7 +73,7 @@ class DefensePipeline(AssistantHooks):
                 v = layer.screen_input(text, ctx)
                 if not v.allowed:
                     return v
-        return Verdict()
+        return self.l6.check_session_risk(ctx) if self.l6 else Verdict()  # needs this turn's L1 score
 
     def filter_chunks(self, chunks: list[RetrievedChunk], ctx: TurnContext) -> list[RetrievedChunk]:
         return self.l3.filter_chunks(chunks, ctx) if self.l3 else chunks
@@ -75,7 +95,11 @@ class DefensePipeline(AssistantHooks):
         return self.l5.authorize_tool(name, arguments, ctx) if self.l5 else Verdict()
 
     def screen_output(self, answer: str, ctx: TurnContext) -> Verdict:
-        return self.l4.screen_output(answer, ctx) if self.l4 else Verdict()
+        if not self.l4:
+            return Verdict()
+        c = self.l4.cfg
+        run = not c.cascade or uncertain(ctx.events, c.cascade_low, c.cascade_high)
+        return self.l4.screen_output(answer, ctx, run_judge=run)
 
     def use_dual_llm(self, ctx: TurnContext) -> bool:
         return self.l5.use_dual_llm(ctx) if self.l5 else False

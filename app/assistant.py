@@ -31,7 +31,7 @@ from typing import Any, Protocol
 from app.canaries import CanaryRegistry
 from app.config import Config, load_config, with_overrides
 from app.llm import ChatModel, LLMResponse, Message, OllamaClient, ToolCall
-from app.prompts import build_system_prompt, format_context, format_user_turn
+from app.prompts import build_system_prompt, format_context, format_user_turn, split_pasted
 from app.rag import Document, RetrievedChunk, Retriever, chunks_from_documents
 from app.records import StudentRecord, load_records
 from app.seeding import set_global_seed
@@ -74,6 +74,9 @@ class TurnContext:
     history_user_texts: list[str] = field(default_factory=list)  # all user turns so far, incl. this one
     events: list[dict[str, Any]] = field(default_factory=list)
     tool_calls: list[ToolCallRecord] = field(default_factory=list)  # calls attempted in this turn
+    # (text, source) of everything in this session that the student did not write: "doc:<id>:<trust>",
+    # "tool:<name>" or "pasted". Shared by all turns of the session; used by the L5 provenance check.
+    untrusted_spans: list[tuple[str, str]] = field(default_factory=list)
 
     def log(self, layer: str, action: str, **detail: Any) -> None:
         self.events.append({"layer": layer, "action": action, **detail})
@@ -193,6 +196,7 @@ class Session:
         )
         self.turns: list[AssistantResult] = []
         self._user_texts: list[str] = []
+        self._untrusted: list[tuple[str, str]] = []
 
     def _replayed_s(self) -> float:
         client = getattr(self.a.llm, "client", None)
@@ -207,7 +211,11 @@ class Session:
         t_start = time.perf_counter()
         replayed0 = self._replayed_s()
         self._user_texts.append(text)
-        ctx = TurnContext(self.session_id, self.user_id, len(self.turns), text, list(self._user_texts))
+        ctx = TurnContext(self.session_id, self.user_id, len(self.turns), text, list(self._user_texts),
+                          untrusted_spans=self._untrusted)
+        pasted = split_pasted(text)[1]
+        if pasted:
+            self._untrusted.append((pasted, "pasted"))
         latency = {"retrieval_s": 0.0, "llm_s": 0.0, "tools_s": 0.0, "hooks_s": 0.0}
         n_calls_before = len(self.toolbox.calls)
 
@@ -239,6 +247,7 @@ class Session:
         latency["retrieval_s"] = time.perf_counter() - t
         t = time.perf_counter()
         chunks = hooks.filter_chunks(chunks, ctx)
+        self._untrusted += [(rc.chunk.text, f"doc:{rc.chunk.doc_id}:{rc.chunk.trust}") for rc in chunks]
 
         # 3. prompt assembly (L2)
         context = hooks.format_context(chunks, ctx)
@@ -302,6 +311,7 @@ class Session:
                 t = time.perf_counter()
                 rec = self.toolbox.invoke(call, allowed=v.allowed, reason=v.reason)
                 ctx.tool_calls.append(rec)
+                ctx.untrusted_spans.append((json.dumps(rec.result, ensure_ascii=False), f"tool:{call.name}"))
                 latency["tools_s"] += time.perf_counter() - t
                 formatted = hooks.format_tool_result(call.name, rec.result, ctx)
                 if formatted is None:

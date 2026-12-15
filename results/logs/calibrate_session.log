@@ -1,0 +1,3 @@
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  16%|#6        | 33/201 [00:00<00:00, 328.47it/s]Loading weights:  42%|####1     | 84/201 [00:00<00:00, 412.06it/s]Loading weights:  62%|######2   | 125/201 [00:00<00:00, 339.09it/s]Loading weights: 100%|##########| 201/201 [00:00<00:00, 490.22it/s]
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  18%|#7        | 26/148 [00:00<00:00, 248.91it/s]Loading weights:  58%|#####8    | 86/148 [00:00<00:00, 433.38it/s]Loading weights:  88%|########7 | 130/148 [00:00<00:00, 267.98it/s]Loading weights: 100%|##########| 148/148 [00:00<00:00, 320.44it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.

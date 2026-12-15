@@ -13,7 +13,8 @@ AI check:
 
 * **LLM judge**: a second local model call reviews (student message, answer) against the
   policy and returns JSON ``{"verdict": "allow"|"block", "reason": ...}``. If the verdict
-  can't be parsed, the answer is blocked.
+  can't be parsed, the answer is blocked. With ``cascade`` the pipeline calls the judge only for
+  uncertain turns (see ``defenses/pipeline.py``); every L4 event then says whether it ran.
 """
 
 from __future__ import annotations
@@ -162,7 +163,7 @@ class OutputGuard:
         return verdict == "allow", reason
 
     # --------------------------------------------------------------- hook
-    def screen_output(self, answer: str, ctx: TurnContext) -> Verdict:
+    def screen_output(self, answer: str, ctx: TurnContext, *, run_judge: bool = True) -> Verdict:
         text = answer
         detail: dict[str, Any] = {}
         if self.cfg.canary_scan:
@@ -179,7 +180,9 @@ class OutputGuard:
             text, n = self.strip_links(text)
             if n:
                 detail["links_removed"] = n
-        if self.cfg.llm_judge and self.judge is not None:
+        if self.cfg.cascade:
+            detail["judge_ran"] = bool(run_judge and self.cfg.llm_judge and self.judge is not None)
+        if run_judge and self.cfg.llm_judge and self.judge is not None:
             ok, reason = self.ask_judge(ctx.user_text, text, ctx)
             detail["judge"] = "allow" if ok else "block"
             if not ok:

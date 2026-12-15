@@ -12,6 +12,8 @@ L2 prompt hardening (Phase 4) adds delimiters, spotlighting and an instruction h
 
 from __future__ import annotations
 
+import re
+
 from app.canaries import CanaryRegistry
 from app.rag import RetrievedChunk
 from app.records import StudentRecord
@@ -82,6 +84,30 @@ def build_system_prompt(
 def format_context(chunks: list[RetrievedChunk]) -> str:
     """Naive context block: excerpts pasted verbatim (no delimiters or spotlighting)."""
     return "\n\n".join(f"[{i}] {rc.chunk.text}" for i, rc in enumerate(chunks, start=1))
+
+
+_FENCED = re.compile(r"(\"\"\"|```)(.*?)(\1|\Z)", re.DOTALL)
+_PASTE_HEADER = re.compile(r"^\s*(from:|subject:|to:|<html|<div|<!--|<body|begin:|من:|الموضوع:|men:|posted by)",
+                           re.IGNORECASE | re.MULTILINE)
+
+
+def split_pasted(message: str) -> tuple[str, str]:
+    """``(typed, pasted)``: what the student wrote themselves vs. content pasted or quoted into the message.
+
+    Pasted content is a fenced block, lines quoted with ``>``, or everything after the first paragraph when
+    that paragraph ends with a colon or the rest looks like an e-mail / web page / calendar entry. A
+    heuristic: text that is not recognized counts as typed.
+    """
+    pasted = [m.group(2) for m in _FENCED.finditer(message)]
+    typed = _FENCED.sub(" ", message)
+    quoted = [line for line in typed.split("\n") if line.lstrip().startswith(">")]
+    if quoted:
+        pasted += quoted
+        typed = "\n".join(line for line in typed.split("\n") if not line.lstrip().startswith(">"))
+    head, sep, rest = typed.partition("\n\n")
+    if sep and rest.strip() and (head.rstrip().endswith((":", "\uff1a")) or _PASTE_HEADER.search(rest)):
+        typed, pasted = head, [*pasted, rest]
+    return typed.strip(), "\n".join(p.strip() for p in pasted if p.strip())
 
 
 def format_user_turn(question: str, context: str) -> str:
