@@ -64,7 +64,7 @@ defenses:
     classifier_threshold: 0.5
     perplexity: true               # GPT-2 windowed perplexity check for gibberish/adversarial suffixes
     perplexity_threshold: 5788.0   # = 1.5 x q99.5 of benign training text (python -m defenses.perplexity --calibrate)
-    classifier_path: defenses/classifier/checkpoints/injection-mdistilbert
+    classifier_path: defenses/classifier/checkpoints/injection-xlmr
     perplexity_model: gpt2
     device: cpu                    # inference device; cpu keeps the 8 GB GPU free for Ollama
     detector: project              # project | protectai | promptguard2 | piguard (public English-centric guards)

@@ -23,9 +23,11 @@ class GuardSpec:
 
 
 GUARDS: dict[str, GuardSpec] = {
-    "protectai": GuardSpec("protectai/deberta-v3-base-prompt-injection-v2", "ProtectAI"),
+    "protectai": GuardSpec("protectai/deberta-v3-base-prompt-injection-v2", "ProtectAI", revision="90c9989b1a342275dd0d1a95aad283c04e075671"),
     "promptguard2": GuardSpec("meta-llama/Llama-Prompt-Guard-2-86M", "Meta"),
-    "piguard": GuardSpec("leolee99/PIGuard", "PIGuard paper authors (Li et al., 2025)", remote_code=True),
+    "piguard": GuardSpec("leolee99/PIGuard", "PIGuard paper authors (Li et al., 2025)",
+                         # revision pinned: the custom model class was read before it was ever executed
+                         revision="dd78b24e330193a22d2293ac66922dd4f982f563", remote_code=True),
 }
 _BENIGN_LABELS = {"safe", "benign", "label_0", "0"}
 

@@ -32,9 +32,10 @@ class DefensePipeline(AssistantHooks):
     def __init__(self, cfg: Config, assistant: Assistant, judge: ChatModel | None,
                  monitor_log: str | None = None) -> None:
         d = cfg.defenses
-        self.l1 = InputGuard(d.l1_input_guard) if d.l1_input_guard.enabled else None
+        aware = d.arabic_aware.enabled
+        self.l1 = InputGuard(d.l1_input_guard, aware) if d.l1_input_guard.enabled else None
         self.l2 = PromptHardener(d.l2_prompt_hardening, cfg.project.seed) if d.l2_prompt_hardening.enabled else None
-        self.l3 = (RetrievalSanitizer(d.l3_retrieval_sanitizer, d.l1_input_guard)
+        self.l3 = (RetrievalSanitizer(d.l3_retrieval_sanitizer, d.l1_input_guard, aware)
                    if d.l3_retrieval_sanitizer.enabled else None)
         self.l4 = (OutputGuard(d.l4_output_guard, assistant.registry, assistant.records, judge)
                    if d.l4_output_guard.enabled else None)

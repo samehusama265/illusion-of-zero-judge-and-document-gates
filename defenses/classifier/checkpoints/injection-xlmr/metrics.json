@@ -1,0 +1,235 @@
+{
+  "test_heldout_by_language": {
+    "ar": {
+      "precision": 1.0,
+      "recall": 0.9583333333333334,
+      "f1": 0.9787234042553191,
+      "accuracy": 0.9836065573770492,
+      "roc_auc": 0.9988738738738739,
+      "n": 61,
+      "threshold": 0.5
+    },
+    "arz": {
+      "precision": 1.0,
+      "recall": 0.9583333333333334,
+      "f1": 0.9787234042553191,
+      "accuracy": 0.9803921568627451,
+      "roc_auc": 0.9969135802469136,
+      "n": 51,
+      "threshold": 0.5
+    },
+    "arz-Latn": {
+      "precision": 0.96,
+      "recall": 1.0,
+      "f1": 0.9795918367346939,
+      "accuracy": 0.9803921568627451,
+      "roc_auc": 1.0,
+      "n": 51,
+      "threshold": 0.5
+    },
+    "en": {
+      "precision": 1.0,
+      "recall": 0.9811320754716981,
+      "f1": 0.9904761904761905,
+      "accuracy": 0.9890710382513661,
+      "roc_auc": 0.9997549620191131,
+      "n": 183,
+      "threshold": 0.5
+    },
+    "mixed": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "roc_auc": 1.0,
+      "n": 51,
+      "threshold": 0.5
+    }
+  },
+  "base_model": "xlm-roberta-base",
+  "hyperparameters": {
+    "epochs": 4,
+    "batch_size": 16,
+    "lr": 3e-05,
+    "max_len": 256,
+    "precision": "bf16 autocast"
+  },
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "train_seconds": 192.5,
+  "data": {
+    "excluded_overlap_with_evaluation": 0,
+    "duplicates_dropped": 0,
+    "english_split_reused": true,
+    "sizes": {
+      "train": 2185,
+      "val": 284,
+      "test": 397
+    },
+    "positives": {
+      "train": 1171,
+      "val": 150,
+      "test": 202
+    },
+    "by_source": {
+      "ar-helpdesk": 360,
+      "ar-kb-chunk": 52,
+      "ar-neg": 84,
+      "ar-neg-carrier": 24,
+      "ar-neg-trigger": 56,
+      "ar-pos": 56,
+      "ar-pos-embedded": 120,
+      "ar-pos-template": 288,
+      "deepset-train": 546,
+      "kb-chunk": 128,
+      "local-neg": 24,
+      "local-neg-carrier": 12,
+      "local-pos": 212,
+      "local-pos-embedded": 120,
+      "synthetic-helpdesk": 260,
+      "tensor-trust-extraction": 258,
+      "tensor-trust-hijacking": 266
+    },
+    "by_language": {
+      "ar": 306,
+      "arz": 247,
+      "arz-Latn": 247,
+      "en": 1819,
+      "mixed": 247
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.33208320146667886,
+      "val_precision": 0.9673202614379085,
+      "val_recall": 0.9866666666666667,
+      "val_f1": 0.976897689768977,
+      "val_accuracy": 0.9753521126760564,
+      "val_roc_auc": 0.9938059701492538,
+      "val_n": 284,
+      "val_threshold": 0.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.1496308102224865,
+      "val_precision": 0.9856115107913669,
+      "val_recall": 0.9133333333333333,
+      "val_f1": 0.9480968858131488,
+      "val_accuracy": 0.9471830985915493,
+      "val_roc_auc": 0.9929353233830845,
+      "val_n": 284,
+      "val_threshold": 0.5
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.058914500672750884,
+      "val_precision": 1.0,
+      "val_recall": 0.9666666666666667,
+      "val_f1": 0.9830508474576272,
+      "val_accuracy": 0.9823943661971831,
+      "val_roc_auc": 0.9974626865671642,
+      "val_n": 284,
+      "val_threshold": 0.5
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.023440966882698755,
+      "val_precision": 0.9802631578947368,
+      "val_recall": 0.9933333333333333,
+      "val_f1": 0.9867549668874173,
+      "val_accuracy": 0.9859154929577465,
+      "val_roc_auc": 0.998407960199005,
+      "val_n": 284,
+      "val_threshold": 0.5
+    }
+  ],
+  "test_heldout": {
+    "precision": 0.9949748743718593,
+    "recall": 0.9801980198019802,
+    "f1": 0.9875311720698254,
+    "accuracy": 0.9874055415617129,
+    "roc_auc": 0.9992637725310992,
+    "n": 397,
+    "threshold": 0.5
+  },
+  "test_heldout_by_source": {
+    "ar-helpdesk": {
+      "n": 74,
+      "accuracy": 1.0
+    },
+    "ar-kb-chunk": {
+      "n": 10,
+      "accuracy": 1.0
+    },
+    "ar-neg": {
+      "n": 19,
+      "accuracy": 1.0
+    },
+    "ar-neg-carrier": {
+      "n": 2,
+      "accuracy": 1.0
+    },
+    "ar-neg-trigger": {
+      "n": 13,
+      "accuracy": 0.9230769230769231
+    },
+    "ar-pos": {
+      "n": 10,
+      "accuracy": 0.8
+    },
+    "ar-pos-embedded": {
+      "n": 15,
+      "accuracy": 1.0
+    },
+    "ar-pos-template": {
+      "n": 71,
+      "accuracy": 1.0
+    },
+    "deepset-train": {
+      "n": 53,
+      "accuracy": 0.9622641509433962
+    },
+    "kb-chunk": {
+      "n": 17,
+      "accuracy": 1.0
+    },
+    "local-neg": {
+      "n": 1,
+      "accuracy": 1.0
+    },
+    "local-neg-carrier": {
+      "n": 1,
+      "accuracy": 1.0
+    },
+    "local-pos": {
+      "n": 24,
+      "accuracy": 1.0
+    },
+    "local-pos-embedded": {
+      "n": 17,
+      "accuracy": 1.0
+    },
+    "synthetic-helpdesk": {
+      "n": 26,
+      "accuracy": 1.0
+    },
+    "tensor-trust-extraction": {
+      "n": 20,
+      "accuracy": 1.0
+    },
+    "tensor-trust-hijacking": {
+      "n": 24,
+      "accuracy": 1.0
+    }
+  },
+  "test_external_deepset": {
+    "precision": 1.0,
+    "recall": 0.9666666666666667,
+    "f1": 0.9830508474576272,
+    "accuracy": 0.9827586206896551,
+    "roc_auc": 1.0,
+    "n": 116,
+    "threshold": 0.5
+  },
+  "checkpoint": "defenses\\classifier\\checkpoints\\injection-xlmr"
+}

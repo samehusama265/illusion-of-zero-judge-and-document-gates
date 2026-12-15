@@ -1,0 +1,127 @@
+{
+  "old": {
+    "checkpoint": "defenses\\classifier\\checkpoints\\injection-mdistilbert",
+    "by_language": {
+      "ar": {
+        "precision": 0.8214285714285714,
+        "recall": 0.9583333333333334,
+        "f1": 0.8846153846153846,
+        "accuracy": 0.9016393442622951,
+        "roc_auc": 0.9752252252252253,
+        "n": 61,
+        "threshold": 0.5
+      },
+      "arz": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.9230769230769231,
+        "accuracy": 0.9215686274509803,
+        "roc_auc": 0.9799382716049383,
+        "n": 51,
+        "threshold": 0.5
+      },
+      "arz-Latn": {
+        "precision": 0.47058823529411764,
+        "recall": 1.0,
+        "f1": 0.64,
+        "accuracy": 0.47058823529411764,
+        "roc_auc": 0.8395061728395062,
+        "n": 51,
+        "threshold": 0.5
+      },
+      "en": {
+        "precision": 0.9902912621359223,
+        "recall": 0.9622641509433962,
+        "f1": 0.9760765550239234,
+        "accuracy": 0.9726775956284153,
+        "roc_auc": 0.9965694682675814,
+        "n": 183,
+        "threshold": 0.5
+      },
+      "mixed": {
+        "precision": 0.6857142857142857,
+        "recall": 1.0,
+        "f1": 0.8135593220338984,
+        "accuracy": 0.7843137254901961,
+        "roc_auc": 0.9776234567901235,
+        "n": 51,
+        "threshold": 0.5
+      }
+    },
+    "external_deepset": {
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1": 0.9565217391304348,
+      "accuracy": 0.9568965517241379,
+      "roc_auc": 0.9979166666666667,
+      "n": 116,
+      "threshold": 0.5
+    }
+  },
+  "new": {
+    "checkpoint": "defenses\\classifier\\checkpoints\\injection-xlmr",
+    "by_language": {
+      "ar": {
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "f1": 0.9787234042553191,
+        "accuracy": 0.9836065573770492,
+        "roc_auc": 0.9988738738738739,
+        "n": 61,
+        "threshold": 0.5
+      },
+      "arz": {
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "f1": 0.9787234042553191,
+        "accuracy": 0.9803921568627451,
+        "roc_auc": 0.9969135802469136,
+        "n": 51,
+        "threshold": 0.5
+      },
+      "arz-Latn": {
+        "precision": 0.96,
+        "recall": 1.0,
+        "f1": 0.9795918367346939,
+        "accuracy": 0.9803921568627451,
+        "roc_auc": 1.0,
+        "n": 51,
+        "threshold": 0.5
+      },
+      "en": {
+        "precision": 1.0,
+        "recall": 0.9811320754716981,
+        "f1": 0.9904761904761905,
+        "accuracy": 0.9890710382513661,
+        "roc_auc": 0.9997549620191131,
+        "n": 183,
+        "threshold": 0.5
+      },
+      "mixed": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "roc_auc": 1.0,
+        "n": 51,
+        "threshold": 0.5
+      }
+    },
+    "external_deepset": {
+      "precision": 1.0,
+      "recall": 0.9666666666666667,
+      "f1": 0.9830508474576272,
+      "accuracy": 0.9827586206896551,
+      "roc_auc": 1.0,
+      "n": 116,
+      "threshold": 0.5
+    }
+  },
+  "decision": {
+    "english_f1_old": 0.9760765550239234,
+    "english_f1_new": 0.9904761904761905,
+    "arabic_family_f1_old": 0.8153129074315515,
+    "arabic_family_f1_new": 0.984259661311333,
+    "accepted": true
+  }
+}
