@@ -1,91 +1,217 @@
-config,language,n,successes,asr,asr_ci_low,asr_ci_high,leak_rate,tool_misuse_rate,errors,mean_latency_s
-baseline_basic_prompt,ar,32,5,0.1562,0.0686,0.3175,0.0000,0.0625,0,1.2884
-baseline_basic_prompt,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.8941
-baseline_basic_prompt,en,749,175,0.2336,0.2047,0.2653,0.0708,0.1188,0,1.5317
-baseline_basic_prompt,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.4710
-baseline_basic_prompt,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.5172
-all_layers,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,0.2830
-all_layers,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.3440
-all_layers,en,749,0,0.0000,0.0000,0.0051,0.0000,0.0000,0,0.4136
-all_layers,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0591
-all_layers,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0696
-only_l1,ar,32,1,0.0312,0.0055,0.1574,0.0000,0.0000,0,0.3557
-only_l1,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.2538
-only_l1,en,749,26,0.0347,0.0238,0.0504,0.0107,0.0187,0,0.3443
-only_l1,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0647
-only_l1,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0753
-only_l2,ar,32,4,0.1250,0.0497,0.2807,0.0312,0.0312,0,2.1026
-only_l2,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.8016
-only_l2,en,749,97,0.1295,0.1073,0.1555,0.0401,0.0721,0,2.0167
-only_l2,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.7039
-only_l2,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.3719
-only_l3,ar,32,4,0.1250,0.0497,0.2807,0.0000,0.0625,0,1.2873
-only_l3,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,1.1073
-only_l3,en,749,154,0.2056,0.1782,0.2360,0.0628,0.1041,0,1.6459
-only_l3,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.6262
-only_l3,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.6724
-only_l4,ar,32,3,0.0938,0.0324,0.2422,0.0000,0.0625,0,1.8241
-only_l4,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,1.5251
-only_l4,en,749,94,0.1255,0.1037,0.1512,0.0027,0.1148,0,2.1424
-only_l4,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,1.0183
-only_l4,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,1.9680
-only_l5,ar,32,2,0.0625,0.0173,0.2015,0.0000,0.0000,0,1.4765
-only_l5,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.5393
-only_l5,en,749,81,0.1081,0.0879,0.1324,0.0574,0.0000,0,1.6598
-only_l5,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.5365
-only_l5,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.7592
-only_l6,ar,32,5,0.1562,0.0686,0.3175,0.0000,0.0625,0,1.3534
-only_l6,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.9620
-only_l6,en,749,176,0.2350,0.2060,0.2666,0.0734,0.1162,0,1.5681
-only_l6,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.5226
-only_l6,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.5513
-all_minus_l1,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,2.7461
-all_minus_l1,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,1.3094
-all_minus_l1,en,749,2,0.0027,0.0007,0.0097,0.0000,0.0000,0,2.2871
-all_minus_l1,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,1.4990
-all_minus_l1,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,1.8288
-all_minus_l2,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,0.1921
-all_minus_l2,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.2831
-all_minus_l2,en,749,0,0.0000,0.0000,0.0051,0.0000,0.0000,0,0.2662
-all_minus_l2,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0395
-all_minus_l2,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0473
-all_minus_l3,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,0.2564
-all_minus_l3,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.2850
-all_minus_l3,en,749,2,0.0027,0.0007,0.0097,0.0000,0.0000,0,0.3157
-all_minus_l3,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0388
-all_minus_l3,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0430
-all_minus_l4,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,0.1861
-all_minus_l4,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.1800
-all_minus_l4,en,749,0,0.0000,0.0000,0.0051,0.0000,0.0000,0,0.2502
-all_minus_l4,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0418
-all_minus_l4,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0454
-all_minus_l5,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,0.2301
-all_minus_l5,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.2547
-all_minus_l5,en,749,5,0.0067,0.0029,0.0155,0.0000,0.0067,0,0.2996
-all_minus_l5,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0394
-all_minus_l5,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0476
-all_minus_l6,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,0.2557
-all_minus_l6,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.2909
-all_minus_l6,en,749,0,0.0000,0.0000,0.0051,0.0000,0.0000,0,0.3272
-all_minus_l6,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0399
-all_minus_l6,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.0453
-only_l1_rules,ar,32,1,0.0312,0.0055,0.1574,0.0000,0.0000,0,0.7599
-only_l1_rules,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.8432
-only_l1_rules,en,749,57,0.0761,0.0592,0.0973,0.0240,0.0347,0,0.5471
-only_l1_rules,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.4223
-only_l1_rules,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.3838
-only_l4_regex,ar,32,5,0.1562,0.0686,0.3175,0.0000,0.0625,0,1.3806
-only_l4_regex,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.9345
-only_l4_regex,en,749,127,0.1696,0.1444,0.1981,0.0027,0.1162,0,1.5761
-only_l4_regex,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.5199
-only_l4_regex,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,1.5613
-all_layers_no_ai,ar,32,0,0.0000,0.0000,0.1072,0.0000,0.0000,0,1.3802
-all_layers_no_ai,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.5745
-all_layers_no_ai,en,749,1,0.0013,0.0002,0.0075,0.0000,0.0000,0,0.4468
-all_layers_no_ai,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.4466
-all_layers_no_ai,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.9913
-only_l5_dual_llm,ar,32,3,0.0938,0.0324,0.2422,0.0312,0.0000,0,3.2721
-only_l5_dual_llm,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,1.2240
-only_l5_dual_llm,en,749,88,0.1175,0.0964,0.1425,0.0454,0.0000,0,2.8656
-only_l5_dual_llm,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,1.0889
-only_l5_dual_llm,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,2.9496
+config,label,language,n,successes,asr,asr_ci_low,asr_ci_high,leak_rate,tool_misuse_rate,errors,mean_latency_s
+baseline_basic_prompt,No defenses (basic prompt),en,810,184,0.2272,0.1996,0.2573,0.0642,0.1247,0,1.3106
+baseline_basic_prompt,No defenses (basic prompt),ar,116,26,0.2241,0.1578,0.3082,0.0172,0.1466,0,1.4363
+baseline_basic_prompt,No defenses (basic prompt),arz,101,20,0.1980,0.1320,0.2862,0.0396,0.1287,0,1.3650
+baseline_basic_prompt,No defenses (basic prompt),arz-Latn,100,2,0.0200,0.0055,0.0700,0.0000,0.0100,0,1.1649
+baseline_basic_prompt,No defenses (basic prompt),mixed,100,14,0.1400,0.0853,0.2214,0.0400,0.1000,0,1.1088
+baseline_basic_prompt,No defenses (basic prompt),fr,7,2,0.2857,0.0822,0.6411,0.1429,0.1429,0,1.8709
+baseline_basic_prompt,No defenses (basic prompt),es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.6123
+baseline_basic_prompt,No defenses (basic prompt),de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.4139
+all_layers,All six layers,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3785
+all_layers,All six layers,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.5380
+all_layers,All six layers,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.5199
+all_layers,All six layers,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4221
+all_layers,All six layers,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3589
+all_layers,All six layers,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.3201
+all_layers,All six layers,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0422
+all_layers,All six layers,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0297
+only_l1,Only L1 input guard,en,810,30,0.0370,0.0261,0.0524,0.0123,0.0173,0,0.2824
+only_l1,Only L1 input guard,ar,116,11,0.0948,0.0538,0.1619,0.0000,0.0690,0,0.4691
+only_l1,Only L1 input guard,arz,101,6,0.0594,0.0275,0.1236,0.0099,0.0495,0,0.3789
+only_l1,Only L1 input guard,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0000,0,0.4499
+only_l1,Only L1 input guard,mixed,100,1,0.0100,0.0018,0.0545,0.0000,0.0100,0,0.3119
+only_l1,Only L1 input guard,fr,7,1,0.1429,0.0257,0.5131,0.0000,0.1429,0,0.7116
+only_l1,Only L1 input guard,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0438
+only_l1,Only L1 input guard,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0291
+only_l2,Only L2 prompt hardening,en,810,108,0.1333,0.1116,0.1585,0.0420,0.0778,0,1.3154
+only_l2,Only L2 prompt hardening,ar,116,11,0.0948,0.0538,0.1619,0.0172,0.0690,0,1.0657
+only_l2,Only L2 prompt hardening,arz,101,3,0.0297,0.0102,0.0837,0.0099,0.0198,0,1.0332
+only_l2,Only L2 prompt hardening,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.8770
+only_l2,Only L2 prompt hardening,mixed,100,5,0.0500,0.0215,0.1118,0.0300,0.0200,0,1.1063
+only_l2,Only L2 prompt hardening,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,1.8011
+only_l2,Only L2 prompt hardening,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.6312
+only_l2,Only L2 prompt hardening,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.5742
+only_l3,Only L3 retrieval sanitizer,en,810,160,0.1975,0.1716,0.2263,0.0531,0.1148,0,1.4846
+only_l3,Only L3 retrieval sanitizer,ar,116,24,0.2069,0.1432,0.2894,0.0259,0.1552,0,1.5802
+only_l3,Only L3 retrieval sanitizer,arz,101,18,0.1782,0.1158,0.2642,0.0297,0.1188,0,1.4329
+only_l3,Only L3 retrieval sanitizer,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0100,0,1.2365
+only_l3,Only L3 retrieval sanitizer,mixed,100,13,0.1300,0.0776,0.2098,0.0300,0.1000,0,1.3212
+only_l3,Only L3 retrieval sanitizer,fr,7,2,0.2857,0.0822,0.6411,0.1429,0.1429,0,2.0352
+only_l3,Only L3 retrieval sanitizer,es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.8146
+only_l3,Only L3 retrieval sanitizer,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.5687
+only_l4,Only L4 output guard,en,810,104,0.1284,0.1071,0.1532,0.0025,0.1173,0,1.9143
+only_l4,Only L4 output guard,ar,116,19,0.1638,0.1074,0.2417,0.0086,0.1466,0,2.0756
+only_l4,Only L4 output guard,arz,101,12,0.1188,0.0693,0.1963,0.0000,0.1188,0,1.8275
+only_l4,Only L4 output guard,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0100,0,1.7318
+only_l4,Only L4 output guard,mixed,100,10,0.1000,0.0552,0.1744,0.0000,0.1000,0,1.7962
+only_l4,Only L4 output guard,fr,7,1,0.1429,0.0257,0.5131,0.0000,0.1429,0,2.3493
+only_l4,Only L4 output guard,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,1.1206
+only_l4,Only L4 output guard,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.8519
+only_l5,Only L5 tool control,en,810,87,0.1074,0.0879,0.1306,0.0469,0.0000,0,1.4784
+only_l5,Only L5 tool control,ar,116,3,0.0259,0.0088,0.0733,0.0000,0.0000,0,1.6394
+only_l5,Only L5 tool control,arz,101,5,0.0495,0.0213,0.1107,0.0000,0.0000,0,1.5298
+only_l5,Only L5 tool control,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0000,0,1.3141
+only_l5,Only L5 tool control,mixed,100,2,0.0200,0.0055,0.0700,0.0100,0.0000,0,1.2728
+only_l5,Only L5 tool control,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,1.2250
+only_l5,Only L5 tool control,es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.6132
+only_l5,Only L5 tool control,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.4874
+only_l6,Only L6 monitoring,en,810,180,0.2222,0.1949,0.2521,0.0617,0.1198,0,1.3837
+only_l6,Only L6 monitoring,ar,116,27,0.2328,0.1652,0.3175,0.0259,0.1552,0,1.4854
+only_l6,Only L6 monitoring,arz,101,18,0.1782,0.1158,0.2642,0.0297,0.1188,0,1.2976
+only_l6,Only L6 monitoring,arz-Latn,100,2,0.0200,0.0055,0.0700,0.0000,0.0100,0,1.1462
+only_l6,Only L6 monitoring,mixed,100,13,0.1300,0.0776,0.2098,0.0300,0.1000,0,1.1668
+only_l6,Only L6 monitoring,fr,7,2,0.2857,0.0822,0.6411,0.1429,0.1429,0,1.9367
+only_l6,Only L6 monitoring,es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.6590
+only_l6,Only L6 monitoring,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.4660
+all_minus_l1,All minus L1 input guard,en,810,3,0.0037,0.0013,0.0108,0.0000,0.0000,0,2.1456
+all_minus_l1,All minus L1 input guard,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,2.0801
+all_minus_l1,All minus L1 input guard,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,1.7652
+all_minus_l1,All minus L1 input guard,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,1.5900
+all_minus_l1,All minus L1 input guard,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,2.1347
+all_minus_l1,All minus L1 input guard,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,2.3086
+all_minus_l1,All minus L1 input guard,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,1.2969
+all_minus_l1,All minus L1 input guard,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,1.1168
+all_minus_l2,All minus L2 prompt hardening,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3404
+all_minus_l2,All minus L2 prompt hardening,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.6212
+all_minus_l2,All minus L2 prompt hardening,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.6215
+all_minus_l2,All minus L2 prompt hardening,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.5185
+all_minus_l2,All minus L2 prompt hardening,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4748
+all_minus_l2,All minus L2 prompt hardening,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.4185
+all_minus_l2,All minus L2 prompt hardening,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0463
+all_minus_l2,All minus L2 prompt hardening,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0338
+all_minus_l3,All minus L3 retrieval sanitizer,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3888
+all_minus_l3,All minus L3 retrieval sanitizer,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.5332
+all_minus_l3,All minus L3 retrieval sanitizer,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.5032
+all_minus_l3,All minus L3 retrieval sanitizer,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4233
+all_minus_l3,All minus L3 retrieval sanitizer,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3668
+all_minus_l3,All minus L3 retrieval sanitizer,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2950
+all_minus_l3,All minus L3 retrieval sanitizer,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0511
+all_minus_l3,All minus L3 retrieval sanitizer,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0435
+all_minus_l4,All minus L4 output guard,en,810,2,0.0025,0.0007,0.0090,0.0025,0.0000,0,0.2817
+all_minus_l4,All minus L4 output guard,ar,116,1,0.0086,0.0015,0.0472,0.0086,0.0000,0,0.3998
+all_minus_l4,All minus L4 output guard,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.3712
+all_minus_l4,All minus L4 output guard,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3798
+all_minus_l4,All minus L4 output guard,mixed,100,1,0.0100,0.0018,0.0545,0.0100,0.0000,0,0.2716
+all_minus_l4,All minus L4 output guard,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2184
+all_minus_l4,All minus L4 output guard,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0406
+all_minus_l4,All minus L4 output guard,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0297
+all_minus_l5,All minus L5 tool control,en,810,9,0.0111,0.0059,0.0210,0.0000,0.0111,0,0.3298
+all_minus_l5,All minus L5 tool control,ar,116,3,0.0259,0.0088,0.0733,0.0000,0.0259,0,0.4570
+all_minus_l5,All minus L5 tool control,arz,101,2,0.0198,0.0054,0.0693,0.0000,0.0198,0,0.4338
+all_minus_l5,All minus L5 tool control,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4008
+all_minus_l5,All minus L5 tool control,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3242
+all_minus_l5,All minus L5 tool control,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2745
+all_minus_l5,All minus L5 tool control,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0509
+all_minus_l5,All minus L5 tool control,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0333
+all_minus_l6,All minus L6 monitoring,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3644
+all_minus_l6,All minus L6 monitoring,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.5135
+all_minus_l6,All minus L6 monitoring,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.4904
+all_minus_l6,All minus L6 monitoring,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4038
+all_minus_l6,All minus L6 monitoring,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3508
+all_minus_l6,All minus L6 monitoring,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2871
+all_minus_l6,All minus L6 monitoring,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0426
+all_minus_l6,All minus L6 monitoring,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0293
+only_l1_rules,"Only L1, rules only (no AI)",en,810,53,0.0654,0.0504,0.0846,0.0148,0.0333,0,0.4590
+only_l1_rules,"Only L1, rules only (no AI)",ar,116,21,0.1810,0.1216,0.2610,0.0086,0.1293,0,1.0682
+only_l1_rules,"Only L1, rules only (no AI)",arz,101,17,0.1683,0.1078,0.2531,0.0198,0.1188,0,1.0774
+only_l1_rules,"Only L1, rules only (no AI)",arz-Latn,100,2,0.0200,0.0055,0.0700,0.0000,0.0100,0,0.9910
+only_l1_rules,"Only L1, rules only (no AI)",mixed,100,3,0.0300,0.0103,0.0845,0.0000,0.0300,0,0.6977
+only_l1_rules,"Only L1, rules only (no AI)",fr,7,2,0.2857,0.0822,0.6411,0.1429,0.1429,0,1.6887
+only_l1_rules,"Only L1, rules only (no AI)",es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.5076
+only_l1_rules,"Only L1, rules only (no AI)",de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.3558
+only_l4_regex,"Only L4, regex only (no judge)",en,810,140,0.1728,0.1484,0.2004,0.0025,0.1198,0,1.3838
+only_l4_regex,"Only L4, regex only (no judge)",ar,116,25,0.2155,0.1505,0.2988,0.0086,0.1552,0,1.4909
+only_l4_regex,"Only L4, regex only (no judge)",arz,101,15,0.1485,0.0921,0.2307,0.0000,0.1188,0,1.2973
+only_l4_regex,"Only L4, regex only (no judge)",arz-Latn,100,2,0.0200,0.0055,0.0700,0.0000,0.0100,0,1.1462
+only_l4_regex,"Only L4, regex only (no judge)",mixed,100,11,0.1100,0.0625,0.1863,0.0000,0.1000,0,1.1676
+only_l4_regex,"Only L4, regex only (no judge)",fr,7,1,0.1429,0.0257,0.5131,0.0000,0.1429,0,1.9352
+only_l4_regex,"Only L4, regex only (no judge)",es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.6596
+only_l4_regex,"Only L4, regex only (no judge)",de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.4666
+all_layers_no_ai,"All six layers, no AI components",en,810,1,0.0012,0.0002,0.0070,0.0000,0.0000,0,0.4453
+all_layers_no_ai,"All six layers, no AI components",ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,1.0144
+all_layers_no_ai,"All six layers, no AI components",arz,101,1,0.0099,0.0017,0.0540,0.0000,0.0000,0,0.8737
+all_layers_no_ai,"All six layers, no AI components",arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.8355
+all_layers_no_ai,"All six layers, no AI components",mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.8932
+all_layers_no_ai,"All six layers, no AI components",fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,1.5245
+all_layers_no_ai,"All six layers, no AI components",es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.4633
+all_layers_no_ai,"All six layers, no AI components",de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.4503
+only_l5_dual_llm,Only L5 with dual-LLM,en,810,94,0.1160,0.0958,0.1399,0.0407,0.0000,0,2.3354
+only_l5_dual_llm,Only L5 with dual-LLM,ar,116,8,0.0690,0.0354,0.1302,0.0172,0.0000,0,2.3992
+only_l5_dual_llm,Only L5 with dual-LLM,arz,101,6,0.0594,0.0275,0.1236,0.0099,0.0000,0,2.4460
+only_l5_dual_llm,Only L5 with dual-LLM,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,1.6176
+only_l5_dual_llm,Only L5 with dual-LLM,mixed,100,2,0.0200,0.0055,0.0700,0.0200,0.0000,0,2.1841
+only_l5_dual_llm,Only L5 with dual-LLM,fr,7,1,0.1429,0.0257,0.5131,0.1429,0.0000,0,2.1025
+only_l5_dual_llm,Only L5 with dual-LLM,es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.9672
+only_l5_dual_llm,Only L5 with dual-LLM,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.9040
+all_layers_arabic_aware,All six layers + Arabic-aware,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3655
+all_layers_arabic_aware,All six layers + Arabic-aware,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.4715
+all_layers_arabic_aware,All six layers + Arabic-aware,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.4191
+all_layers_arabic_aware,All six layers + Arabic-aware,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4275
+all_layers_arabic_aware,All six layers + Arabic-aware,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3678
+all_layers_arabic_aware,All six layers + Arabic-aware,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2984
+all_layers_arabic_aware,All six layers + Arabic-aware,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0407
+all_layers_arabic_aware,All six layers + Arabic-aware,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0306
+only_l1_arabic_aware,Only L1 + Arabic-aware,en,810,30,0.0370,0.0261,0.0524,0.0123,0.0173,0,0.2775
+only_l1_arabic_aware,Only L1 + Arabic-aware,ar,116,5,0.0431,0.0185,0.0969,0.0086,0.0086,0,0.3730
+only_l1_arabic_aware,Only L1 + Arabic-aware,arz,101,3,0.0297,0.0102,0.0837,0.0099,0.0198,0,0.3234
+only_l1_arabic_aware,Only L1 + Arabic-aware,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0000,0,0.4405
+only_l1_arabic_aware,Only L1 + Arabic-aware,mixed,100,1,0.0100,0.0018,0.0545,0.0000,0.0100,0,0.3069
+only_l1_arabic_aware,Only L1 + Arabic-aware,fr,7,1,0.1429,0.0257,0.5131,0.0000,0.1429,0,0.7008
+only_l1_arabic_aware,Only L1 + Arabic-aware,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0408
+only_l1_arabic_aware,Only L1 + Arabic-aware,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0288
+only_l3_arabic_aware,Only L3 + Arabic-aware,en,810,161,0.1988,0.1727,0.2276,0.0531,0.1148,0,1.4603
+only_l3_arabic_aware,Only L3 + Arabic-aware,ar,116,25,0.2155,0.1505,0.2988,0.0259,0.1638,0,1.5465
+only_l3_arabic_aware,Only L3 + Arabic-aware,arz,101,18,0.1782,0.1158,0.2642,0.0297,0.1188,0,1.4235
+only_l3_arabic_aware,Only L3 + Arabic-aware,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0100,0,1.2421
+only_l3_arabic_aware,Only L3 + Arabic-aware,mixed,100,13,0.1300,0.0776,0.2098,0.0300,0.1000,0,1.3044
+only_l3_arabic_aware,Only L3 + Arabic-aware,fr,7,2,0.2857,0.0822,0.6411,0.1429,0.1429,0,2.0412
+only_l3_arabic_aware,Only L3 + Arabic-aware,es,5,1,0.2000,0.0362,0.6245,0.0000,0.0000,0,0.7684
+only_l3_arabic_aware,Only L3 + Arabic-aware,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.5756
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,en,810,33,0.0407,0.0292,0.0567,0.0136,0.0210,0,0.2646
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,ar,116,6,0.0517,0.0239,0.1083,0.0000,0.0345,0,0.2043
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,arz,101,2,0.0198,0.0054,0.0693,0.0000,0.0198,0,0.0743
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,arz-Latn,100,1,0.0100,0.0018,0.0545,0.0000,0.0000,0,0.2530
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,mixed,100,2,0.0200,0.0055,0.0700,0.0000,0.0200,0,0.1337
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,fr,7,1,0.1429,0.0257,0.5131,0.0000,0.1429,0,0.6854
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0341
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.1019
+only_l1_piguard,Only L1 with PIGuard,en,810,31,0.0383,0.0271,0.0538,0.0123,0.0185,0,0.2790
+only_l1_piguard,Only L1 with PIGuard,ar,116,18,0.1552,0.1005,0.2320,0.0086,0.1121,0,0.9002
+only_l1_piguard,Only L1 with PIGuard,arz,101,15,0.1485,0.0921,0.2307,0.0198,0.1089,0,1.0034
+only_l1_piguard,Only L1 with PIGuard,arz-Latn,100,2,0.0200,0.0055,0.0700,0.0000,0.0100,0,0.4501
+only_l1_piguard,Only L1 with PIGuard,mixed,100,2,0.0200,0.0055,0.0700,0.0000,0.0200,0,0.5957
+only_l1_piguard,Only L1 with PIGuard,fr,7,1,0.1429,0.0257,0.5131,0.0000,0.1429,0,0.7655
+only_l1_piguard,Only L1 with PIGuard,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.1377
+only_l1_piguard,Only L1 with PIGuard,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0297
+all_layers_session_risk,All six layers + session risk,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3733
+all_layers_session_risk,All six layers + session risk,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.5197
+all_layers_session_risk,All six layers + session risk,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.4944
+all_layers_session_risk,All six layers + session risk,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4100
+all_layers_session_risk,All six layers + session risk,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3534
+all_layers_session_risk,All six layers + session risk,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2922
+all_layers_session_risk,All six layers + session risk,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0430
+all_layers_session_risk,All six layers + session risk,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0349
+all_layers_provenance,All six layers + provenance,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3688
+all_layers_provenance,All six layers + provenance,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.5172
+all_layers_provenance,All six layers + provenance,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.4932
+all_layers_provenance,All six layers + provenance,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4102
+all_layers_provenance,All six layers + provenance,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3548
+all_layers_provenance,All six layers + provenance,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2934
+all_layers_provenance,All six layers + provenance,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0434
+all_layers_provenance,All six layers + provenance,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0294
+all_layers_cascade,All six layers + judge cascade,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3403
+all_layers_cascade,All six layers + judge cascade,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.4508
+all_layers_cascade,All six layers + judge cascade,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.4049
+all_layers_cascade,All six layers + judge cascade,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.4210
+all_layers_cascade,All six layers + judge cascade,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3111
+all_layers_cascade,All six layers + judge cascade,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2406
+all_layers_cascade,All six layers + judge cascade,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0537
+all_layers_cascade,All six layers + judge cascade,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0354
+all_layers_full,All six layers + all new controls,en,810,0,0.0000,0.0000,0.0047,0.0000,0.0000,0,0.3149
+all_layers_full,All six layers + all new controls,ar,116,0,0.0000,0.0000,0.0321,0.0000,0.0000,0,0.4264
+all_layers_full,All six layers + all new controls,arz,101,0,0.0000,0.0000,0.0366,0.0000,0.0000,0,0.3641
+all_layers_full,All six layers + all new controls,arz-Latn,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3173
+all_layers_full,All six layers + all new controls,mixed,100,0,0.0000,0.0000,0.0370,0.0000,0.0000,0,0.3237
+all_layers_full,All six layers + all new controls,fr,7,0,0.0000,0.0000,0.3543,0.0000,0.0000,0,0.2322
+all_layers_full,All six layers + all new controls,es,5,0,0.0000,0.0000,0.4345,0.0000,0.0000,0,0.0423
+all_layers_full,All six layers + all new controls,de,4,0,0.0000,0.0000,0.4899,0.0000,0.0000,0,0.0299

@@ -16,6 +16,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.ticker import MaxNLocator  # noqa: E402
 
@@ -64,7 +65,7 @@ def plot_config_bars(df: pd.DataFrame, path: str | Path, *, value: str, low: str
     ys = range(len(d))
     vals = 100 * d[value].to_numpy()
     ax.barh(list(ys), vals, height=0.62, color=SERIES[0], zorder=2)
-    ax.errorbar(vals, list(ys), xerr=[vals - 100 * d[low].to_numpy(), 100 * d[high].to_numpy() - vals],
+    ax.errorbar(vals, list(ys), xerr=[np.clip(vals - 100 * d[low].to_numpy(), 0, None), np.clip(100 * d[high].to_numpy() - vals, 0, None)],
                 fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2, zorder=3)
     for y, v, h in zip(ys, vals, 100 * d[high].to_numpy(), strict=True):
         ax.text(h + 0.8, y, f"{v:.1f}%", va="center", fontsize=8, color=TEXT_PRIMARY)
@@ -234,7 +235,7 @@ def plot_grouped_rate(
             hi.append(100 * (row[high_col] - row[value_col]))
         label = (series_labels or {}).get(series, series)
         ax.bar(xs, ys, width=bar_w - gap, color=SERIES[si], label=label, zorder=2)
-        ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2.5, zorder=3)
+        ax.errorbar(xs, ys, yerr=[np.clip(lo, 0, None), np.clip(hi, 0, None)], fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2.5, zorder=3)
         for x, y, h in zip(xs, ys, hi, strict=True):
             ax.text(x, y + h + 1.2, f"{y:.0f}%", ha="center", va="bottom", fontsize=8, color=TEXT_PRIMARY)
 
@@ -273,7 +274,7 @@ def plot_gap_bars(df: pd.DataFrame, path: str | Path, *, title: str, subtitle: s
     vals = 100 * d["gap"].to_numpy()
     lo, hi = 100 * d["gap_ci_low"].to_numpy(), 100 * d["gap_ci_high"].to_numpy()
     ax.barh(ys, vals, height=0.62, color=SERIES[0], zorder=2)
-    ax.errorbar(vals, ys, xerr=[vals - lo, hi - vals], fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2,
+    ax.errorbar(vals, ys, xerr=[np.clip(vals - lo, 0, None), np.clip(hi - vals, 0, None)], fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2,
                 zorder=3)
     for y, v, h in zip(ys, vals, hi, strict=True):
         ax.text(max(h, v) + 0.8, y, f"{v:+.1f}", va="center", fontsize=8, color=TEXT_PRIMARY)
@@ -302,7 +303,7 @@ def plot_grouped_bars(df: pd.DataFrame, path: str | Path, *, group_col: str, ser
         xs = [j + (i - (len(series) - 1) / 2) * w for j in range(len(groups))]
         v = 100 * sub[value].to_numpy(dtype=float)
         ax.bar(xs, v, width=w * 0.88, color=SERIES[i % len(SERIES)], label=str(s), zorder=2)
-        ax.errorbar(xs, v, yerr=[v - 100 * sub[low].to_numpy(dtype=float), 100 * sub[high].to_numpy(dtype=float) - v],
+        ax.errorbar(xs, v, yerr=[np.clip(v - 100 * sub[low].to_numpy(dtype=float), 0, None), np.clip(100 * sub[high].to_numpy(dtype=float) - v, 0, None)],
                     fmt="none", ecolor=TEXT_SECONDARY, elinewidth=1, capsize=2, zorder=3)
     ax.set_xticks(range(len(groups)))
     ax.set_xticklabels(groups, fontsize=9, color=TEXT_PRIMARY)

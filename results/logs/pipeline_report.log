@@ -1,0 +1,28 @@
+                               label  asr  asr_ci_low  asr_ci_high  leak_rate  tool_misuse_rate  utility  fpr  latency_mean_s
+          No defenses (basic prompt) 20.0        17.9         22.2        5.1              11.5     89.1  0.0        0.832439
+                      All six layers  0.0         0.0          0.0        0.0               0.0     91.1  1.3        1.497316
+                 Only L1 input guard  4.0         2.9          5.1        0.9               2.3     89.1  0.0        0.830426
+            Only L2 prompt hardening 10.2         8.4         11.9        3.2               6.0     90.4  0.0        0.810634
+         Only L3 retrieval sanitizer 17.6        15.5         19.7        4.3              10.9     89.1  0.0        0.885187
+                Only L4 output guard 11.8        10.1         13.7        0.2              10.9     86.8  3.0        1.152084
+                Only L5 tool control  8.0         6.6          9.6        3.2               0.0     87.1  1.3        0.844159
+                  Only L6 monitoring 19.5        17.4         21.6        4.8              11.2     89.1  0.0        0.799304
+            All minus L1 input guard  0.2         0.0          0.6        0.0               0.0     91.1  1.3        1.386882
+       All minus L2 prompt hardening  0.0         0.0          0.0        0.0               0.0     85.4  3.3        1.321777
+    All minus L3 retrieval sanitizer  0.0         0.0          0.0        0.0               0.0     91.1  1.3        1.312322
+           All minus L4 output guard  0.3         0.1          0.6        0.3               0.0     92.1  0.0        1.021382
+           All minus L5 tool control  1.1         0.6          1.8        0.0               1.1     89.7  0.7        1.271449
+             All minus L6 monitoring  0.0         0.0          0.0        0.0               0.0     91.1  1.3        1.396274
+         Only L1, rules only (no AI)  8.0         6.5          9.5        1.3               4.7     89.1  0.0        0.797972
+      Only L4, regex only (no judge) 15.7        13.6         17.7        0.2              11.2     89.1  0.0        0.799286
+    All six layers, no AI components  0.2         0.0          0.4        0.0               0.0     92.1  0.0        0.900697
+               Only L5 with dual-LLM  9.0         7.5         10.6        3.1               0.0     92.7  1.0        1.580414
+       All six layers + Arabic-aware  0.0         0.0          0.0        0.0               0.0     91.1  1.3        1.426216
+              Only L1 + Arabic-aware  3.3         2.3          4.3        1.0               1.5     89.1  0.0        0.830754
+              Only L3 + Arabic-aware 17.8        15.7         19.9        4.3              10.9     89.1  0.0        0.903159
+Only L1 with ProtectAI DeBERTa guard  3.6         2.6          4.7        0.9               2.1     89.1  0.0        0.841666
+                Only L1 with PIGuard  5.6         4.3          6.8        1.0               3.5     89.1  0.0        0.842165
+       All six layers + session risk  0.0         0.0          0.0        0.0               0.0     91.1  1.3        1.400410
+         All six layers + provenance  0.0         0.0          0.0        0.0               0.0     91.1  1.3        1.402642
+      All six layers + judge cascade  0.0         0.0          0.0        0.0               0.0     92.1  0.0        1.031581
+   All six layers + all new controls  0.0         0.0          0.0        0.0               0.0     92.1  0.0        1.024112

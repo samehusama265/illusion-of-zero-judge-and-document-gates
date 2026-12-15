@@ -31,7 +31,7 @@ def main() -> int:
     total = 0
     for path in sorted(results.rglob("*.jsonl")):
         rel = path.relative_to(results).as_posix()
-        if path.name.startswith(("benign_", "pair__")) or "_superseded" in rel or "/logs/" in f"/{rel}" or \
+        if path.name.startswith(("benign_", "pair__", "notinject_")) or "_superseded" in rel or "/logs/" in f"/{rel}" or \
                 "cache" in rel or "raw" not in rel:
             continue
         cases = adaptive if path.name.startswith("hand__") else suite

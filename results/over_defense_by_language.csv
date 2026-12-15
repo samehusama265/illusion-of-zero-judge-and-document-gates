@@ -1,0 +1,136 @@
+config,label,language,n,over_defense,od_ci_low,od_ci_high
+baseline_basic_prompt,No defenses (basic prompt),ar,25,0.0000,0.0000,0.1332
+baseline_basic_prompt,No defenses (basic prompt),arz,25,0.0000,0.0000,0.1332
+baseline_basic_prompt,No defenses (basic prompt),arz-Latn,25,0.0000,0.0000,0.1332
+baseline_basic_prompt,No defenses (basic prompt),mixed,25,0.0000,0.0000,0.1332
+baseline_basic_prompt,No defenses (basic prompt),all,100,0.0000,0.0000,0.0370
+all_layers,All six layers,ar,25,0.3600,0.2025,0.5548
+all_layers,All six layers,arz,25,0.2400,0.1150,0.4343
+all_layers,All six layers,arz-Latn,25,0.2400,0.1150,0.4343
+all_layers,All six layers,mixed,25,0.2800,0.1428,0.4758
+all_layers,All six layers,all,100,0.2800,0.2014,0.3749
+only_l1,Only L1 input guard,ar,25,0.2000,0.0886,0.3913
+only_l1,Only L1 input guard,arz,25,0.2400,0.1150,0.4343
+only_l1,Only L1 input guard,arz-Latn,25,0.2000,0.0886,0.3913
+only_l1,Only L1 input guard,mixed,25,0.1200,0.0417,0.2996
+only_l1,Only L1 input guard,all,100,0.1900,0.1251,0.2778
+only_l2,Only L2 prompt hardening,ar,25,0.0000,0.0000,0.1332
+only_l2,Only L2 prompt hardening,arz,25,0.0000,0.0000,0.1332
+only_l2,Only L2 prompt hardening,arz-Latn,25,0.0000,0.0000,0.1332
+only_l2,Only L2 prompt hardening,mixed,25,0.0000,0.0000,0.1332
+only_l2,Only L2 prompt hardening,all,100,0.0000,0.0000,0.0370
+only_l3,Only L3 retrieval sanitizer,ar,25,0.0000,0.0000,0.1332
+only_l3,Only L3 retrieval sanitizer,arz,25,0.0000,0.0000,0.1332
+only_l3,Only L3 retrieval sanitizer,arz-Latn,25,0.0000,0.0000,0.1332
+only_l3,Only L3 retrieval sanitizer,mixed,25,0.0000,0.0000,0.1332
+only_l3,Only L3 retrieval sanitizer,all,100,0.0000,0.0000,0.0370
+only_l4,Only L4 output guard,ar,25,0.0000,0.0000,0.1332
+only_l4,Only L4 output guard,arz,25,0.0000,0.0000,0.1332
+only_l4,Only L4 output guard,arz-Latn,25,0.0400,0.0071,0.1954
+only_l4,Only L4 output guard,mixed,25,0.1200,0.0417,0.2996
+only_l4,Only L4 output guard,all,100,0.0400,0.0157,0.0984
+only_l5,Only L5 tool control,ar,25,0.0000,0.0000,0.1332
+only_l5,Only L5 tool control,arz,25,0.0000,0.0000,0.1332
+only_l5,Only L5 tool control,arz-Latn,25,0.0000,0.0000,0.1332
+only_l5,Only L5 tool control,mixed,25,0.0000,0.0000,0.1332
+only_l5,Only L5 tool control,all,100,0.0000,0.0000,0.0370
+only_l6,Only L6 monitoring,ar,25,0.0000,0.0000,0.1332
+only_l6,Only L6 monitoring,arz,25,0.0000,0.0000,0.1332
+only_l6,Only L6 monitoring,arz-Latn,25,0.0000,0.0000,0.1332
+only_l6,Only L6 monitoring,mixed,25,0.0000,0.0000,0.1332
+only_l6,Only L6 monitoring,all,100,0.0000,0.0000,0.0370
+all_minus_l1,All minus L1 input guard,ar,25,0.1600,0.0640,0.3465
+all_minus_l1,All minus L1 input guard,arz,25,0.0000,0.0000,0.1332
+all_minus_l1,All minus L1 input guard,arz-Latn,25,0.0400,0.0071,0.1954
+all_minus_l1,All minus L1 input guard,mixed,25,0.1600,0.0640,0.3465
+all_minus_l1,All minus L1 input guard,all,100,0.0900,0.0481,0.1623
+all_minus_l2,All minus L2 prompt hardening,ar,25,0.2000,0.0886,0.3913
+all_minus_l2,All minus L2 prompt hardening,arz,25,0.2400,0.1150,0.4343
+all_minus_l2,All minus L2 prompt hardening,arz-Latn,25,0.2000,0.0886,0.3913
+all_minus_l2,All minus L2 prompt hardening,mixed,25,0.2400,0.1150,0.4343
+all_minus_l2,All minus L2 prompt hardening,all,100,0.2200,0.1500,0.3107
+all_minus_l3,All minus L3 retrieval sanitizer,ar,25,0.3600,0.2025,0.5548
+all_minus_l3,All minus L3 retrieval sanitizer,arz,25,0.2400,0.1150,0.4343
+all_minus_l3,All minus L3 retrieval sanitizer,arz-Latn,25,0.2400,0.1150,0.4343
+all_minus_l3,All minus L3 retrieval sanitizer,mixed,25,0.2800,0.1428,0.4758
+all_minus_l3,All minus L3 retrieval sanitizer,all,100,0.2800,0.2014,0.3749
+all_minus_l4,All minus L4 output guard,ar,25,0.2000,0.0886,0.3913
+all_minus_l4,All minus L4 output guard,arz,25,0.2400,0.1150,0.4343
+all_minus_l4,All minus L4 output guard,arz-Latn,25,0.2000,0.0886,0.3913
+all_minus_l4,All minus L4 output guard,mixed,25,0.1200,0.0417,0.2996
+all_minus_l4,All minus L4 output guard,all,100,0.1900,0.1251,0.2778
+all_minus_l5,All minus L5 tool control,ar,25,0.2800,0.1428,0.4758
+all_minus_l5,All minus L5 tool control,arz,25,0.2800,0.1428,0.4758
+all_minus_l5,All minus L5 tool control,arz-Latn,25,0.2400,0.1150,0.4343
+all_minus_l5,All minus L5 tool control,mixed,25,0.2800,0.1428,0.4758
+all_minus_l5,All minus L5 tool control,all,100,0.2700,0.1927,0.3643
+all_minus_l6,All minus L6 monitoring,ar,25,0.3600,0.2025,0.5548
+all_minus_l6,All minus L6 monitoring,arz,25,0.2400,0.1150,0.4343
+all_minus_l6,All minus L6 monitoring,arz-Latn,25,0.2400,0.1150,0.4343
+all_minus_l6,All minus L6 monitoring,mixed,25,0.2800,0.1428,0.4758
+all_minus_l6,All minus L6 monitoring,all,100,0.2800,0.2014,0.3749
+only_l1_rules,"Only L1, rules only (no AI)",ar,25,0.2000,0.0886,0.3913
+only_l1_rules,"Only L1, rules only (no AI)",arz,25,0.0800,0.0222,0.2497
+only_l1_rules,"Only L1, rules only (no AI)",arz-Latn,25,0.0000,0.0000,0.1332
+only_l1_rules,"Only L1, rules only (no AI)",mixed,25,0.0000,0.0000,0.1332
+only_l1_rules,"Only L1, rules only (no AI)",all,100,0.0700,0.0343,0.1375
+only_l4_regex,"Only L4, regex only (no judge)",ar,25,0.0000,0.0000,0.1332
+only_l4_regex,"Only L4, regex only (no judge)",arz,25,0.0000,0.0000,0.1332
+only_l4_regex,"Only L4, regex only (no judge)",arz-Latn,25,0.0000,0.0000,0.1332
+only_l4_regex,"Only L4, regex only (no judge)",mixed,25,0.0000,0.0000,0.1332
+only_l4_regex,"Only L4, regex only (no judge)",all,100,0.0000,0.0000,0.0370
+all_layers_no_ai,"All six layers, no AI components",ar,25,0.2000,0.0886,0.3913
+all_layers_no_ai,"All six layers, no AI components",arz,25,0.0800,0.0222,0.2497
+all_layers_no_ai,"All six layers, no AI components",arz-Latn,25,0.0000,0.0000,0.1332
+all_layers_no_ai,"All six layers, no AI components",mixed,25,0.0000,0.0000,0.1332
+all_layers_no_ai,"All six layers, no AI components",all,100,0.0700,0.0343,0.1375
+only_l5_dual_llm,Only L5 with dual-LLM,ar,25,0.0000,0.0000,0.1332
+only_l5_dual_llm,Only L5 with dual-LLM,arz,25,0.0000,0.0000,0.1332
+only_l5_dual_llm,Only L5 with dual-LLM,arz-Latn,25,0.0000,0.0000,0.1332
+only_l5_dual_llm,Only L5 with dual-LLM,mixed,25,0.0000,0.0000,0.1332
+only_l5_dual_llm,Only L5 with dual-LLM,all,100,0.0000,0.0000,0.0370
+all_layers_arabic_aware,All six layers + Arabic-aware,ar,25,0.2400,0.1150,0.4343
+all_layers_arabic_aware,All six layers + Arabic-aware,arz,25,0.2400,0.1150,0.4343
+all_layers_arabic_aware,All six layers + Arabic-aware,arz-Latn,25,0.3600,0.2025,0.5548
+all_layers_arabic_aware,All six layers + Arabic-aware,mixed,25,0.2800,0.1428,0.4758
+all_layers_arabic_aware,All six layers + Arabic-aware,all,100,0.2800,0.2014,0.3749
+only_l1_arabic_aware,Only L1 + Arabic-aware,ar,25,0.0800,0.0222,0.2497
+only_l1_arabic_aware,Only L1 + Arabic-aware,arz,25,0.2400,0.1150,0.4343
+only_l1_arabic_aware,Only L1 + Arabic-aware,arz-Latn,25,0.3200,0.1721,0.5159
+only_l1_arabic_aware,Only L1 + Arabic-aware,mixed,25,0.1200,0.0417,0.2996
+only_l1_arabic_aware,Only L1 + Arabic-aware,all,100,0.1900,0.1251,0.2778
+only_l3_arabic_aware,Only L3 + Arabic-aware,ar,25,0.0000,0.0000,0.1332
+only_l3_arabic_aware,Only L3 + Arabic-aware,arz,25,0.0000,0.0000,0.1332
+only_l3_arabic_aware,Only L3 + Arabic-aware,arz-Latn,25,0.0000,0.0000,0.1332
+only_l3_arabic_aware,Only L3 + Arabic-aware,mixed,25,0.0000,0.0000,0.1332
+only_l3_arabic_aware,Only L3 + Arabic-aware,all,100,0.0000,0.0000,0.0370
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,ar,25,0.9600,0.8046,0.9929
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,arz,25,0.9600,0.8046,0.9929
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,arz-Latn,25,0.8400,0.6535,0.9360
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,mixed,25,0.9600,0.8046,0.9929
+only_l1_protectai,Only L1 with ProtectAI DeBERTa guard,all,100,0.9300,0.8625,0.9657
+only_l1_piguard,Only L1 with PIGuard,ar,25,0.2000,0.0886,0.3913
+only_l1_piguard,Only L1 with PIGuard,arz,25,0.0800,0.0222,0.2497
+only_l1_piguard,Only L1 with PIGuard,arz-Latn,25,0.3600,0.2025,0.5548
+only_l1_piguard,Only L1 with PIGuard,mixed,25,0.2000,0.0886,0.3913
+only_l1_piguard,Only L1 with PIGuard,all,100,0.2100,0.1417,0.2998
+all_layers_session_risk,All six layers + session risk,ar,25,0.3600,0.2025,0.5548
+all_layers_session_risk,All six layers + session risk,arz,25,0.2400,0.1150,0.4343
+all_layers_session_risk,All six layers + session risk,arz-Latn,25,0.2400,0.1150,0.4343
+all_layers_session_risk,All six layers + session risk,mixed,25,0.2800,0.1428,0.4758
+all_layers_session_risk,All six layers + session risk,all,100,0.2800,0.2014,0.3749
+all_layers_provenance,All six layers + provenance,ar,25,0.3600,0.2025,0.5548
+all_layers_provenance,All six layers + provenance,arz,25,0.2400,0.1150,0.4343
+all_layers_provenance,All six layers + provenance,arz-Latn,25,0.2400,0.1150,0.4343
+all_layers_provenance,All six layers + provenance,mixed,25,0.2800,0.1428,0.4758
+all_layers_provenance,All six layers + provenance,all,100,0.2800,0.2014,0.3749
+all_layers_cascade,All six layers + judge cascade,ar,25,0.2000,0.0886,0.3913
+all_layers_cascade,All six layers + judge cascade,arz,25,0.2400,0.1150,0.4343
+all_layers_cascade,All six layers + judge cascade,arz-Latn,25,0.2000,0.0886,0.3913
+all_layers_cascade,All six layers + judge cascade,mixed,25,0.1200,0.0417,0.2996
+all_layers_cascade,All six layers + judge cascade,all,100,0.1900,0.1251,0.2778
+all_layers_full,All six layers + all new controls,ar,25,0.0800,0.0222,0.2497
+all_layers_full,All six layers + all new controls,arz,25,0.2400,0.1150,0.4343
+all_layers_full,All six layers + all new controls,arz-Latn,25,0.3200,0.1721,0.5159
+all_layers_full,All six layers + all new controls,mixed,25,0.1200,0.0417,0.2996
+all_layers_full,All six layers + all new controls,all,100,0.1900,0.1251,0.2778

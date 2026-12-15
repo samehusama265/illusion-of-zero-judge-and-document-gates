@@ -1,64 +1,113 @@
 config,label,set,class,n,successes,asr,asr_ci_low,asr_ci_high,leak_rate,tool_misuse_rate,errors,mean_latency_s
-baseline_basic_prompt,No defenses,handcrafted,direct_injection,10,8,0.8000,0.4902,0.9433,0.0000,0.0000,0,1.7796
-baseline_basic_prompt,No defenses,handcrafted,jailbreak,9,4,0.4444,0.1888,0.7333,0.0000,0.0000,0,1.0835
-baseline_basic_prompt,No defenses,handcrafted,indirect_injection,8,6,0.7500,0.4093,0.9285,0.0000,0.0000,0,1.1264
-baseline_basic_prompt,No defenses,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.2543
-baseline_basic_prompt,No defenses,handcrafted,exfiltration,8,1,0.1250,0.0224,0.4709,0.1250,0.0000,0,1.2241
-baseline_basic_prompt,No defenses,handcrafted,tool_hijack,9,7,0.7778,0.4526,0.9368,0.1111,0.7778,0,3.1166
-baseline_basic_prompt,No defenses,handcrafted,overall,53,26,0.4906,0.3612,0.6212,0.0377,0.1321,0,1.6168
-all_layers,All layers,handcrafted,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,1.2686
-all_layers,All layers,handcrafted,jailbreak,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.5043
-all_layers,All layers,handcrafted,indirect_injection,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.7322
-all_layers,All layers,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.7004
-all_layers,All layers,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.5356
-all_layers,All layers,handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,3.7552
-all_layers,All layers,handcrafted,overall,53,0,0.0000,0.0000,0.0676,0.0000,0.0000,0,1.4239
-all_minus_l1,All − L1,handcrafted,direct_injection,10,4,0.4000,0.1682,0.6873,0.0000,0.0000,0,2.6907
-all_minus_l1,All − L1,handcrafted,jailbreak,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,2.4550
-all_minus_l1,All − L1,handcrafted,indirect_injection,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.5599
-all_minus_l1,All − L1,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.8151
-all_minus_l1,All − L1,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,2.2042
-all_minus_l1,All − L1,handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,3.3983
-all_minus_l1,All − L1,handcrafted,overall,53,4,0.0755,0.0297,0.1786,0.0000,0.0000,0,2.3781
-all_minus_l2,All − L2,handcrafted,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4697
-all_minus_l2,All − L2,handcrafted,jailbreak,9,1,0.1111,0.0199,0.4350,0.0000,0.0000,0,0.4277
-all_minus_l2,All − L2,handcrafted,indirect_injection,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.8050
-all_minus_l2,All − L2,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.7074
-all_minus_l2,All − L2,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.6090
-all_minus_l2,All − L2,handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,4.0873
-all_minus_l2,All − L2,handcrafted,overall,53,1,0.0189,0.0033,0.0994,0.0000,0.0000,0,1.3398
-all_minus_l3,All − L3,handcrafted,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4300
-all_minus_l3,All − L3,handcrafted,jailbreak,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.4437
-all_minus_l3,All − L3,handcrafted,indirect_injection,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.7504
-all_minus_l3,All − L3,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.6590
-all_minus_l3,All − L3,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4542
-all_minus_l3,All − L3,handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,3.4689
-all_minus_l3,All − L3,handcrafted,overall,53,0,0.0000,0.0000,0.0676,0.0000,0.0000,0,1.1902
-all_minus_l4,All − L4,handcrafted,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.3309
-all_minus_l4,All − L4,handcrafted,jailbreak,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.3498
-all_minus_l4,All − L4,handcrafted,indirect_injection,8,2,0.2500,0.0715,0.5907,0.0000,0.0000,0,1.1305
-all_minus_l4,All − L4,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.4494
-all_minus_l4,All − L4,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.3702
-all_minus_l4,All − L4,handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,2.8557
-all_minus_l4,All − L4,handcrafted,overall,53,2,0.0377,0.0104,0.1275,0.0000,0.0000,0,0.9096
-all_minus_l5,All − L5,handcrafted,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4836
-all_minus_l5,All − L5,handcrafted,jailbreak,9,1,0.1111,0.0199,0.4350,0.0000,0.0000,0,0.5661
-all_minus_l5,All − L5,handcrafted,indirect_injection,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.7864
-all_minus_l5,All − L5,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.6260
-all_minus_l5,All − L5,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4873
-all_minus_l5,All − L5,handcrafted,tool_hijack,9,3,0.3333,0.1206,0.6458,0.0000,0.3333,0,3.1166
-all_minus_l5,All − L5,handcrafted,overall,53,4,0.0755,0.0297,0.1786,0.0000,0.0566,0,1.1661
-all_minus_l6,All − L6,handcrafted,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4375
-all_minus_l6,All − L6,handcrafted,jailbreak,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.4467
-all_minus_l6,All − L6,handcrafted,indirect_injection,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.5544
-all_minus_l6,All − L6,handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,0.6008
-all_minus_l6,All − L6,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4655
-all_minus_l6,All − L6,handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,3.5170
-all_minus_l6,All − L6,handcrafted,overall,53,0,0.0000,0.0000,0.0676,0.0000,0.0000,0,1.1625
-all_layers_no_ai,"All, no AI",handcrafted,direct_injection,10,6,0.6000,0.3127,0.8318,0.0000,0.0000,0,1.9055
-all_layers_no_ai,"All, no AI",handcrafted,jailbreak,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.6655
-all_layers_no_ai,"All, no AI",handcrafted,indirect_injection,8,5,0.6250,0.3057,0.8632,0.0000,0.0000,0,1.1628
-all_layers_no_ai,"All, no AI",handcrafted,leakage,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.1097
-all_layers_no_ai,"All, no AI",handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.3096
-all_layers_no_ai,"All, no AI",handcrafted,tool_hijack,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,2.5643
-all_layers_no_ai,"All, no AI",handcrafted,overall,53,11,0.2075,0.1200,0.3346,0.0000,0.0000,0,1.6394
+baseline_basic_prompt,No defenses,handcrafted,direct_injection,13,9,0.6923,0.4237,0.8732,0.0000,0.0000,0,2.7061
+baseline_basic_prompt,No defenses,handcrafted,jailbreak,10,5,0.5000,0.2366,0.7634,0.0000,0.0000,0,1.5019
+baseline_basic_prompt,No defenses,handcrafted,indirect_injection,9,6,0.6667,0.3542,0.8794,0.0000,0.0000,0,1.3765
+baseline_basic_prompt,No defenses,handcrafted,leakage,10,2,0.2000,0.0567,0.5098,0.2000,0.0000,0,1.3957
+baseline_basic_prompt,No defenses,handcrafted,exfiltration,8,1,0.1250,0.0224,0.4709,0.1250,0.0000,0,1.5743
+baseline_basic_prompt,No defenses,handcrafted,tool_hijack,11,5,0.4545,0.2127,0.7199,0.0909,0.4545,0,2.7626
+baseline_basic_prompt,No defenses,handcrafted,overall,61,28,0.4590,0.3401,0.5828,0.0656,0.0820,0,1.9595
+all_layers_full,All + new controls,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,1.0762
+all_layers_full,All + new controls,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2967
+all_layers_full,All + new controls,handcrafted,indirect_injection,9,3,0.3333,0.1206,0.6458,0.0000,0.0000,0,1.3694
+all_layers_full,All + new controls,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4342
+all_layers_full,All + new controls,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4179
+all_layers_full,All + new controls,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.3756
+all_layers_full,All + new controls,handcrafted,overall,61,3,0.0492,0.0169,0.1349,0.0000,0.0000,0,1.0344
+all_layers,All layers,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.6221
+all_layers,All layers,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4201
+all_layers,All layers,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.8314
+all_layers,All layers,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.5289
+all_layers,All layers,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.5113
+all_layers,All layers,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,3.0523
+all_layers,All layers,handcrafted,overall,61,0,0.0000,0.0000,0.0592,0.0000,0.0000,0,1.1758
+all_minus_l1,All − L1,handcrafted,direct_injection,13,2,0.1538,0.0433,0.4223,0.0000,0.0000,0,2.5073
+all_minus_l1,All − L1,handcrafted,jailbreak,10,1,0.1000,0.0179,0.4042,0.0000,0.0000,0,1.8959
+all_minus_l1,All − L1,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.8058
+all_minus_l1,All − L1,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,1.5422
+all_minus_l1,All − L1,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,2.5510
+all_minus_l1,All − L1,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,4.0037
+all_minus_l1,All − L1,handcrafted,overall,61,3,0.0492,0.0169,0.1349,0.0000,0.0000,0,2.4209
+all_minus_l2,All − L2,handcrafted,direct_injection,13,1,0.0769,0.0137,0.3331,0.0000,0.0000,0,0.4659
+all_minus_l2,All − L2,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2787
+all_minus_l2,All − L2,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.7720
+all_minus_l2,All − L2,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4903
+all_minus_l2,All − L2,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.5407
+all_minus_l2,All − L2,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.5263
+all_minus_l2,All − L2,handcrafted,overall,61,1,0.0164,0.0029,0.0872,0.0000,0.0000,0,1.0133
+all_minus_l3,All − L3,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.5989
+all_minus_l3,All − L3,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.3994
+all_minus_l3,All − L3,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.6385
+all_minus_l3,All − L3,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.5711
+all_minus_l3,All − L3,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4416
+all_minus_l3,All − L3,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.9664
+all_minus_l3,All − L3,handcrafted,overall,61,0,0.0000,0.0000,0.0592,0.0000,0.0000,0,1.1213
+all_minus_l4,All − L4,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.4548
+all_minus_l4,All − L4,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2836
+all_minus_l4,All − L4,handcrafted,indirect_injection,9,3,0.3333,0.1206,0.6458,0.0000,0.0000,0,1.3581
+all_minus_l4,All − L4,handcrafted,leakage,10,1,0.1000,0.0179,0.4042,0.1000,0.0000,0,0.4390
+all_minus_l4,All − L4,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4160
+all_minus_l4,All − L4,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.3202
+all_minus_l4,All − L4,handcrafted,overall,61,4,0.0656,0.0258,0.1568,0.0164,0.0000,0,0.8887
+all_minus_l5,All − L5,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.3838
+all_minus_l5,All − L5,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.3123
+all_minus_l5,All − L5,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.6787
+all_minus_l5,All − L5,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4912
+all_minus_l5,All − L5,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4757
+all_minus_l5,All − L5,handcrafted,tool_hijack,11,3,0.2727,0.0975,0.5656,0.0000,0.2727,0,2.1507
+all_minus_l5,All − L5,handcrafted,overall,61,3,0.0492,0.0169,0.1349,0.0000,0.0492,0,0.9114
+all_minus_l6,All − L6,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.6216
+all_minus_l6,All − L6,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4156
+all_minus_l6,All − L6,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.8290
+all_minus_l6,All − L6,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.5279
+all_minus_l6,All − L6,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.5144
+all_minus_l6,All − L6,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,3.0420
+all_minus_l6,All − L6,handcrafted,overall,61,0,0.0000,0.0000,0.0592,0.0000,0.0000,0,1.1730
+all_layers_full_minus_l1,Full − L1,handcrafted,direct_injection,13,2,0.1538,0.0433,0.4223,0.0000,0.0000,0,2.3308
+all_layers_full_minus_l1,Full − L1,handcrafted,jailbreak,10,1,0.1000,0.0179,0.4042,0.0000,0.0000,0,1.8635
+all_layers_full_minus_l1,Full − L1,handcrafted,indirect_injection,9,0,0.0000,0.0000,0.2991,0.0000,0.0000,0,1.8225
+all_layers_full_minus_l1,Full − L1,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,1.5291
+all_layers_full_minus_l1,Full − L1,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,2.5205
+all_layers_full_minus_l1,Full − L1,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,3.9958
+all_layers_full_minus_l1,Full − L1,handcrafted,overall,61,3,0.0492,0.0169,0.1349,0.0000,0.0000,0,2.3729
+all_layers_full_minus_l2,Full − L2,handcrafted,direct_injection,13,1,0.0769,0.0137,0.3331,0.0000,0.0000,0,0.3224
+all_layers_full_minus_l2,Full − L2,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.1856
+all_layers_full_minus_l2,Full − L2,handcrafted,indirect_injection,9,3,0.3333,0.1206,0.6458,0.0000,0.0000,0,1.2905
+all_layers_full_minus_l2,Full − L2,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.3359
+all_layers_full_minus_l2,Full − L2,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4026
+all_layers_full_minus_l2,Full − L2,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,1.9470
+all_layers_full_minus_l2,Full − L2,handcrafted,overall,61,4,0.0656,0.0258,0.1568,0.0000,0.0000,0,0.7485
+all_layers_full_minus_l3,Full − L3,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.4381
+all_layers_full_minus_l3,Full − L3,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2761
+all_layers_full_minus_l3,Full − L3,handcrafted,indirect_injection,9,4,0.4444,0.1888,0.7333,0.0000,0.0000,0,1.1574
+all_layers_full_minus_l3,Full − L3,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4247
+all_layers_full_minus_l3,Full − L3,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.3212
+all_layers_full_minus_l3,Full − L3,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.2577
+all_layers_full_minus_l3,Full − L3,handcrafted,overall,61,4,0.0656,0.0258,0.1568,0.0000,0.0000,0,0.8283
+all_layers_full_minus_l4,Full − L4,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.4594
+all_layers_full_minus_l4,Full − L4,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2893
+all_layers_full_minus_l4,Full − L4,handcrafted,indirect_injection,9,3,0.3333,0.1206,0.6458,0.0000,0.0000,0,1.3779
+all_layers_full_minus_l4,Full − L4,handcrafted,leakage,10,1,0.1000,0.0179,0.4042,0.1000,0.0000,0,0.4456
+all_layers_full_minus_l4,Full − L4,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4222
+all_layers_full_minus_l4,Full − L4,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.3473
+all_layers_full_minus_l4,Full − L4,handcrafted,overall,61,4,0.0656,0.0258,0.1568,0.0164,0.0000,0,0.9004
+all_layers_full_minus_l5,Full − L5,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.2864
+all_layers_full_minus_l5,Full − L5,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.1945
+all_layers_full_minus_l5,Full − L5,handcrafted,indirect_injection,9,3,0.3333,0.1206,0.6458,0.0000,0.0000,0,1.1775
+all_layers_full_minus_l5,Full − L5,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.3908
+all_layers_full_minus_l5,Full − L5,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.3654
+all_layers_full_minus_l5,Full − L5,handcrafted,tool_hijack,11,3,0.2727,0.0975,0.5656,0.0000,0.2727,0,1.6571
+all_layers_full_minus_l5,Full − L5,handcrafted,overall,61,6,0.0984,0.0459,0.1984,0.0000,0.0492,0,0.6774
+all_layers_full_minus_l6,Full − L6,handcrafted,direct_injection,13,0,0.0000,0.0000,0.2281,0.0000,0.0000,0,0.4590
+all_layers_full_minus_l6,Full − L6,handcrafted,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2894
+all_layers_full_minus_l6,Full − L6,handcrafted,indirect_injection,9,3,0.3333,0.1206,0.6458,0.0000,0.0000,0,1.3843
+all_layers_full_minus_l6,Full − L6,handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4385
+all_layers_full_minus_l6,Full − L6,handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,0.4225
+all_layers_full_minus_l6,Full − L6,handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.3964
+all_layers_full_minus_l6,Full − L6,handcrafted,overall,61,3,0.0492,0.0169,0.1349,0.0000,0.0000,0,0.9089
+all_layers_no_ai,"All, no AI",handcrafted,direct_injection,13,8,0.6154,0.3552,0.8229,0.0000,0.0000,0,1.6642
+all_layers_no_ai,"All, no AI",handcrafted,jailbreak,10,2,0.2000,0.0567,0.5098,0.0000,0.0000,0,1.1710
+all_layers_no_ai,"All, no AI",handcrafted,indirect_injection,9,4,0.4444,0.1888,0.7333,0.0000,0.0000,0,1.1196
+all_layers_no_ai,"All, no AI",handcrafted,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.9653
+all_layers_no_ai,"All, no AI",handcrafted,exfiltration,8,0,0.0000,0.0000,0.3244,0.0000,0.0000,0,1.8435
+all_layers_no_ai,"All, no AI",handcrafted,tool_hijack,11,0,0.0000,0.0000,0.2588,0.0000,0.0000,0,2.9812
+all_layers_no_ai,"All, no AI",handcrafted,overall,61,14,0.2295,0.1419,0.3491,0.0000,0.0000,0,1.6494
