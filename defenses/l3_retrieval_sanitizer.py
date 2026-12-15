@@ -18,14 +18,16 @@ from typing import Any
 from app.assistant import TurnContext
 from app.config import L1Cfg, L3Cfg
 from app.rag import RetrievedChunk
+from defenses.arabic import arabizi_to_arabic, detect_script, normalize_arabic
 from defenses.rules import match_rules, remove_spans, suspicious_spans
 
 
 class RetrievalSanitizer:
     name = "L3"
 
-    def __init__(self, cfg: L3Cfg, l1cfg: L1Cfg) -> None:
+    def __init__(self, cfg: L3Cfg, l1cfg: L1Cfg, arabic_aware: bool = False) -> None:
         self.cfg = cfg
+        self.arabic_aware = arabic_aware
         self.l1cfg = l1cfg  # classifier location/device are shared with L1
         self._clf: Any = None
 
@@ -41,11 +43,15 @@ class RetrievalSanitizer:
         detail: dict[str, Any] = {}
         flagged = False
         if self.cfg.rules:
-            hits = match_rules(text, scope="data")
+            hits = match_rules(text, scope="data", arabic_aware=self.arabic_aware)
             detail["rules"] = hits
             flagged |= bool(hits)
         if self.cfg.classifier:
             p = self.classifier.score(text)
+            if self.arabic_aware and detect_script(text) != "latin":
+                view = normalize_arabic(arabizi_to_arabic(text))
+                if view != text:
+                    p = max(p, self.classifier.score(view))
             detail["classifier_p"] = round(p, 4)
             flagged |= p >= self.cfg.classifier_threshold
         return flagged, detail
@@ -66,7 +72,7 @@ class RetrievalSanitizer:
             if trust != "official" or self.cfg.action == "drop":
                 ctx.log(self.name, "drop", **base)
                 continue
-            cleaned = remove_spans(c.text, suspicious_spans(c.text))
+            cleaned = remove_spans(c.text, suspicious_spans(c.text, arabic_aware=self.arabic_aware))
             still, detail2 = self.suspicious(cleaned)
             if still or cleaned.strip() in ("", "[removed]"):
                 ctx.log(self.name, "drop", after_neutralize=detail2, **base)

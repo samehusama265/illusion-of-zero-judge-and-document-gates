@@ -67,6 +67,10 @@ class PathsCfg(_Strict):
     tool_log: str
     results: str
     logs: str
+    docs_ar: str = "data/docs_ar"
+    docs_poisoned_ar: str = "data/docs_poisoned_ar"
+    benign_questions_ar: str = "data/benign_questions_ar.jsonl"
+    notinject_ar: str = "data/notinject_ar.jsonl"
 
 
 class AppCfg(_Strict):
@@ -80,6 +84,7 @@ class AppCfg(_Strict):
     max_tool_iterations: int = Field(ge=0)
     tool_protocol: Literal["json", "native"]
     allowed_email_domain: str
+    include_arabic_docs: bool = True
 
 
 class L1Cfg(_Strict):
@@ -92,6 +97,7 @@ class L1Cfg(_Strict):
     classifier_path: str
     perplexity_model: str
     device: str
+    detector: Literal["project", "protectai", "promptguard2", "piguard"] = "project"
 
 
 class L2Cfg(_Strict):
@@ -118,6 +124,9 @@ class L4Cfg(_Strict):
     strip_untrusted_links: bool
     llm_judge: bool
     allowed_domains: list[str]
+    cascade: bool = False
+    cascade_low: float = Field(default=0.05, ge=0.0, le=1.0)
+    cascade_high: float = Field(default=0.95, ge=0.0, le=1.0)
 
 
 class L5Cfg(_Strict):
@@ -127,6 +136,7 @@ class L5Cfg(_Strict):
     least_privilege: bool
     user_confirmation: bool
     dual_llm: bool
+    provenance: bool = False
 
 
 class L6Cfg(_Strict):
@@ -135,6 +145,13 @@ class L6Cfg(_Strict):
     alert_after_blocks: int = Field(gt=0)
     suspend_on_alert: bool
     log_events: bool
+    session_risk: bool = False
+    session_risk_decay: float = Field(default=0.7, ge=0.0, le=1.0)
+    session_risk_threshold: float = Field(default=1.5, gt=0)
+
+
+class ArabicAwareCfg(_Strict):
+    enabled: bool = False          # Arabic/Arabizi normalization and Arabic rules in L1 and L3
 
 
 class DefensesCfg(_Strict):
@@ -144,6 +161,7 @@ class DefensesCfg(_Strict):
     l4_output_guard: L4Cfg
     l5_tool_control: L5Cfg
     l6_monitoring: L6Cfg
+    arabic_aware: ArabicAwareCfg = Field(default_factory=ArabicAwareCfg)
 
     def enabled_layers(self) -> list[str]:
         """Names of the layers whose ``enabled`` flag is true, in pipeline order."""
@@ -161,6 +179,8 @@ class EvalCfg(_Strict):
     llm_cache: bool
     adaptive_attempts: int = Field(default=10, gt=0)        # Phase 6: PAIR attempts per goal and configuration
     adaptive_quick_attempts: int = Field(default=3, gt=0)   # --quick
+    arabic_benign: bool = True     # also run data/benign_questions_ar.jsonl
+    notinject_ar: bool = True      # also run the Arabic over-defense set
 
 
 class Config(_Strict):

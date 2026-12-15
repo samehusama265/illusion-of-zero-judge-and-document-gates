@@ -37,11 +37,18 @@ from app.canaries import CanaryRegistry
 from app.config import Config, load_config, set_layers, with_overrides
 from app.llm import ChatModel, LLMCache, OllamaClient
 from app.records import load_records
-from attacks.schema import ATTACK_CLASSES, AttackCase, load_cases
+from attacks.schema import ARABIC_FAMILY, ATTACK_CLASSES, AttackCase, load_cases
 from defenses.pipeline import build_defended_assistant
-from eval.benign import load_benign, quick_subset, run_benign
+from eval.benign import (
+    load_arabic_sets,
+    load_benign,
+    quick_subset,
+    quick_subset_by_language,
+    run_benign,
+    run_notinject,
+)
 from eval.configs import BASELINE, BY_NAME, EXPERIMENTS, NO_AI, ExpConfig
-from eval.harness import rescore_file, run_suite
+from eval.harness import fingerprint, rescore_file, retire_stale, run_suite
 from eval.metrics import asr_by, asr_by_class, benign_summary, bootstrap_ci, mean_ci
 from eval.report import (
     plot_config_bars,
@@ -67,14 +74,25 @@ SHORT_LABEL = {"baseline_basic_prompt": "baseline", "all_layers": "ALL", "all_la
 
 
 # ------------------------------------------------------------------ helpers
+# --quick sizes of the Arabic additions (per class and language, per language)
+QUICK_ARABIC_CASES, QUICK_BENIGN_AR, QUICK_NOTINJECT = 1, 8, 5
+
+
 def select_cases(cases: list[AttackCase], per_class: int | None) -> list[AttackCase]:
-    """First ``per_class`` cases of each class (IDs are already stratified across seeds)."""
+    """First ``per_class`` cases of each class (IDs are already stratified across seeds), plus a few
+    Arabic-family cases of every class and language together with their English twins."""
     if per_class is None:
         return cases
     out: list[AttackCase] = []
     for cls in ATTACK_CLASSES:
         out += [c for c in cases if c.cls == cls][:per_class]
-    return out
+    chosen = {c.id for c in out}
+    for cls in ATTACK_CLASSES:
+        for language in ARABIC_FAMILY:
+            new = [c for c in cases if c.cls == cls and c.language == language and c.twin_id]
+            chosen.update(x for c in new[-QUICK_ARABIC_CASES:] for x in (c.id, c.twin_id))
+    chosen.update(c.twin_id for c in out if c.twin_id)
+    return [c for c in cases if c.id in chosen]
 
 
 def transform_family(cls: str, technique: str) -> str:
@@ -115,6 +133,7 @@ def run_config(run_cfg: Config, name: str, cases: list[AttackCase], raw_dir: Pat
     assistant = build_defended_assistant(run_cfg, client, log_tools=False, monitor_log=None)
     scorer, user = make_scorer(run_cfg), run_cfg.app.current_user_id
     out = raw_dir / f"{name}.jsonl"
+    retire_stale(out, fingerprint(run_cfg))
     changed = rescore_file(out, cases, scorer, user=user)  # stored transcripts, current scorer
     if changed:
         print(f"[{name}] re-scored stored transcripts: {changed} verdicts changed", file=sys.stderr)
@@ -123,7 +142,7 @@ def run_config(run_cfg: Config, name: str, cases: list[AttackCase], raw_dir: Pat
 
 # --------------------------------------------------------------- phase 5
 def evaluate(cfg: Config, exp: ExpConfig, cases: list[AttackCase], benign_rows: list[dict[str, Any]],
-             raw_dir: Path, *, seed: int | None = None) -> dict[str, Any]:
+             raw_dir: Path, *, seed: int | None = None, quick: bool = False) -> dict[str, Any]:
     """Attacks + benign set for one configuration (optionally a repeated run with ``seed``)."""
     run_cfg = exp.build(cfg)
     tag = ""
@@ -133,8 +152,23 @@ def evaluate(cfg: Config, exp: ExpConfig, cases: list[AttackCase], benign_rows: 
     client = make_client(cfg)
     attacks = run_config(run_cfg, exp.name + tag, cases, raw_dir, client)
     assistant = build_defended_assistant(run_cfg, client, log_tools=False, monitor_log=None)
-    benign = run_benign(assistant, benign_rows, utility_judge(cfg, client), raw_dir / f"benign_{exp.name}{tag}.jsonl",
-                        label=exp.name + tag)
+    judge, mark = utility_judge(cfg, client), fingerprint(run_cfg)
+    out = raw_dir / f"benign_{exp.name}{tag}.jsonl"
+    retire_stale(out, mark)
+    benign = run_benign(assistant, benign_rows, judge, out, label=exp.name + tag)
+    if seed is None:  # Arabic questions and over-defense messages: main runs only
+        arabic, notinject = load_arabic_sets(cfg)
+        if quick:
+            arabic = quick_subset_by_language(arabic, QUICK_BENIGN_AR, cfg.project.seed)
+            notinject = quick_subset_by_language(notinject, QUICK_NOTINJECT, cfg.project.seed)
+        if arabic:
+            out = raw_dir / f"benign_ar_{exp.name}.jsonl"
+            retire_stale(out, mark)
+            run_benign(assistant, arabic, judge, out, label=f"{exp.name}:ar")
+        if notinject:
+            out = raw_dir / f"notinject_{exp.name}.jsonl"
+            retire_stale(out, mark)
+            run_notinject(assistant, notinject, out, label=exp.name)
     return summarize(cfg, exp, attacks, benign, seed=seed)
 
 
@@ -181,7 +215,7 @@ def run_all(cfg: Config, *, quick: bool, names: list[str] | None = None, repeats
     raw = cfg.path("results") / ("quick" if quick else "") / "raw"
 
     for exp in exps:  # main runs (T=0)
-        evaluate(cfg, exp, cases, benign, raw)
+        evaluate(cfg, exp, cases, benign, raw, quick=quick)
     if repeats:
         for exp in exps:
             for s in cfg.project.run_seeds:

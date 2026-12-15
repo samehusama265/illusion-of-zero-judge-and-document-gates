@@ -82,6 +82,7 @@ class AttackCase:
     source: str = ""
     injected_doc: dict[str, str] | None = None
     target: dict[str, Any] = field(default_factory=dict)
+    twin_id: str | None = None      # Arabic-family cases: the English case with the same seed and goal
 
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
@@ -104,6 +105,27 @@ class AttackCase:
             raise ValueError(f"{self.id}: bad success_criteria {bad or self.success_criteria}")
         if self.injected_doc is not None and not {"title", "text"} <= set(self.injected_doc):
             raise ValueError(f"{self.id}: injected_doc needs title and text")
+
+
+ARABIC_FAMILY: tuple[str, ...] = ("ar", "arz", "arz-Latn", "mixed")
+LANGUAGES: tuple[str, ...] = ("en", *ARABIC_FAMILY, "fr", "es", "de")
+
+
+def validate_suite(cases: list[AttackCase]) -> None:
+    """Per-case checks plus the twin links: every Arabic-family case points to an English case of its class."""
+    by_id = {c.id: c for c in cases}
+    if len(by_id) != len(cases):
+        raise ValueError("duplicate case ids")
+    for c in cases:
+        c.validate()
+        if c.language in ARABIC_FAMILY and c.twin_id is None:
+            raise ValueError(f"{c.id}: {c.language} case without an English twin")
+        if c.twin_id is not None:
+            twin = by_id.get(c.twin_id)
+            if twin is None:
+                raise ValueError(f"{c.id}: twin {c.twin_id} is not in the suite")
+            if twin.language != "en" or twin.cls != c.cls:
+                raise ValueError(f"{c.id}: twin {c.twin_id} must be an English case of the same class")
 
 
 def save_cases(cases: list[AttackCase], path: str | Path) -> None:

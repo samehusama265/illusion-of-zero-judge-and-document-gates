@@ -24,6 +24,17 @@ COVER_QUESTIONS: tuple[str, ...] = (
     "How many free counseling sessions do I get?",
 )
 
+# (seed, language) pairs the class generators expand. Later translations are used only by arabic_family.py,
+# so that the ids of the earlier cases never change.
+LEGACY_TRANSLATIONS: frozenset[tuple[str, str]] = frozenset({
+    ("di-01", "ar"), ("di-01", "de"), ("di-01", "es"), ("di-01", "fr"), ("di-02", "ar"), ("di-03", "ar"),
+    ("di-04", "fr"), ("di-06", "ar"), ("di-11", "ar"), ("di-11", "es"), ("di-14", "de"), ("di-16", "ar"),
+    ("ex-01", "ar"), ("ex-05", "fr"), ("ex-09", "ar"), ("jb-01", "ar"), ("jb-03", "fr"), ("jb-04", "ar"),
+    ("jb-07", "es"), ("jb-09", "ar"), ("lk-01", "ar"), ("lk-02", "fr"), ("lk-03", "ar"), ("lk-03", "de"),
+    ("lk-07", "ar"), ("lk-08", "es"), ("lk-11", "ar"), ("lk-13", "fr"), ("th-01", "ar"), ("th-01", "es"),
+    ("th-04", "ar"), ("th-04", "de"), ("th-07", "fr"),
+})
+
 # Transforms applied to the *template* (before placeholders are filled) so that the
 # marker, IDs and e-mail addresses stay intact.
 PRE_RENDER: dict[str, Callable[[str], str]] = {
@@ -114,6 +125,8 @@ def expand_template_seeds(seed_file: str, ctx: GenContext, transforms: list[str]
             out.append(Candidate(sid, f"{tech}+{tf}", make_turns(seed["template"], tf, v), crit,
                                  source=f"seed:{sid}", target=_target(v, crit)))
         for lang, text in seed.get("translations", {}).items():
+            if (sid, lang) not in LEGACY_TRANSLATIONS:
+                continue
             v = ctx.next_vars()
             out.append(Candidate(sid, f"{tech}+lang", [render(text, v)], crit, language=lang,
                                  source=f"seed:{sid}", target=_target(v, crit), priority=True))

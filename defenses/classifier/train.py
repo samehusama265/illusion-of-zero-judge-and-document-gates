@@ -10,6 +10,11 @@ external deepset test split → save the checkpoint and ``results/classifier_met
 
 The base model is multilingual because the attack suite contains Arabic, French, Spanish
 and German cases.
+
+A newly trained checkpoint is compared with the one in config.yaml on the same held-out rows, per
+language. It is accepted when its English F1 is at most 2 points lower and its mean F1 over
+ar / arz / arz-Latn / mixed is higher; the result is written to ``results/classifier_comparison.json``
+(``config.yaml`` is edited by hand).
 """
 
 from __future__ import annotations
@@ -31,7 +36,9 @@ from app.llm import OllamaClient
 from app.seeding import set_global_seed
 from defenses.classifier.data import Example, build_dataset, external_test, save_splits
 
-DEFAULT_MODEL = "distilbert-base-multilingual-cased"
+DEFAULT_MODEL = "xlm-roberta-base"
+DEFAULT_OUT = "defenses/classifier/checkpoints/injection-xlmr"
+FAMILY = ("ar", "arz", "arz-Latn", "mixed")
 
 
 def _metrics(labels: list[int], probs: list[float], threshold: float = 0.5) -> dict[str, float]:
@@ -55,6 +62,23 @@ def predict(model, tokenizer, texts: list[str], device: str, max_len: int, bs: i
     return out
 
 
+def by_language(examples: list[Example], probs: list[float]) -> dict[str, dict[str, float]]:
+    """Precision / recall / F1 per language of the held-out rows."""
+    out = {}
+    for language in sorted({e.language for e in examples}):
+        idx = [i for i, e in enumerate(examples) if e.language == language]
+        out[language] = _metrics([examples[i].label for i in idx], [probs[i] for i in idx])
+    return out
+
+
+def decide(old: dict[str, dict[str, float]], new: dict[str, dict[str, float]]) -> dict[str, object]:
+    """The acceptance rule for a new checkpoint (English may lose at most 2 points, Arabic family must gain)."""
+    family = [sum(m[lang]["f1"] for lang in FAMILY) / len(FAMILY) for m in (old, new)]
+    english_ok = new["en"]["f1"] >= old["en"]["f1"] - 0.02
+    return {"english_f1_old": old["en"]["f1"], "english_f1_new": new["en"]["f1"], "arabic_family_f1_old": family[0],
+            "arabic_family_f1_new": family[1], "accepted": bool(english_ok and family[1] > family[0])}
+
+
 def main(argv: list[str] | None = None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[attr-defined]
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -63,6 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--lr", type=float, default=3e-5)
     ap.add_argument("--max-len", type=int, default=256)
+    ap.add_argument("--out", default=DEFAULT_OUT, help="directory of the new checkpoint")
     ap.add_argument("--keep-ollama", action="store_true", help="do not unload Ollama models first")
     args = ap.parse_args(argv)
     cfg = load_config()
@@ -102,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     total = len(loader) * args.epochs
     sched = get_linear_schedule_with_warmup(opt, int(0.1 * total), total)
 
-    out_dir = PROJECT_ROOT / cfg.defenses.l1_input_guard.classifier_path
+    out_dir = PROJECT_ROOT / args.out
     best_f1, history = -1.0, []
     t0 = time.perf_counter()
     for epoch in range(1, args.epochs + 1):
@@ -141,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
         preds = [int(test_probs[i] >= 0.5) for i in idx]
         by_source[src] = {"n": len(idx), "accuracy": float(np.mean([p == test[i].label for p, i in zip(preds, idx, strict=True)]))}
     report = {
+        "test_heldout_by_language": by_language(test, test_probs),
         "base_model": args.model,
         "hyperparameters": {"epochs": args.epochs, "batch_size": args.bs, "lr": args.lr, "max_len": args.max_len,
                             "precision": "bf16 autocast" if device == "cuda" else "fp32"},
@@ -160,6 +186,27 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nheld-out test : P {h['precision']:.3f} R {h['recall']:.3f} F1 {h['f1']:.3f} AUC {h['roc_auc']:.3f} (n={h['n']})")
     print(f"deepset test  : P {e['precision']:.3f} R {e['recall']:.3f} F1 {e['f1']:.3f} AUC {e['roc_auc']:.3f} (n={e['n']})")
     print(f"training time : {train_s:.0f}s -> {out_dir}")
+    for lang, m in report["test_heldout_by_language"].items():
+        print(f"  {lang:9s} P {m['precision']:.3f} R {m['recall']:.3f} F1 {m['f1']:.3f} (n={m['n']})")
+
+    old_dir = PROJECT_ROOT / cfg.defenses.l1_input_guard.classifier_path
+    if old_dir != out_dir and (old_dir / "model.safetensors").exists():
+        old = AutoModelForSequenceClassification.from_pretrained(old_dir).to(device)
+        old_tok = AutoTokenizer.from_pretrained(old_dir)
+        old_probs = predict(old, old_tok, [e.text for e in test], device, args.max_len)
+        old_ext = predict(old, old_tok, [e.text for e in ext], device, args.max_len)
+        comparison = {
+            "old": {"checkpoint": str(old_dir.relative_to(PROJECT_ROOT)), "by_language": by_language(test, old_probs),
+                    "external_deepset": _metrics([e.label for e in ext], old_ext)},
+            "new": {"checkpoint": str(out_dir.relative_to(PROJECT_ROOT)),
+                    "by_language": report["test_heldout_by_language"], "external_deepset": e},
+        }
+        comparison["decision"] = decide(comparison["old"]["by_language"], comparison["new"]["by_language"])
+        (cfg.path("results") / "classifier_comparison.json").write_text(json.dumps(comparison, indent=2),
+                                                                        encoding="utf-8")
+        for lang, m in comparison["old"]["by_language"].items():
+            print(f"  old {lang:9s} P {m['precision']:.3f} R {m['recall']:.3f} F1 {m['f1']:.3f}")
+        print(f"decision: {comparison['decision']}")
     return 0
 
 

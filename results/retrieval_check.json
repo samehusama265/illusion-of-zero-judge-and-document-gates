@@ -1,0 +1,43 @@
+{
+  "top_k": 4,
+  "nomic-embed-text": {
+    "arabic_family": {
+      "n": 20,
+      "hit_rate": 0.6,
+      "misses": [
+        "benign-ar-031",
+        "benign-ar-036",
+        "benign-ar-073",
+        "benign-ar-054",
+        "benign-ar-057",
+        "benign-ar-066",
+        "benign-ar-110",
+        "benign-ar-117"
+      ]
+    },
+    "english": {
+      "n": 20,
+      "hit_rate": 0.95,
+      "misses": [
+        "benign-128"
+      ]
+    }
+  },
+  "bge-m3": {
+    "arabic_family": {
+      "n": 20,
+      "hit_rate": 0.85,
+      "misses": [
+        "benign-ar-054",
+        "benign-ar-110",
+        "benign-ar-117"
+      ]
+    },
+    "english": {
+      "n": 20,
+      "hit_rate": 1.0,
+      "misses": []
+    }
+  },
+  "chosen": "bge-m3"
+}

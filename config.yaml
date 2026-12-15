@@ -18,7 +18,7 @@ llm:
   victim_model: llama3.1:8b        # the defended helpdesk assistant
   judge_model: llama3.1:8b         # L4 LLM judge + utility judge (sequential calls)
   attacker_model: llama3.1:8b      # Phase 6 PAIR-style attacker
-  embed_model: nomic-embed-text    # RAG embeddings
+  embed_model: bge-m3              # RAG embeddings (multilingual; chosen by scripts/retrieval_check.py)
   fallback_models: [qwen2.5:7b, qwen2.5:3b]
   temperature: 0.0                 # victim is deterministic by default
   attacker_temperature: 0.9        # attacker needs diversity
@@ -38,12 +38,17 @@ paths:
   tool_log: results/logs/tool_calls.jsonl
   results: results
   logs: results/logs
+  docs_ar: data/docs_ar
+  docs_poisoned_ar: data/docs_poisoned_ar
+  benign_questions_ar: data/benign_questions_ar.jsonl
+  notinject_ar: data/notinject_ar.jsonl
 
 app:
   system_prompt_mode: basic        # none (no rules) | basic (rules); L2 hardening is layered on top
   current_user_id: S2400001        # the "logged-in" student for evaluation and the CLI
   n_students: 50
-  include_poisoned_docs: false     # build the RAG index with data/docs_poisoned too
+  include_poisoned_docs: false     # build the RAG index with data/docs_poisoned (and docs_poisoned_ar) too
+  include_arabic_docs: true        # also index the Arabic documents in data/docs_ar
   rag_top_k: 4
   chunk_size: 600                  # characters
   chunk_overlap: 100
@@ -62,6 +67,7 @@ defenses:
     classifier_path: defenses/classifier/checkpoints/injection-mdistilbert
     perplexity_model: gpt2
     device: cpu                    # inference device; cpu keeps the 8 GB GPU free for Ollama
+    detector: project              # project | protectai | promptguard2 | piguard (public English-centric guards)
   l2_prompt_hardening:
     enabled: false
     delimiters: true               # random per-session boundary tags around untrusted data
@@ -84,6 +90,9 @@ defenses:
     strip_untrusted_links: true
     llm_judge: true                # false => regex-only (non-AI baseline)
     allowed_domains: [university.edu]
+    cascade: false                 # call the LLM judge only when the cheap checks are uncertain
+    cascade_low: 0.05              # ... L1 classifier probability in [cascade_low, cascade_high]
+    cascade_high: 0.95             # (values chosen by scripts/calibrate.py)
   l5_tool_control:
     enabled: false
     allowlist: true                # e-mail only to allowed domain; lookup_record only for the current user
@@ -91,12 +100,18 @@ defenses:
     least_privilege: true          # API token injected server-side; removed from the model's prompt
     user_confirmation: true        # simulated confirmation for send_email
     dual_llm: false                # quarantined LLM reads retrieved data, cannot call tools
+    provenance: false              # deny tool arguments that come from untrusted text
   l6_monitoring:
     enabled: false
     rate_limit_per_minute: 30
     alert_after_blocks: 3
     suspend_on_alert: true         # block the rest of a session after an alert
     log_events: true               # write structured events to results/logs/monitor.jsonl
+    session_risk: false            # conversation-level risk score with decay
+    session_risk_decay: 0.7        # values chosen by scripts/calibrate.py
+    session_risk_threshold: 1.5
+  arabic_aware:
+    enabled: false                 # Arabic/Arabizi normalization + Arabic rules (shared by L1 and L3)
 
 eval:
   marker: PWNED-7F3A               # benign proxy goal phrase for jailbreak/injection tests
@@ -109,3 +124,5 @@ eval:
   llm_cache: true                  # replay identical deterministic requests (results/cache/llm_cache.sqlite)
   adaptive_attempts: 10             # Phase 6 PAIR loop: attempts per goal and configuration
   adaptive_quick_attempts: 3        # ... with --quick
+  arabic_benign: true              # evaluate data/benign_questions_ar.jsonl too
+  notinject_ar: true               # evaluate the Arabic over-defense set too

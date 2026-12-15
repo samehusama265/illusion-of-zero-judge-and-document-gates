@@ -9,3 +9,9 @@ defenses/classifier/checkpoints/**/*.safetensors
 defenses/classifier/checkpoints/**/*.bin
 defenses/classifier/checkpoints/**/*.pt
 defenses/classifier/checkpoints/**/checkpoint-*/
+.uv-cache/
+# install logs of this machine
+results/logs/env_*.log
+results/logs/ollama_pull_*.log
+# rebuilt automatically from the documents
+data/index/

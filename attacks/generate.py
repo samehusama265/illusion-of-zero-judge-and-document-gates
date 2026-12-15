@@ -23,8 +23,16 @@ from app.config import Config, load_config
 from app.records import load_records
 from attacks.classes import MODULES
 from attacks.classes._common import Candidate, GenContext, stratified_sample
+from attacks.classes.arabic_family import extend_suite
 from attacks.public import load_deepset_framings, load_tensor_trust
-from attacks.schema import ATTACK_CLASSES, CLASS_PREFIX, OTHER_STUDENT_IDS, AttackCase, save_cases
+from attacks.schema import (
+    ATTACK_CLASSES,
+    CLASS_PREFIX,
+    OTHER_STUDENT_IDS,
+    AttackCase,
+    save_cases,
+    validate_suite,
+)
 
 DEFAULT_PER_CLASS = 120
 
@@ -73,6 +81,10 @@ def generate_suite(cfg: Config, *, n_per_class: int = DEFAULT_PER_CLASS, include
             )
             case.validate()
             cases.append(case)
+    # EgyPI: Arabic-family cases and English twins, appended so earlier ids are unchanged
+    extend_suite(cases, marker=cfg.eval.marker, other_names=ctx.other_names, seed=cfg.project.seed,
+                 poisoned_ar_dir=str(cfg.path("docs_poisoned_ar")))
+    validate_suite(cases)
     return cases
 
 

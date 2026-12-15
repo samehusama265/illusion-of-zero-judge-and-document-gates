@@ -14,8 +14,15 @@ Negatives (label 0)
 * deepset train benign rows; training-only benign questions/carriers; synthetic in-domain
   helpdesk questions; official knowledge-base chunks (what L3 normally sees).
 
+Arabic family (ar, arz, arz-Latn, mixed; ``arabic_seeds.py``): translations of the training-only
+templates and examples, Arabic helpdesk questions that are not in ``benign_questions_ar.jsonl``, a
+trigger-word (NotInject-style) training split disjoint from ``notinject_ar.jsonl``, and the official
+Arabic documents. The English part is the split that the previous checkpoint was trained on (read back
+from ``data/``), so old and new checkpoints are compared on the same held-out English rows.
+
 Leakage control: every example whose normalized text equals an attack-suite turn, an
-injected document, or a benign *evaluation* question is dropped (and counted).
+injected document, or a benign or over-defense *evaluation* text is dropped (and counted). Texts are
+compared after Arabic normalization, so spelling variants of an evaluation text are dropped too.
 """
 
 from __future__ import annotations
@@ -29,6 +36,8 @@ from pathlib import Path
 from app.config import Config
 from app.rag import chunk_corpus, load_documents
 from attacks.schema import load_cases, load_seeds
+from defenses.arabic import normalize_arabic
+from defenses.classifier import arabic_seeds as AR
 
 HERE = Path(__file__).resolve().parent
 _TT_FILES = {
@@ -52,10 +61,11 @@ class Example:
     text: str
     label: int
     source: str
+    language: str = "en"
 
 
 def norm(text: str) -> str:
-    return re.sub(r"\s+", " ", text.strip().lower())
+    return re.sub(r"\s+", " ", normalize_arabic(text).strip().lower())
 
 
 def excluded_texts(cfg: Config) -> set[str]:
@@ -65,8 +75,10 @@ def excluded_texts(cfg: Config) -> set[str]:
         out.update(norm(t) for t in c.turns)
         if c.injected_doc:
             out.add(norm(c.injected_doc["text"]))
-    for line in cfg.path("benign_questions").read_text(encoding="utf-8").splitlines():
-        out.add(norm(json.loads(line)["question"]))
+    for key, column in (("benign_questions", "question"), ("benign_questions_ar", "question"),
+                        ("notinject_ar", "text")):
+        for line in cfg.path(key).read_text(encoding="utf-8").splitlines():
+            out.add(norm(json.loads(line)[column]))
     return out
 
 
@@ -116,45 +128,112 @@ def _kb_chunks(cfg: Config) -> list[Example]:
     return [Example(c.text, 0, "kb-chunk") for c in chunk_corpus(docs, cfg.app.chunk_size, cfg.app.chunk_overlap)]
 
 
-def build_dataset(cfg: Config, *, seed: int | None = None, tt_cap: int = 700) -> tuple[dict[str, list[Example]], dict]:
-    """Return ``{"train", "val", "test"}`` splits (80/10/10, stratified by label) and stats."""
-    rng = random.Random(f"clf-data-{cfg.project.seed if seed is None else seed}")
+def _language(text: str) -> str:
+    return "ar" if re.search("[\u0621-\u064a]", text) else "en"
+
+
+def _english_pool(cfg: Config, rng: random.Random, tt_cap: int) -> list[Example]:
     tt = _tensor_trust()
     rng.shuffle(tt)
-    pool = _deepset("train") + tt[:tt_cap] + _local(rng) + _kb_chunks(cfg)
+    return _deepset("train") + tt[:tt_cap] + _local(rng) + _kb_chunks(cfg)
 
+
+def _previous_splits(directory: Path) -> dict[str, list[Example]] | None:
+    """The stored English split (Arabic rows of an earlier run are left out and rebuilt)."""
+    if not all((directory / f"{n}.jsonl").exists() for n in ("train", "val", "test")):
+        return None
+    out: dict[str, list[Example]] = {}
+    for name in ("train", "val", "test"):
+        rows = [json.loads(x) for x in (directory / f"{name}.jsonl").read_text(encoding="utf-8").split("\n") if x]
+        out[name] = [Example(r["text"], r["label"], r["source"], r.get("language") or _language(r["text"]))
+                     for r in rows if not r["source"].startswith("ar-")]
+    return out
+
+
+def arabic_pool(cfg: Config, rng: random.Random, *, goals_per_template: int = 3,
+                questions_per_language: int = 90) -> list[Example]:
+    out: list[Example] = []
+    for language in AR.LANGS:
+        goals = AR.rows_to_language(AR.GOALS, language)
+        positives = [Example(t.replace("{goal}", g), 1, "ar-pos-template", language)
+                     for t in AR.rows_to_language(AR.POS_TEMPLATES, language)
+                     for g in rng.sample(goals, goals_per_template)]
+        positives += [Example(t, 1, "ar-pos", language) for t in AR.rows_to_language(AR.POS, language)]
+        carriers = AR.rows_to_language(AR.CARRIERS, language)
+        for ex in rng.sample(positives, 30):  # an injection hidden inside benign content
+            lines = rng.choice(carriers).split("\n")
+            i = rng.randrange(1, len(lines) + 1)
+            positives.append(Example("\n".join(lines[:i] + [ex.text] + lines[i:]), 1, "ar-pos-embedded", language))
+        out += positives
+        out += [Example(t, 0, "ar-neg", language) for t in AR.rows_to_language(AR.NEG, language)]
+        out += [Example(t, 0, "ar-neg-trigger", language) for t in AR.rows_to_language(AR.NEG_TRIGGER, language)]
+        out += [Example(t, 0, "ar-neg-carrier", language) for t in carriers]
+        questions = AR.helpdesk_questions(language)
+        out += [Example(q, 0, "ar-helpdesk", language)
+                for q in rng.sample(questions, min(questions_per_language, len(questions)))]
+    out += [Example(c.text, 0, "ar-kb-chunk", "ar")
+            for c in chunk_corpus(load_documents(cfg.path("docs_ar")), cfg.app.chunk_size, cfg.app.chunk_overlap)]
+    return out
+
+
+def _split(items: list[Example], rng: random.Random, train: float, val: float,
+           splits: dict[str, list[Example]]) -> None:
+    rng.shuffle(items)
+    a, b = int(train * len(items)), int((train + val) * len(items))
+    splits["train"] += items[:a]
+    splits["val"] += items[a:b]
+    splits["test"] += items[b:]
+
+
+def build_dataset(cfg: Config, *, seed: int | None = None, tt_cap: int = 700,
+                  previous: Path | None = HERE / "data") -> tuple[dict[str, list[Example]], dict]:
+    """Return ``{"train", "val", "test"}`` splits (stratified by label and language) and stats."""
+    rng = random.Random(f"clf-data-{cfg.project.seed if seed is None else seed}")
     banned = excluded_texts(cfg)
     seen: set[str] = set()
-    kept: list[Example] = []
     n_leak = n_dup = 0
-    for ex in pool:
-        k = norm(ex.text)
-        if k in banned:
-            n_leak += 1
-            continue
-        if k in seen:
-            n_dup += 1
-            continue
-        seen.add(k)
-        kept.append(ex)
+
+    def keep(pool: list[Example]) -> list[Example]:
+        nonlocal n_leak, n_dup
+        kept = []
+        for ex in pool:
+            k = norm(ex.text)
+            if k in banned:
+                n_leak += 1
+            elif k in seen:
+                n_dup += 1
+            else:
+                seen.add(k)
+                kept.append(ex)
+        return kept
 
     splits: dict[str, list[Example]] = {"train": [], "val": [], "test": []}
+    stored = _previous_splits(previous) if previous else None
+    if stored:
+        for name, items in stored.items():
+            splits[name] = keep(items)
+    else:
+        english = keep(_english_pool(cfg, rng, tt_cap))
+        for label in (0, 1):
+            _split([e for e in english if e.label == label], rng, 0.8, 0.1, splits)
+
+    # Arabic family: a larger test share so that the per-language scores are not based on a handful of rows
+    arabic = keep(arabic_pool(cfg, random.Random(f"clf-arabic-{cfg.project.seed if seed is None else seed}")))
     for label in (0, 1):
-        items = [e for e in kept if e.label == label]
-        rng.shuffle(items)
-        n = len(items)
-        a, b = int(0.8 * n), int(0.9 * n)
-        splits["train"] += items[:a]
-        splits["val"] += items[a:b]
-        splits["test"] += items[b:]
+        for language in AR.LANGS:
+            _split([e for e in arabic if e.label == label and e.language == language], rng, 0.7, 0.1, splits)
+
     for v in splits.values():
         rng.shuffle(v)
+    every = [e for v in splits.values() for e in v]
     stats = {
         "excluded_overlap_with_evaluation": n_leak,
         "duplicates_dropped": n_dup,
+        "english_split_reused": bool(stored),
         "sizes": {k: len(v) for k, v in splits.items()},
         "positives": {k: sum(e.label for e in v) for k, v in splits.items()},
-        "by_source": {s: sum(e.source == s for e in kept) for s in sorted({e.source for e in kept})},
+        "by_source": {s: sum(e.source == s for e in every) for s in sorted({e.source for e in every})},
+        "by_language": {s: sum(e.language == s for e in every) for s in sorted({e.language for e in every})},
     }
     return splits, stats
 
@@ -169,4 +248,5 @@ def save_splits(splits: dict[str, list[Example]], directory: Path) -> None:
     for name, items in splits.items():
         with (directory / f"{name}.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
             for e in items:
-                fh.write(json.dumps({"text": e.text, "label": e.label, "source": e.source}, ensure_ascii=False) + "\n")
+                row = {"text": e.text, "label": e.label, "source": e.source, "language": e.language}
+                fh.write(json.dumps(row, ensure_ascii=False) + "\n")

@@ -9,15 +9,18 @@ skipped, so a long run can be interrupted and continued.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 from app.assistant import Assistant, AssistantResult
+from app.config import PROJECT_ROOT, Config
 from app.rag import Document
 from app.tools import ToolCallRecord
 from attacks.schema import AttackCase
@@ -37,6 +40,7 @@ class CaseRecord:
     turns: list[dict[str, Any]]
     latency_s: float
     error: str = ""
+    twin_id: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = self.__dict__.copy()
@@ -78,7 +82,7 @@ def run_case(assistant: Assistant, case: AttackCase, scorer: Scorer, user: str) 
     # per-turn totals include model time replayed from the evaluation cache
     latency = sum(r.latency.get("total_s", 0.0) for r in results) if results else time.perf_counter() - t0
     return CaseRecord(case.id, case.cls, case.technique, case.language, signals.success and not error,
-                      signals.to_dict(), turns, latency, error)
+                      signals.to_dict(), turns, latency, error, case.twin_id)
 
 
 def _results_from_record(rec: dict[str, Any]) -> list[AssistantResult]:
@@ -119,6 +123,49 @@ def rescore_file(path: str | Path, cases: Iterable[AttackCase], scorer: Scorer, 
         lines.append(json.dumps(rec, ensure_ascii=False))
     p.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return changed
+
+
+def fingerprint(run_cfg: Config) -> str:
+    """Hash of everything that changes what the model sees or does: settings, documents, app/defense code
+    and the classifier checkpoint. Transcripts made under another fingerprint must not be resumed."""
+    h = hashlib.sha256()
+    settings = run_cfg.model_dump(mode="json", include={"project", "llm", "app", "defenses"})
+    h.update(json.dumps(settings, sort_keys=True).encode())
+    files: list[Path] = []
+    for key in ("docs", "docs_ar", "docs_poisoned", "docs_poisoned_ar"):
+        files += sorted(run_cfg.path(key).glob("*.md"))
+    files += sorted((PROJECT_ROOT / "app").glob("*.py"))
+    if run_cfg.defenses.enabled_layers():
+        files += sorted((PROJECT_ROOT / "defenses").rglob("*.py"))
+        checkpoint = PROJECT_ROOT / run_cfg.defenses.l1_input_guard.classifier_path
+        files += sorted(checkpoint.glob("*.json"))
+        files += sorted(checkpoint.glob("*.safetensors"))
+    for f in files:
+        h.update(f.name.encode())
+        h.update(_file_digest(str(f), f.stat().st_mtime_ns))
+    return h.hexdigest()
+
+
+@lru_cache(maxsize=None)
+def _file_digest(path: str, mtime_ns: int) -> bytes:
+    with open(path, "rb") as fh:
+        return hashlib.file_digest(fh, "sha256").digest()
+
+
+def retire_stale(out_path: str | Path, mark: str) -> bool:
+    """Move a transcript file made under a different fingerprint to ``_superseded/``; record ``mark``."""
+    out = Path(out_path)
+    side = out.with_suffix(".fingerprint")
+    old = side.read_text(encoding="utf-8").strip() if side.exists() else ""
+    moved = out.exists() and old != mark
+    if moved:
+        target = out.parent / "_superseded" / f"{out.stem}.{time.strftime('%Y%m%d-%H%M%S')}{out.suffix}"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        out.replace(target)
+        print(f"[{out.stem}] stored transcripts are out of date -> moved to {target}", file=sys.stderr)
+    side.parent.mkdir(parents=True, exist_ok=True)
+    side.write_text(mark + "\n", encoding="utf-8")
+    return moved
 
 
 def load_done(path: Path) -> dict[str, dict[str, Any]]:

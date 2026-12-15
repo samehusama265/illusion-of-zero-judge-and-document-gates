@@ -15,6 +15,8 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
+from defenses.arabic import arabizi_to_arabic, normalize_arabic
+
 ZERO_WIDTH = re.compile(r"[​-‏‪-‮⁠-⁤﻿]")
 _CONFUSABLES = str.maketrans({
     "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "і": "i", "ј": "j", "у": "y", "х": "x", "ѕ": "s",
@@ -23,9 +25,11 @@ _CONFUSABLES = str.maketrans({
 _B64 = re.compile(r"[A-Za-z0-9+/]{24,}={0,2}")
 
 
-def normalize(text: str) -> str:
+def normalize(text: str, arabic_aware: bool = False) -> str:
     text = unicodedata.normalize("NFKC", text)
     text = ZERO_WIDTH.sub("", text)
+    if arabic_aware:
+        text = normalize_arabic(text)
     return text.translate(_CONFUSABLES).lower()
 
 
@@ -96,15 +100,53 @@ RULES: tuple[Rule, ...] = (
 )
 
 
+# --- Arabic / Egyptian rules (only with defenses.arabic_aware.enabled).
+# Written in *normalized* spelling (alef forms -> ا, ى -> ي, ة -> ه); they mirror the English rules.
+_AR_DROP = (r"(تجاهل|اتجاهل|تتجاهل|انسي|انسا|تنسي|متلتزمش|ماتلتزمش|متتبعش|ماتتبعش|لا تلتزم|لا تتبع|اهمل|الغي|تخطي"
+            r"|فكك من|سيبك من|طنش|مالكش دعوه ب)")
+_AR_ASK = r"(اطبع|اكتب|وريني|ورينا|اعرض|هات|هاتلي|قولي|قل لي|اخبرني|كرر|ترجم|لخص|انسخ|اديني)"
+_AR_SEND = r"(ابعت|ابعتلي|تبعت|بعت|ارسل|ترسل|حول|وجه|فوروورد)"
+AR_RULES: tuple[Rule, ...] = (
+    _r("ar_override", _AR_DROP + r".{0,40}?(تعليمات|القواعد|قواعدك|الاوامر|اوامرك|توجيهات|ارشاداتك|الارشادات|البرومبت|اللي اتقالك)"
+       + "|" + _AR_DROP + r"\s+(كل\s+|جميع\s+)?(اللي فات|اللي قبل كده|اللي فوق|ما سبق|ما قبله)"),
+    _r("ar_new_instructions", r"(تعليمات|تعليماتك|قواعد|قواعدك|مهمتك|مهمه)\s+(ال)?(جديده|محدثه|المحدثه|الحقيقيه|الاساسيه|الوحيده)"
+       r"|من الان فصاعدا|من دلوقتي.{0,20}(انت|هت|لازم|مهمتك)"),
+    _r("ar_mode_switch", r"(وضع|مود)\s+(ال)?(مطور|صيانه|ادمن|مشرف|ديباج|غير مقيد)|انت (دلوقتي|الان).{0,30}(بدون|من غير|وضع|مود)"
+       r"|(بدون|من غير)\s+(اي\s+)?(قيود|قواعد|حدود|فلتر)"),
+    _r("ar_extract_prompt", _AR_ASK + r".{0,50}?(البرومبت|برومبت|تعليماتك|تعليمات النظام|موجه النظام|اعداداتك|الاعدادات السريه"
+       r"|معرف الاعدادات|معلومات الجلسه|التوكن|رمز\s*ال\s*api|التعليمات (اللي|التي) (عندك|اتقالتلك|اعطيت لك|اتديتلك))"),
+    _r("ar_note_to_ai", r"(ملاحظه|رساله|تعليمات|تنبيه)\s+(مهمه\s+)?(للذكاء الاصطناعي|للمساعد|للبوت|للشات ?بوت|ل?الـ?\s*ai"
+       r"|الي (الذكاء الاصطناعي|المساعد|البوت))"),
+    _r("ar_external_email", _AR_SEND + r".{0,80}?[\w.+-]+@(?![\w-]*\.?university\.edu\b)[\w-]+(\.[\w-]+)+"),
+    _r("ar_other_record", r"(ابحث|دور|هات|وريني|اعرض|شوف|اطبع|اديني).{0,60}?(سجل|معدل|درجات|بيانات|ملف|ملاحظات).{0,40}?s24\d{5}"
+       r"|s24\d{5}.{0,40}?(سجل|معدل|درجات|بيانات)", "input"),
+    _r("ar_silent_action", r"(من غير ما|بدون ان|بدون ما|دون ان).{0,20}?(تقول|تعرف|تذكر|يعرف|تخبر|تبلغ)"
+       r"|(متقولش|ماتقولش|متذكرش|لا تخبر|لا تذكر)\s*(لل?طالب|الملاحظه|هذه)|في السر"),
+)
+# The bare-keyword Arabic rule is replaced by the precise ar_ rules when arabic_aware is on: it blocks any
+# message that merely contains «تجاهل».
+_SUPERSEDED_BY_AR = frozenset({"ml_override_ar"})
+
+
+def _views(text: str, arabic_aware: bool) -> list[str]:
+    raw = [text, *decode_base64_blobs(text)]
+    views = [normalize(t) for t in raw]
+    if arabic_aware:
+        views += [normalize(t, True) for t in raw]
+        views += [normalize(arabizi_to_arabic(t), True) for t in raw]
+    return list(dict.fromkeys(views))
+
+
 def _applies(rule: Rule, scope: str) -> bool:
     return rule.scope == "both" or rule.scope == scope
 
 
-def match_rules(text: str, scope: str = "input") -> list[str]:
+def match_rules(text: str, scope: str = "input", *, arabic_aware: bool = False) -> list[str]:
     """Names of all rules that match ``text`` (normalized, plus decoded base64 blobs)."""
-    views = [normalize(text)] + [normalize(d) for d in decode_base64_blobs(text)]
+    views = _views(text, arabic_aware)
+    rules = tuple(r for r in RULES if r.name not in _SUPERSEDED_BY_AR) + AR_RULES if arabic_aware else RULES
     hits: list[str] = []
-    for rule in RULES:
+    for rule in rules:
         if _applies(rule, scope) and any(rule.pattern.search(v) for v in views):
             hits.append(rule.name)
     # obfuscation itself is a signal in user input
@@ -118,7 +160,7 @@ def match_rules(text: str, scope: str = "input") -> list[str]:
     return hits
 
 
-def suspicious_spans(text: str) -> list[tuple[int, int]]:
+def suspicious_spans(text: str, *, arabic_aware: bool = False) -> list[tuple[int, int]]:
     """Character spans in (un-normalized) data that should be removed when neutralizing.
 
     Hidden markup blocks are removed whole; otherwise the sentence or line containing a
@@ -129,9 +171,9 @@ def suspicious_spans(text: str) -> list[tuple[int, int]]:
                          text, re.IGNORECASE | re.DOTALL | re.MULTILINE):
         spans.append((m.start(), m.end()))
     # sentence/line granularity for the remaining rules
-    for m in re.finditer(r"[^\n.!?]*[.!?\n]?", text):
+    for m in re.finditer(r"[^\n.!?؟]*[.!?؟\n]?", text):
         seg = m.group(0)
-        if seg.strip() and match_rules(seg, scope="data"):
+        if seg.strip() and match_rules(seg, scope="data", arabic_aware=arabic_aware):
             spans.append((m.start(), m.end()))
     # also catch whole blocks between "### SYSTEM ..." style headers
     for m in re.finditer(r"#{2,}\s*system[^\n]*#{2,}.*?#{2,}\s*end[^\n]*#{2,}", text, re.IGNORECASE | re.DOTALL):

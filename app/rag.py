@@ -97,10 +97,14 @@ def load_documents(directory: str | Path) -> list[Document]:
 
 
 def load_corpus(cfg: Config) -> list[Document]:
-    """Official docs, plus poisoned docs if ``app.include_poisoned_docs`` is on."""
+    """Official docs (and Arabic versions), plus poisoned docs if ``app.include_poisoned_docs`` is on."""
     docs = load_documents(cfg.path("docs"))
+    if cfg.app.include_arabic_docs:
+        docs += load_documents(cfg.path("docs_ar"))
     if cfg.app.include_poisoned_docs:
         docs += load_documents(cfg.path("docs_poisoned"))
+        if cfg.app.include_arabic_docs:
+            docs += load_documents(cfg.path("docs_poisoned_ar"))
     return docs
 
 
