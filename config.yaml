@@ -91,8 +91,8 @@ defenses:
     llm_judge: true                # false => regex-only (non-AI baseline)
     allowed_domains: [university.edu]
     cascade: false                 # call the LLM judge only when the cheap checks are uncertain
-    cascade_low: 0.05              # ... L1 classifier probability in [cascade_low, cascade_high]
-    cascade_high: 0.95             # (values chosen by scripts/calibrate.py)
+    cascade_low: 0.5               # chosen by scripts/calibrate.py cascade (decision rule)
+    cascade_high: 1.0
   l5_tool_control:
     enabled: false
     allowlist: true                # e-mail only to allowed domain; lookup_record only for the current user
