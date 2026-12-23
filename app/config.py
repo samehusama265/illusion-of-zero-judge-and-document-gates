@@ -170,6 +170,7 @@ class DocGateCfg(_Strict):
     filter: bool = True            # remove documents with a high risk
     strict: bool = False           # remove every document with an unverified detail, whatever its risk
     mask: bool = True              # cut unverified details out of documents with a middle risk
+    whole_sentences: bool = True   # with mask: cut the whole sentence and the steps that belong to it, not only the detail
     notes: bool = True             # tell the language model about documents with a middle risk
     wake_judge: bool = False       # with cascade: also call the L4 judge when the gate wrote a note
     verified: list[str] = Field(default_factory=list)   # extra verified information (sentences or single details)

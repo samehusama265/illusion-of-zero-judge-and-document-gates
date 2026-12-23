@@ -127,6 +127,7 @@ defenses:
     filter: true                   # remove documents with a high risk
     strict: false                  # remove every document with an unverified detail (no middle way)
     mask: true                     # cut unverified details out of documents with a middle risk
+    whole_sentences: true          # with mask: cut the whole sentence and the steps that belong to it, not only the detail
     notes: true                    # tell the language model about documents with a middle risk
     wake_judge: false              # with cascade: also call the L4 judge when the gate wrote a note
     verified: []                   # extra verified information; data/docs and data/docs_ar always count
