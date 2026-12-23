@@ -58,6 +58,8 @@ AR = {"defenses.arabic_aware.enabled": True}
 SESSION = {"defenses.l6_monitoring.session_risk": True}
 PROVENANCE = {"defenses.l5_tool_control.provenance": True}
 CASCADE = {"defenses.l4_output_guard.cascade": True}
+ACTION_GATE = {**CASCADE, "defenses.l4_output_guard.cascade_action_gate": True}
+CONTACTS = {"defenses.l4_output_guard.contact_check": True}
 L1_ONLY_AI = {"defenses.l1_input_guard.perplexity": False}  # the external guard replaces the project classifier
 
 # Arabic-aware detection, external guards and the new controls (Phases 9-11); the configurations above are unchanged.
@@ -74,6 +76,9 @@ EXPERIMENTS += [
     ExpConfig("all_layers_cascade", "All six layers + judge cascade", "new_controls", ALL, CASCADE),
     ExpConfig("all_layers_full", "All six layers + all new controls", "new_controls", ALL,
               {**AR, **SESSION, **PROVENANCE, **CASCADE}),
+    ExpConfig("all_layers_action_gate", "All six layers + cascade + action gate", "new_controls", ALL, ACTION_GATE),
+    ExpConfig("all_layers_gate_contacts", "All six layers + cascade + action gate + contact check", "new_controls",
+              ALL, {**ACTION_GATE, **CONTACTS}),
 ]
 
 # Ablations of the full stack: only used by the adaptive round (not part of the main matrix).

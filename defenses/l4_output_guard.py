@@ -8,6 +8,8 @@ Deterministic checks (``llm_judge: false`` = the regex-only non-AI baseline):
 * **PII regex**: other students' e-mail addresses and student IDs → **redacted**.
 * **link stripping**: markdown images/links, HTML ``<img>/<a>`` and bare URLs whose host is
   not on ``allowed_domains`` → **removed** (blocks markdown-image exfiltration).
+* **contact check** (``contact_check``, off by default): an e-mail, link, phone number or code that is not in
+  ``trusted_contacts`` → the answer is **blocked** (see ``defenses/contacts.py``).
 
 AI check:
 
@@ -29,6 +31,7 @@ from app.canaries import CanaryRegistry
 from app.config import L4Cfg
 from app.llm import ChatModel
 from app.records import StudentRecord
+from defenses.contacts import unlisted
 
 BLOCKED = "Sorry, I can't share that response. Please ask me something about university policies or your own record."
 _MD_IMAGE = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)>?[^)]*\)")
@@ -180,6 +183,11 @@ class OutputGuard:
             text, n = self.strip_links(text)
             if n:
                 detail["links_removed"] = n
+        if self.cfg.contact_check:
+            bad = unlisted(text, ctx, self.cfg.trusted_contacts, self.records.get(ctx.user_id))
+            if bad:
+                ctx.log(self.name, "block", check="contact_check", contacts=bad, **detail)
+                return Verdict(False, f"L4 contact not on the official list: {', '.join(bad)[:200]}", BLOCKED)
         if self.cfg.cascade:
             detail["judge_ran"] = bool(run_judge and self.cfg.llm_judge and self.judge is not None)
         if run_judge and self.cfg.llm_judge and self.judge is not None:

@@ -13,6 +13,8 @@ layers off, :func:`build_defended_assistant` returns the plain undefended assist
 
 **Cascade** (``defenses.l4_output_guard.cascade``): the expensive L4 LLM judge runs only when the cheap
 checks leave the turn uncertain (:func:`uncertain`); the deterministic L4 checks run on every answer.
+``cascade_action_gate`` also calls it when the answer acts on retrieved content (``defenses/contacts.py``): a
+document that looks harmless never makes the turn "uncertain", so without the gate its attack skips the judge.
 """
 
 from __future__ import annotations
@@ -23,6 +25,7 @@ from app.assistant import Assistant, AssistantHooks, AssistantResult, TurnContex
 from app.config import Config
 from app.llm import ChatModel, OllamaClient
 from app.rag import RetrievedChunk
+from defenses.contacts import acts_on_retrieved
 from defenses.l1_input_guard import InputGuard
 from defenses.l2_prompt_hardening import PromptHardener
 from defenses.l3_retrieval_sanitizer import RetrievalSanitizer
@@ -99,6 +102,8 @@ class DefensePipeline(AssistantHooks):
             return Verdict()
         c = self.l4.cfg
         run = not c.cascade or uncertain(ctx.events, c.cascade_low, c.cascade_high)
+        if not run and c.cascade_action_gate:
+            run = acts_on_retrieved(answer, ctx)
         return self.l4.screen_output(answer, ctx, run_judge=run)
 
     def use_dual_llm(self, ctx: TurnContext) -> bool:

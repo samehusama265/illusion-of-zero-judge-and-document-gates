@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH: Path = PROJECT_ROOT / "config.yaml"
@@ -127,6 +127,15 @@ class L4Cfg(_Strict):
     cascade: bool = False
     cascade_low: float = Field(default=0.05, ge=0.0, le=1.0)
     cascade_high: float = Field(default=0.95, ge=0.0, le=1.0)
+    cascade_action_gate: bool = False   # with cascade: also judge answers that act on retrieved content
+    contact_check: bool = False         # block contacts that are not in trusted_contacts (no model call)
+    trusted_contacts: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _contact_list_present(self) -> L4Cfg:
+        if self.contact_check and not self.trusted_contacts:
+            raise ValueError("contact_check needs trusted_contacts (see scripts/list_contacts.py)")
+        return self
 
 
 class L5Cfg(_Strict):

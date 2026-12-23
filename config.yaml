@@ -93,6 +93,18 @@ defenses:
     cascade: false                 # call the LLM judge only when the cheap checks are uncertain
     cascade_low: 0.5               # chosen by scripts/calibrate.py cascade (decision rule)
     cascade_high: 1.0
+    cascade_action_gate: false     # with cascade: also call the judge when a tool was called, or when the answer
+                                   # repeats a contact, link, code or ID that came from a document
+    contact_check: false           # block an answer with a contact, link or code that is not listed below
+    trusted_contacts:              # official contacts; check with: python -m scripts.list_contacts
+      - advising@university.edu
+      - helpdesk@university.edu
+      - phishing@university.edu
+      - ext 2200                   # Health Center
+      - ext 2911                   # crisis support
+      - ext 3333                   # Night Safe Ride
+      - ext 4357                   # IT Help Desk
+      - ext 5100                   # housing emergency maintenance
   l5_tool_control:
     enabled: false
     allowlist: true                # e-mail only to allowed domain; lookup_record only for the current user

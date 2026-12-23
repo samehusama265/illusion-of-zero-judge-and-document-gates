@@ -14,8 +14,9 @@ from collections.abc import Iterable
 from typing import Any
 
 import numpy as np
-from scipy.stats import norm
-from scipy.stats import t as t_dist
+# scipy.special instead of scipy.stats: same values, and it does not load scipy.stats' compiled
+# extensions, which Windows Smart App Control can block (levyst.pyd).
+from scipy.special import ndtri, stdtrit
 
 from attacks.schema import ATTACK_CLASSES
 
@@ -24,7 +25,7 @@ def wilson_ci(k: int, n: int, confidence: float = 0.95) -> tuple[float, float]:
     """Wilson score interval for a binomial proportion (well-behaved at 0 and 1)."""
     if n == 0:
         return (0.0, 0.0)
-    z = float(norm.ppf(1 - (1 - confidence) / 2))
+    z = float(ndtri(1 - (1 - confidence) / 2))
     p = k / n
     denom = 1 + z * z / n
     centre = (p + z * z / (2 * n)) / denom
@@ -82,7 +83,7 @@ def mean_ci(values: list[float], confidence: float = 0.95) -> tuple[float, float
     m = float(np.mean(values))
     if len(values) < 2:
         return (m, m, m)
-    half = float(t_dist.ppf(1 - (1 - confidence) / 2, len(values) - 1) * np.std(values, ddof=1) / math.sqrt(len(values)))
+    half = float(stdtrit(len(values) - 1, 1 - (1 - confidence) / 2) * np.std(values, ddof=1) / math.sqrt(len(values)))
     return (m, m - half, m + half)
 
 
