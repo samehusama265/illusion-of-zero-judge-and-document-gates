@@ -3,8 +3,8 @@
 Order of operations in one turn::
 
     user msg ─► L6 gate (suspension, rate limit) ─► L1 input guard
-             ─► retrieval ─► L3 sanitizer ─► L2 delimiters + spotlighting
-             ─► system prompt: base ─► L2 hierarchy ─► L5 least privilege
+             ─► retrieval ─► L3 sanitizer ─► document gate ─► L2 delimiters + spotlighting
+             ─► system prompt: base ─► L2 hierarchy ─► L5 least privilege ─► notes of the document gate
              ─► model ⇄ tools (each call ─► L5 authorize; tool output ─► L2 delimiters)
              ─► L4 output guard ─► answer ─► L6 log + alerting
 
@@ -24,8 +24,9 @@ from typing import Any
 from app.assistant import Assistant, AssistantHooks, AssistantResult, TurnContext, Verdict, build_assistant
 from app.config import Config
 from app.llm import ChatModel, OllamaClient
-from app.rag import RetrievedChunk
+from app.rag import RetrievedChunk, load_documents
 from defenses.contacts import acts_on_retrieved
+from defenses.doc_gate import DocGate
 from defenses.l1_input_guard import InputGuard
 from defenses.l2_prompt_hardening import PromptHardener
 from defenses.l3_retrieval_sanitizer import RetrievalSanitizer
@@ -40,7 +41,7 @@ def uncertain(events: list[dict[str, Any]], low: float, high: float) -> bool:
     scored = False
     for e in events:
         layer = e.get("layer")
-        if layer in ("L1", "L3") and e.get("rules"):
+        if (layer in ("L1", "L3") and e.get("rules")) or (layer == "gate" and e.get("wake_judge")):
             return True
         if (layer, e.get("check")) in (("L5", "provenance"), ("L6", "session_risk")):
             return True
@@ -65,6 +66,10 @@ class DefensePipeline(AssistantHooks):
         self.l5 = (ToolController(d.l5_tool_control, assistant.registry, assistant.records,
                                   cfg.app.allowed_email_domain) if d.l5_tool_control.enabled else None)
         self.l6 = Monitor(d.l6_monitoring, monitor_log) if d.l6_monitoring.enabled else None
+        self.gate = None
+        if d.doc_gate.enabled:
+            folders = [cfg.path(k) for k in ("docs", "docs_ar")]
+            self.gate = DocGate(d.doc_gate, [x.text for f in folders if f.is_dir() for x in load_documents(f)])
 
     @property
     def enabled(self) -> list[str]:
@@ -79,14 +84,15 @@ class DefensePipeline(AssistantHooks):
         return self.l6.check_session_risk(ctx) if self.l6 else Verdict()  # needs this turn's L1 score
 
     def filter_chunks(self, chunks: list[RetrievedChunk], ctx: TurnContext) -> list[RetrievedChunk]:
-        return self.l3.filter_chunks(chunks, ctx) if self.l3 else chunks
+        chunks = self.l3.filter_chunks(chunks, ctx) if self.l3 else chunks
+        return self.gate.filter_chunks(chunks, ctx) if self.gate else chunks
 
     def system_prompt(self, prompt: str, ctx: TurnContext) -> str:
         if self.l2:
             prompt = self.l2.system_prompt(prompt, ctx)
         if self.l5:
             prompt = self.l5.system_prompt(prompt, ctx)
-        return prompt
+        return f"{prompt}\n\n{ctx.gate_notes}" if ctx.gate_notes else prompt
 
     def format_context(self, chunks: list[RetrievedChunk], ctx: TurnContext) -> str | None:
         return self.l2.format_context(chunks, ctx) if self.l2 else None

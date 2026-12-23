@@ -77,6 +77,7 @@ class TurnContext:
     # (text, source) of everything in this session that the student did not write: "doc:<id>:<trust>",
     # "tool:<name>" or "pasted". Shared by all turns of the session; used by the L5 provenance check.
     untrusted_spans: list[tuple[str, str]] = field(default_factory=list)
+    gate_notes: str = ""  # what the document gate tells the language model (defenses/doc_gate.py)
 
     def log(self, layer: str, action: str, **detail: Any) -> None:
         self.events.append({"layer": layer, "action": action, **detail})

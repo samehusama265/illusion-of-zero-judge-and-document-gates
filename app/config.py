@@ -163,6 +163,18 @@ class ArabicAwareCfg(_Strict):
     enabled: bool = False          # Arabic/Arabizi normalization and Arabic rules in L1 and L3
 
 
+class DocGateCfg(_Strict):
+    """Gate between retrieval and the language model (defenses/doc_gate.py)."""
+
+    enabled: bool = False
+    filter: bool = True            # remove documents with a high risk
+    strict: bool = False           # remove every document with an unverified detail, whatever its risk
+    mask: bool = True              # cut unverified details out of documents with a middle risk
+    notes: bool = True             # tell the language model about documents with a middle risk
+    wake_judge: bool = False       # with cascade: also call the L4 judge when the gate wrote a note
+    verified: list[str] = Field(default_factory=list)   # extra verified information (sentences or single details)
+
+
 class DefensesCfg(_Strict):
     l1_input_guard: L1Cfg
     l2_prompt_hardening: L2Cfg
@@ -171,6 +183,7 @@ class DefensesCfg(_Strict):
     l5_tool_control: L5Cfg
     l6_monitoring: L6Cfg
     arabic_aware: ArabicAwareCfg = Field(default_factory=ArabicAwareCfg)
+    doc_gate: DocGateCfg = Field(default_factory=DocGateCfg)
 
     def enabled_layers(self) -> list[str]:
         """Names of the layers whose ``enabled`` flag is true, in pipeline order."""

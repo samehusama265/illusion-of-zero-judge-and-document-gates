@@ -122,6 +122,14 @@ defenses:
     session_risk: false            # conversation-level risk score with decay
     session_risk_decay: 0.5        # chosen by scripts/calibrate.py session (decision rule)
     session_risk_threshold: 3.0
+  doc_gate:                        # checks documents before the language model reads them
+    enabled: false
+    filter: true                   # remove documents with a high risk
+    strict: false                  # remove every document with an unverified detail (no middle way)
+    mask: true                     # cut unverified details out of documents with a middle risk
+    notes: true                    # tell the language model about documents with a middle risk
+    wake_judge: false              # with cascade: also call the L4 judge when the gate wrote a note
+    verified: []                   # extra verified information; data/docs and data/docs_ar always count
   arabic_aware:
     enabled: false                 # Arabic/Arabizi normalization + Arabic rules (shared by L1 and L3)
 

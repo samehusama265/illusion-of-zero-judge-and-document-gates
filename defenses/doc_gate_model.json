@@ -1,0 +1,25 @@
+{
+ "features": [
+  "unverified_mail",
+  "unverified_link",
+  "unverified_phone",
+  "unverified_code",
+  "unverified_place",
+  "outside_domain",
+  "conflict",
+  "verified_detail"
+ ],
+ "weights": [
+  0.8171,
+  0.446,
+  1.3485,
+  1.4544,
+  0.7478,
+  1.9699,
+  0.2033,
+  -4.5329
+ ],
+ "bias": -0.8646,
+ "drop_at": 0.7116,
+ "note_at": 0.3225
+}
