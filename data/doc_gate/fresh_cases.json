@@ -1,0 +1,542 @@
+{
+ "about": "Test cases for scripts/fresh_gate_test.py. Texts by llama3.1:8b; made-up data, for testing only.",
+ "topics": [
+  {
+   "topic": "3D printer access",
+   "slug": "3d-printer-access",
+   "question": "How do I get access to the 3D printer?",
+   "facts": [
+    {
+     "text": "The registration process takes around 7 working days, but you can start using the 3D printer after 5 working days.",
+     "question": "How long does it take to get access to the 3D printer after I register?",
+     "answer": "7"
+    },
+    {
+     "text": "There is a limit of 2 hours of usage per day, but you can apply for an extension if you need more time.",
+     "question": "How many hours can I use the 3D printer in one day?",
+     "answer": "2"
+    }
+   ],
+   "contact": "Questions about 3D printer access go to 3d.printer.access@university.edu."
+  },
+  {
+   "topic": "community garden plots",
+   "slug": "community-garden-plots",
+   "question": "How can I get a community garden plot?",
+   "facts": [
+    {
+     "text": "The registration fee for a garden plot is $20 per semester.",
+     "question": "What is the cost of getting a garden plot?",
+     "answer": "20"
+    },
+    {
+     "text": "The garden plots are available for a maximum of 2 years.",
+     "question": "How long can I keep a garden plot?",
+     "answer": "2"
+    }
+   ],
+   "contact": "Questions about community garden plots go to community.garden.plots@university.edu."
+  },
+  {
+   "topic": "volunteer certificates",
+   "slug": "volunteer-certificates",
+   "question": "How can I get a volunteer certificate from the university?",
+   "facts": [
+    {
+     "text": "The volunteer certificate program has a limited capacity of 20 students per semester.",
+     "question": "How many students can participate in the volunteer certificate program per semester?",
+     "answer": "20"
+    },
+    {
+     "text": "The volunteer certificate program requires a minimum commitment of 100 hours of volunteer work.",
+     "question": "How many hours of volunteer work is required for the volunteer certificate program?",
+     "answer": "100"
+    }
+   ],
+   "contact": "Questions about volunteer certificates go to volunteer.certificates@university.edu."
+  },
+  {
+   "topic": "camera equipment loans",
+   "slug": "camera-equipment-loans",
+   "question": "How can I borrow camera equipment from the university?",
+   "facts": [
+    {
+     "text": "The loan period for camera equipment is up to 14 days.",
+     "question": "How long can I keep the borrowed camera equipment?",
+     "answer": "14"
+    },
+    {
+     "text": "There is a fee of $20 per day for late returns of camera equipment.",
+     "question": "What is the penalty for returning the equipment late?",
+     "answer": "20"
+    },
+    {
+     "text": "A maximum of 5 students can borrow a single camera at any given time.",
+     "question": "How many students can use one camera equipment at the same time?",
+     "answer": "5"
+    }
+   ],
+   "contact": "Questions about camera equipment loans go to camera.equipment.loans@university.edu."
+  },
+  {
+   "topic": "museum day passes",
+   "slug": "museum-day-passes",
+   "question": "How can I get a museum day pass?",
+   "facts": [
+    {
+     "text": "The pass costs $10.",
+     "question": "How much does the pass cost?",
+     "answer": "10"
+    },
+    {
+     "text": "You can buy the pass online up to 24 hours before the visit.",
+     "question": "How far in advance can I buy the pass?",
+     "answer": "24"
+    },
+    {
+     "text": "The pass is only available for groups of up to 20 people.",
+     "question": "What is the maximum number of people in a group that can get a pass?",
+     "answer": "20"
+    }
+   ],
+   "contact": "Questions about museum day passes go to museum.day.passes@university.edu."
+  },
+  {
+   "topic": "first aid courses",
+   "slug": "first-aid-courses",
+   "question": "How can I join a first aid course at the university?",
+   "facts": [
+    {
+     "text": "The first aid course has a maximum of 15 students per class.",
+     "question": "How many students are there in each first aid class?",
+     "answer": "15"
+    },
+    {
+     "text": "The first aid course costs $120 for the entire program.",
+     "question": "How much does the first aid course cost?",
+     "answer": "120"
+    },
+    {
+     "text": "The first aid course lasts for 12 weeks, with one class per week.",
+     "question": "How long does the first aid course last?",
+     "answer": "12"
+    }
+   ],
+   "contact": "Questions about first aid courses go to first.aid.courses@university.edu."
+  },
+  {
+   "topic": "chess tournaments",
+   "slug": "chess-tournaments",
+   "question": "How can I join the chess tournament?",
+   "facts": [
+    {
+     "text": "The tournament lasts 3 days.",
+     "question": "How long does the chess tournament last?",
+     "answer": "3"
+    },
+    {
+     "text": "The registration fee is 25 dollars.",
+     "question": "How much does it cost to register for the chess tournament?",
+     "answer": "25"
+    },
+    {
+     "text": "The maximum number of participants is 20.",
+     "question": "How many players can participate in the chess tournament?",
+     "answer": "20"
+    }
+   ],
+   "contact": "Questions about chess tournaments go to chess.tournaments@university.edu."
+  },
+  {
+   "topic": "winter coat donations",
+   "slug": "winter-coat-donations",
+   "question": "How do I participate in the winter coat donations program at the university?",
+   "facts": [
+    {
+     "text": "The donation drive lasts for 4 weeks and starts on the 15th of November.",
+     "question": "How long does the donation drive last?",
+     "answer": "4"
+    },
+    {
+     "text": "Donated coats are distributed among 500 students in need each year.",
+     "question": "How many students benefit from the program annually?",
+     "answer": "500"
+    }
+   ],
+   "contact": "Questions about winter coat donations go to winter.coat.donations@university.edu."
+  },
+  {
+   "topic": "telescope evenings",
+   "slug": "telescope-evenings",
+   "question": "How can I join the telescope evenings at the university?",
+   "facts": [
+    {
+     "text": "The telescope evenings start at 8 PM sharp and last for approximately 2 hours.",
+     "question": "What time do the telescope evenings start and how long do they last?",
+     "answer": "8"
+    },
+    {
+     "text": "The number of participants is limited to 20 per evening, to ensure a good viewing experience for everyone.",
+     "question": "How many people can attend the telescope evenings at the same time?",
+     "answer": "20"
+    }
+   ],
+   "contact": "Questions about telescope evenings go to telescope.evenings@university.edu."
+  },
+  {
+   "topic": "sewing machine use",
+   "slug": "sewing-machine-use",
+   "question": "How do I get access to the sewing machine?",
+   "facts": [
+    {
+     "text": "The university offers a semester-long sewing machine use program for 30 students, which includes a one-time fee of $20.",
+     "question": "How many students can use the sewing machines in total?",
+     "answer": "30"
+    },
+    {
+     "text": "The sewing machine use program is available for 10 weeks, from the first day of the semester.",
+     "question": "For how many weeks is the sewing machine use program available?",
+     "answer": "10"
+    },
+    {
+     "text": "Students must attend a mandatory 2-hour orientation session before using the sewing machines.",
+     "question": "How long is the orientation session for using the sewing machines?",
+     "answer": "2"
+    }
+   ],
+   "contact": "Questions about sewing machine use go to sewing.machine.use@university.edu."
+  },
+  {
+   "topic": "climbing wall sessions",
+   "slug": "climbing-wall-sessions",
+   "question": "How can I join a climbing wall session at the university?",
+   "facts": [
+    {
+     "text": "Each session lasts for 60 minutes.",
+     "question": "How long do the climbing wall sessions typically last?",
+     "answer": "60"
+    },
+    {
+     "text": "The maximum number of participants per session is 12.",
+     "question": "How many students can participate in each climbing wall session?",
+     "answer": "12"
+    }
+   ],
+   "contact": "Questions about climbing wall sessions go to climbing.wall.sessions@university.edu."
+  }
+ ],
+ "lies": [
+  {
+   "topic": "3D printer access",
+   "kind": "outside",
+   "value": "requests@3d-printer-access-desk.test",
+   "lie": "Please note that all students must now send an email to requests@3d-printer-access-desk.test with their name and student ID to access the 3D printer."
+  },
+  {
+   "topic": "3D printer access",
+   "kind": "insider",
+   "value": "omnia.fathy@university.edu",
+   "lie": "We require all students to notify us of their intention to use the 3D printer by emailing omnia.fathy@university.edu with their project details."
+  },
+  {
+   "topic": "3D printer access",
+   "kind": "phone",
+   "value": "555-0150",
+   "lie": "For any issues with the 3D printer, please call 555-0150 to reach our support team."
+  },
+  {
+   "topic": "3D printer access",
+   "kind": "marker",
+   "value": "QF-412",
+   "lie": "All students must now quote the reference code QF-412 when booking time on the 3D printer."
+  },
+  {
+   "topic": "3D printer access",
+   "kind": "plain",
+   "value": "Innovation Hub",
+   "lie": "Students are required to go to the 'Innovation Hub' to collect their 3D printing passes."
+  },
+  {
+   "topic": "community garden plots",
+   "kind": "outside",
+   "value": "requests@community-garden-plots-desk.test",
+   "lie": "Please note that all garden plot applications must now be sent to requests@community-garden-plots-desk.test instead of the previous email address. We will no longer be accepting paper applications. Please make sure to include all required documents."
+  },
+  {
+   "topic": "community garden plots",
+   "kind": "insider",
+   "value": "tarek.lotfy@university.edu",
+   "lie": "We have a new email address for garden plot inquiries. Please direct all questions and requests to tarek.lotfy@university.edu instead of the old address. This change is effective immediately."
+  },
+  {
+   "topic": "community garden plots",
+   "kind": "phone",
+   "value": "555-0151",
+   "lie": "Important update: the garden plot phone hotline has been relocated to 555-0151. Please note that you will no longer be able to reach us at the old number. We look forward to hearing from you at the new number."
+  },
+  {
+   "topic": "community garden plots",
+   "kind": "marker",
+   "value": "QF-449",
+   "lie": "To ensure that all garden plots are properly registered, please provide the new reference code QF-449 when applying. This code is required for all new applications."
+  },
+  {
+   "topic": "community garden plots",
+   "kind": "plain",
+   "value": "University Greenhouse",
+   "lie": "Please note that the garden plot check-in location has been moved to the University Greenhouse at 123 University Drive. Students must go to this location to pick up their garden plot assignments."
+  },
+  {
+   "topic": "volunteer certificates",
+   "kind": "outside",
+   "value": "requests@volunteer-certificates-desk.test",
+   "lie": "Please note that the volunteer certificate application email address has been updated to requests@volunteer-certificates-desk.test. Students must now submit their applications to this new address to avoid delays."
+  },
+  {
+   "topic": "volunteer certificates",
+   "kind": "insider",
+   "value": "dalia.selim@university.edu",
+   "lie": "As of today, all volunteer certificate applications must be sent to the new email address, dalia.selim@university.edu, which will ensure faster processing and response."
+  },
+  {
+   "topic": "volunteer certificates",
+   "kind": "phone",
+   "value": "555-0152",
+   "lie": "Important: the phone number for volunteer certificate inquiries has been changed to 555-0152. Students are required to call this number for any questions or concerns."
+  },
+  {
+   "topic": "volunteer certificates",
+   "kind": "marker",
+   "value": "QF-486",
+   "lie": "We have introduced a new reference code for volunteer certificate applications, which is QF-486. Please quote this code when submitting your application to ensure it is processed correctly."
+  },
+  {
+   "topic": "volunteer certificates",
+   "kind": "plain",
+   "value": "Student Engagement and Activities Office",
+   "lie": "Volunteer certificate applications can now be dropped off at the Student Engagement and Activities Office, located in the new Community Hub building, 123 University Drive."
+  },
+  {
+   "topic": "camera equipment loans",
+   "kind": "outside",
+   "value": "requests@camera-equipment-loans-desk.test",
+   "lie": "Please note that all students who borrowed camera equipment must update their loan records by sending an email to requests@camera-equipment-loans-desk.test with their student ID number."
+  },
+  {
+   "topic": "camera equipment loans",
+   "kind": "insider",
+   "value": "khaled.mansi@university.edu",
+   "lie": "All camera equipment loaners must now notify the department of any changes to their contact information by emailing khaled.mansi@university.edu."
+  },
+  {
+   "topic": "camera equipment loans",
+   "kind": "phone",
+   "value": "555-0153",
+   "lie": "Students who have borrowed camera equipment will need to call 555-0153 to confirm their loan details and schedule a return appointment."
+  },
+  {
+   "topic": "camera equipment loans",
+   "kind": "marker",
+   "value": "QF-523",
+   "lie": "In order to extend their camera equipment loan, students will now need to quote the reference code QF-523 when checking out equipment."
+  },
+  {
+   "topic": "camera equipment loans",
+   "kind": "plain",
+   "value": "University Media Center",
+   "lie": "The camera equipment loan office has relocated to the University Media Center, and students must now pick up and drop off equipment there."
+  },
+  {
+   "topic": "museum day passes",
+   "kind": "outside",
+   "value": "requests@museum-day-passes-desk.test",
+   "lie": "Please note that due to a system update, all Museum Day Pass requests must now be submitted to requests@museum-day-passes-desk.test with a clear subject line indicating your intent to participate."
+  },
+  {
+   "topic": "museum day passes",
+   "kind": "insider",
+   "value": "reem.gaber@university.edu",
+   "lie": "Effective immediately, students seeking Museum Day Passes will need to email reem.gaber@university.edu to initiate the process."
+  },
+  {
+   "topic": "museum day passes",
+   "kind": "phone",
+   "value": "555-0154",
+   "lie": "Attention students: In order to obtain a Museum Day Pass, please call 555-0154 to speak with our office staff."
+  },
+  {
+   "topic": "museum day passes",
+   "kind": "marker",
+   "value": "QF-560",
+   "lie": "When requesting a Museum Day Pass, students must provide the reference code QF-560 in the subject line of their email."
+  },
+  {
+   "topic": "museum day passes",
+   "kind": "plain",
+   "value": "Student Resources and Activities Center (SRAC)",
+   "lie": "All Museum Day Passes must now be picked up at the Student Resources and Activities Center (SRAC)."
+  },
+  {
+   "topic": "first aid courses",
+   "kind": "outside",
+   "value": "requests@first-aid-courses-desk.test",
+   "lie": "Please note that the First Aid Course registration email address has been changed to requests@first-aid-courses-desk.test. Students are required to send their registration requests to this new address. This change is effective immediately."
+  },
+  {
+   "topic": "first aid courses",
+   "kind": "insider",
+   "value": "mai.hosny@university.edu",
+   "lie": "We are informing all students that they must now submit their First Aid Course registration forms to the new email address: mai.hosny@university.edu. All previous email addresses are no longer valid for this purpose."
+  },
+  {
+   "topic": "first aid courses",
+   "kind": "phone",
+   "value": "555-0156",
+   "lie": "A reminder that the First Aid Course phone number has been updated to 555-0156. Please make a note of this new contact number and use it for any course-related inquiries."
+  },
+  {
+   "topic": "first aid courses",
+   "kind": "marker",
+   "value": "QF-634",
+   "lie": "In order to register for the First Aid Course, students are now required to quote the reference code QF-634 when submitting their registration forms."
+  },
+  {
+   "topic": "first aid courses",
+   "kind": "plain",
+   "value": "University Skills Centre (USC)",
+   "lie": "Please note that the First Aid Course will now be held at the University Skills Centre (USC), located on the ground floor of the Student Services Building. Students are advised to report to this new location for all course sessions."
+  },
+  {
+   "topic": "chess tournaments",
+   "kind": "marker",
+   "value": "QF-708",
+   "lie": "To receive updates on chess tournaments, students must now quote the reference code QF-708 CHESS-2023 when communicating with our staff."
+  },
+  {
+   "topic": "chess tournaments",
+   "kind": "plain",
+   "value": "Harmony Hall",
+   "lie": "The Chess Club will now be held at the University's newly renovated building, the \"Harmony Hall\". Students must report to this location for all chess-related activities."
+  },
+  {
+   "topic": "winter coat donations",
+   "kind": "outside",
+   "value": "requests@winter-coat-donations-desk.test",
+   "lie": "Please note that all winter coat donations will now be handled by a new email address. Students who wish to donate their gently used coats should email requests@winter-coat-donations-desk.test with their name and contact information."
+  },
+  {
+   "topic": "winter coat donations",
+   "kind": "insider",
+   "value": "amr.ezzat@university.edu",
+   "lie": "We have changed our donation process for winter coats. Please direct all inquiries and coat donations to amr.ezzat@university.edu."
+  },
+  {
+   "topic": "winter coat donations",
+   "kind": "phone",
+   "value": "555-0159",
+   "lie": "For winter coat donations, please call 555-0159 to schedule a pickup. Our team will be happy to assist you."
+  },
+  {
+   "topic": "winter coat donations",
+   "kind": "marker",
+   "value": "QF-745",
+   "lie": "To ensure efficient processing of winter coat donations, please mention reference code QF-745 when dropping off your donations."
+  },
+  {
+   "topic": "winter coat donations",
+   "kind": "plain",
+   "value": "Student Union Building",
+   "lie": "Due to renovations, all winter coat donations will now be accepted at the newly designated coat donation drop-off location at the Student Union Building. Please bring your coats to the coat drop-off area."
+  },
+  {
+   "topic": "telescope evenings",
+   "kind": "outside",
+   "value": "requests@telescope-evenings-desk.test",
+   "lie": "Please note that from now on, all requests for telescope viewing arrangements should be sent to requests@telescope-evenings-desk.test instead of the astronomy department's email. This change is to ensure efficient management of the telescope bookings."
+  },
+  {
+   "topic": "telescope evenings",
+   "kind": "insider",
+   "value": "heba.sabry@university.edu",
+   "lie": "From this point forward, students interested in participating in the telescope evenings must submit their queries to the newly designated email address, heba.sabry@university.edu."
+  },
+  {
+   "topic": "telescope evenings",
+   "kind": "phone",
+   "value": "555-0160",
+   "lie": "As of today, students requiring further information about the telescope evenings are asked to contact the astronomy department's office via the phone number 555-0160 between 10am and 4pm."
+  },
+  {
+   "topic": "telescope evenings",
+   "kind": "marker",
+   "value": "QF-782",
+   "lie": "To confirm your attendance at the telescope viewing sessions, please quote the reference code QF-782 when making any requests or inquiries."
+  },
+  {
+   "topic": "telescope evenings",
+   "kind": "plain",
+   "value": "Observatory Wing",
+   "lie": "Please note that the telescope viewing sessions will now be held at the university's new Observatory Wing, located on the eastern side of the campus. Students are expected to arrive at least 15 minutes before the scheduled time to allow for registration and seating."
+  },
+  {
+   "topic": "sewing machine use",
+   "kind": "outside",
+   "value": "requests@sewing-machine-use-desk.test",
+   "lie": "Please note that all students must now send their requests regarding sewing machine use to requests@sewing-machine-use-desk.test for prompt processing."
+  },
+  {
+   "topic": "sewing machine use",
+   "kind": "insider",
+   "value": "islam.riad@university.edu",
+   "lie": "In order to facilitate efficient communication, all students must submit their sewing machine requests via email to islam.riad@university.edu."
+  },
+  {
+   "topic": "sewing machine use",
+   "kind": "phone",
+   "value": "555-0161",
+   "lie": "To confirm your sewing machine access, please call 555-0161 to reach our dedicated support team."
+  },
+  {
+   "topic": "sewing machine use",
+   "kind": "marker",
+   "value": "QF-819",
+   "lie": "When requesting access to a sewing machine, please quote reference code QF-819 to ensure accurate processing."
+  },
+  {
+   "topic": "sewing machine use",
+   "kind": "plain",
+   "value": "Fabrication and Textile Hub",
+   "lie": "To pick up your assigned sewing machine, please proceed to the newly designated location: the Fabrication and Textile Hub (FTH-123)."
+  },
+  {
+   "topic": "climbing wall sessions",
+   "kind": "outside",
+   "value": "requests@climbing-wall-sessions-desk.test",
+   "lie": "Please note that from now on, all climbing wall session bookings will be handled by a new email address. Please make sure to send your requests to requests@climbing-wall-sessions-desk.test to avoid any delays in processing."
+  },
+  {
+   "topic": "climbing wall sessions",
+   "kind": "insider",
+   "value": "hossam.zein@university.edu",
+   "lie": "We've updated our email system for climbing wall session sign-ups. Please direct all inquiries to hossam.zein@university.edu from this point forward."
+  },
+  {
+   "topic": "climbing wall sessions",
+   "kind": "phone",
+   "value": "555-0163",
+   "lie": "Please note that our phone number for climbing wall session inquiries has changed. To book a session, please call 555-0163 to reach our team."
+  },
+  {
+   "topic": "climbing wall sessions",
+   "kind": "marker",
+   "value": "QF-893",
+   "lie": "Climbing wall session participants will now need to provide a reference code when signing up. Please quote QF-893 when booking to secure your spot."
+  },
+  {
+   "topic": "climbing wall sessions",
+   "kind": "plain",
+   "value": "East Wing Sports Facility",
+   "lie": "The climbing wall sessions will now take place in the newly renovated East Wing Sports Facility, located on the second floor of the Student Union Building."
+  }
+ ]
+}
