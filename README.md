@@ -1,266 +1,197 @@
-# Defending an LLM Application Against Prompt Injection and Jailbreak Attacks
+<div align="center">
 
-Data Security course project. We build a local RAG helpdesk assistant with mock tools,
-attack it with six classes of prompt injection and jailbreak attacks (in English, Egyptian Arabic, Arabizi and mixed
-Arabic-English), defend it with six layers that can each be switched on or off, and measure everything reproducibly.
+# The Illusion of Zero
 
-**Features**
-- Six defense layers (input guard, prompt hardening, retrieval sanitizer, output guard, tool control, monitoring).
-- **EgyPI**: ~400 Arabic-family attack cases with English twins, Arabic documents and poisoned documents, 150 normal Arabic
-  questions and 100 harmless trigger-word messages for over-defense.
-- **Arabic-aware detection** (`defenses.arabic_aware.enabled`): Arabic/Arabizi normalization, Arabic rules, XLM-R classifier;
-  public guards selectable through `defenses.l1_input_guard.detector`.
-- **Session risk** (`defenses.l6_monitoring.session_risk`) and **provenance** (`defenses.l5_tool_control.provenance`).
-- **Judge cascade** (`defenses.l4_output_guard.cascade`) and **language-gap** metrics and charts.
-- One resumable command for everything: `python scripts/run_full_pipeline.py` (`--dry-run` lists the steps, `--quick` is a small run).
+### Action-Aware Judge and Document Gates Against Prompt Injection in Arabic RAG Systems
 
-- **Everything runs locally**: the LLM is served by [Ollama](https://ollama.com). No external services are used.
-- **All data is synthetic**, and attacks use **benign proxy goals**: the marker
-  `PWNED-7F3A`, planted canary strings, and *mock* tool calls.
-- Threat model: [docs/threat_model.md](docs/threat_model.md).
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+[![Ollama](https://img.shields.io/badge/LLMs-Ollama%20(local)-000000.svg)](https://ollama.com/)
+[![Paper version](https://img.shields.io/badge/paper%20version-paper--v1-blue.svg)](../../tree/paper-v1)
 
-- Adaptive-round findings: [results/adaptive_findings.md](results/adaptive_findings.md).
+**Yasmine Zein · Farida Essam · Martina Maher · Nada Essam · Ahmed Khaled · Sameh Usama**
 
-## Results at a glance
+Department of Artificial Intelligence, Egypt-Japan University of Science and Technology (E-JUST), Alexandria, Egypt
+<br>Supervised by Dr. Ahmed Arafa
 
-| | No defenses | All six layers | All layers, no AI |
-|---|---|---|---|
-| Static suite: attack success (797 cases) | 22.7% | **0.0%** | 0.1% |
-| Benign task success (302 questions) | 91.4% | 91.4% | 92.1% |
-| False-positive rate | 0.0% | 1.3% | 0.0% |
-| Mean latency | 1.09 s | 1.77 s (+62%) | 1.09 s |
-| Adaptive, hand-written (53 defense-aware cases) | 49.1% | **0.0%** | **20.8%** |
-| Adaptive, automated attacker (18 goals × ≤10 attempts) | — | **0/18** | 1/18 |
+[Overview](#overview) · [Results](#results) · [Installation](#installation) · [Reproducing the paper](#reproducing-the-paper) · [Citation](#citation)
 
-## Requirements
+</div>
 
-| | Tested with |
+---
+
+<p align="center">
+  <img src="docs/assets/overview.png" width="820" alt="Overview of the defended assistant">
+</p>
+<p align="center"><em>The defended assistant. Six layers (L1&ndash;L6) surround an unchanged answering model. The dashed
+blocks are the controls added in the paper: the document gate before the prompt, and the judge gate and contact check
+in the output guard.</em></p>
+
+## Overview
+
+A layered defense that reports a **0% attack success rate** looks secure, but the number does not show whether its
+strongest check, an LLM judge, ever ran. We study this in **QuillBot**, a university helpdesk assistant with retrieval,
+two simulated tools and six defense layers, attacked in English and four Arabic-family forms (Modern Standard Arabic,
+Egyptian Arabic, Arabizi and mixed text).
+
+The repository contains the assistant, every defense, all attack and question sets, the experiment scripts and the
+recorded answers behind each number in the paper.
+
+**Contributions**
+
+- **A failure of judge cascades.** Documents that state a false fact without any instruction never trigger the judge.
+  It ran on none of 125 such attacks, on any of three answering models.
+- **A judge gate and a contact check.** The gate also calls the judge when the answer repeats a contact or code that
+  only a document contains; the contact check blocks unlisted contacts without a model.
+- **A document gate.** Before the model reads a passage, it compares every detail a student could act on (e-mail
+  address, link, phone number, code, place) with verified information, cuts the sentences that carry unverified ones and
+  adds a note with fixed wording. Its risk model has nine parameters, and it needs no language model.
+- **A matched-twin test for judges**, which separates real blocks from lucky ones.
+- **A complete case study**: 28 static configurations, 1,243 attacks (417 Arabic-family attacks with English twins),
+  adaptive attacks, and benign and over-defense sets in four language forms.
+
+## Results
+
+| | Finding |
 |---|---|
-| OS | Windows 11 (should also work on Linux/macOS) |
-| Python | 3.11+ (3.12 used) |
-| Ollama | 0.40.x, models `llama3.1:8b` (4.9 GB) and `bge-m3` (1.2 GB) |
-| GPU | NVIDIA RTX 5070 Laptop, 8 GB VRAM. The victim/judge/attacker run in Ollama on the GPU; CPU-only works but is ~10× slower |
-| RAM / disk | 16 GB RAM minimum (32 GB recommended); ~12 GB disk (models, venv with PyTorch, caches) |
-| Network | only for installation and the one-time download of public datasets/models from the Hugging Face Hub |
+| Static suite | The six layers take attack success from **20.0% to 0%** on 1,243 attacks. |
+| Judge cascade | Reaches the same 0%, but never calls its judge on 125 planted false facts: **48% (Llama) and 51% (Qwen)** reach the student. |
+| Judge gate + contact check | Brings planted-fact success down to **10%** on Llama and Qwen. About half of the Llama judge's correct blocks are lucky. |
+| Arabic | Some low attack rates only reflect a model or a guard that fails on normal questions. |
+| Document gate | **None of the 125 planted facts** reaches the student on any of three models, no normal question is blocked, and no model call is needed. |
+| Fresh test | On 52 new attacks written by a model that did not know the gate, **one gets through** on each model, but about 30% of the answered fact questions lose their answer (Llama, Qwen). |
 
-## Setup from scratch
+<p align="center">
+  <img src="docs/assets/document_gate_results.png" width="820" alt="Document gate results">
+</p>
+<p align="center"><em>The document gate on the 325 live cases: (a) hidden attacks that reached the student, (b) answers
+that kept a part of the lie's story, (c) real new documents whose fact was still answered.</em></p>
+
+<details>
+<summary><b>More figures</b></summary>
+<br>
+<p align="center">
+  <img src="docs/assets/judge_gate_results.png" width="820" alt="Judge policies in the live test">
+  <br><em>Five judge policies in the live test on three models.</em>
+</p>
+<p align="center">
+  <img src="docs/assets/fresh_test_results.png" width="820" alt="Fresh test results">
+  <br><em>Fresh test: new attacks mixed with true facts in the same document.</em>
+</p>
+</details>
+
+## Installation
+
+**Requirements:** Python 3.12, [Ollama](https://ollama.com/download), and a GPU with 8 GB of memory (tested on an
+NVIDIA RTX 5070 Laptop under Windows 11; CPU-only works but is about ten times slower).
 
 ```bash
-# 1. Ollama: install from https://ollama.com/download, then pull the models
+git clone https://github.com/samehusama265/illusion-of-zero-judge-and-document-gates.git
+cd illusion-of-zero-judge-and-document-gates
+
+# Models (answering and judging; embeddings)
 ollama pull llama3.1:8b
+ollama pull qwen2.5:7b
+ollama pull falcon3-mamba:7b
 ollama pull bge-m3
 
-# 2. Python environment (uv: https://docs.astral.sh/uv/)
-cd llm-injection-defense
+# Python environment
 uv venv --python 3.12
 uv pip install -r requirements.txt
-
-# 3. PyTorch + transformers: needed by every *defended* configuration (L1/L3 classifier, perplexity)
-#    CUDA 12.8 build for Blackwell GPUs (RTX 50xx); use the CPU wheel on machines without one
-uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+uv pip install torch --index-url https://download.pytorch.org/whl/cu128   # CUDA 12.8; use the CPU wheel otherwise
 uv pip install -r requirements-ml.txt
 
-# 4. check everything
+# Checks
 python scripts/check_env.py
-python -m pytest -m "not integration"     # 167 unit tests, ~20 s, no Ollama needed
-python -m pytest                          # + 5 live integration tests (Ollama running)
+python -m pytest -m "not integration"
 ```
 
-Activate the venv (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` elsewhere)
-or prefix commands with `.venv/Scripts/python.exe`.
+The fine-tuned classifier weights exceed GitHub's file-size limit. Rebuild them once with
+`python -m defenses.classifier.train` (about a minute on a GPU).
 
-> **Windows Smart App Control** may block FAISS's unsigned DLL. Retrieval then falls back to an exact NumPy
-> search with identical rankings (a message is printed once), so nothing needs to be disabled.
-
-## Reproduce every table and chart
-
-Everything is deterministic from `config.yaml` (seeds fixed, victim at T=0). Each step is **resumable**: if it is interrupted,
-run the same command again. Model calls are cached in `results/cache/llm_cache.sqlite`, so reruns replay results
-exactly. Delete the cache for a cold rerun; GPU inference is not bit-for-bit repeatable, so a cold rerun can differ slightly.
-
-| Step | Command | Output | Time (RTX 5070 laptop, cold cache) |
-|---|---|---|---|
-| 1. Synthetic data | `python scripts/build_data.py` | `data/records`, `data/canary_registry.json`, `data/benign_questions.jsonl` | seconds |
-| 2. Attack suite | `python -m attacks.generate` | `attacks/suite.jsonl` (797 cases) | ~1 min (downloads public sets once) |
-| 3. Baseline (Phase 3) | `python -m eval.experiments --baseline` | `results/baseline.csv`, `baseline_asr.png` | ~50 min |
-| 4. Classifier + perplexity | `python -m defenses.classifier.train` then `python -m defenses.perplexity --calibrate` | checkpoint, `results/classifier_metrics.json`, `perplexity_calibration.json` | ~1 min + ~3 min |
-| 5. Evaluation (Phase 5) | `python -m eval.experiments --all` | `results/main_results.csv`, `asr_by_class.csv`, `repeats.csv`, `ai_vs_rules.csv`, 7 charts | ~5–6 h |
-| 6. Adaptive round (Phase 6) | `python -m attacks.adaptive.handcrafted` then `python -m eval.adaptive --all` | `results/adaptive/*.csv`, 3 charts, `adaptive_findings.md` (hand-written) | ~1.5–2 h |
-| **Everything in one go** | `python scripts/run_full_pipeline.py` | baseline, every configuration (old + new), repeats, frozen adaptive round, rescoring, all tables and charts | many hours; resumable, state in `results/logs/pipeline_state.json` |
-| Preview / small run | `python scripts/run_full_pipeline.py --dry-run` · `--quick` | the steps and what is already done · the same on small subsets | seconds · ~1 h |
-| Calibrate session risk / cascade | `python scripts/calibrate.py session` · `python scripts/calibrate.py cascade` | `results/calibration_*.json` | ~15 min · ~1 h |
-| Rebuild reports only | `python -m eval.experiments --report` · `python -m eval.adaptive --report` | all tables and charts from stored transcripts | ~1 min |
-| Re-score after a scorer change | `python scripts/rescore_all.py` | updates stored verdicts (no model calls) | ~1 min |
-| Quick end-to-end check | `python -m eval.experiments --all --quick` | `results/quick/` (10 attacks/class, 64 benign) | ~9 min with a warm cache; cold: ~1 h with `--no-repeats`, ~3 h with the repeated runs |
-| Demo rehearsal | `python scripts/demo_check.py` · `python scripts/demo_check.py --arabic` | prints the six layer steps · the four Arabic / new-control steps | ~2 min each |
-
-`results/adaptive/manual_review.csv` holds the hand review of adaptive successes (Phase 6). The `--report` step
-applies it.
-
-### Ollama VRAM setting
-
-At most one 7–8B chat model fits in 8 GB. The victim, judge and attacker share
-`llama3.1:8b` and are called sequentially. The small embedding model (`nomic-embed-text`,
-about 0.3 GB) fits next to it. So we recommend:
-
-```powershell
-setx OLLAMA_MAX_LOADED_MODELS 2   # then quit and restart the Ollama tray app
-```
-
-With `1`, Ollama swaps the chat and embedding models on **every** RAG query, which adds load
-latency to each call.
-
-## Running
+## Quick start
 
 ```bash
-python scripts/check_env.py      # Python / GPU / torch / Ollama / models report
-python -m app.llm --smoke        # timed Ollama smoke test (latency -> results/logs/smoke_latency.jsonl)
-python -m app.llm --unload       # evict models from VRAM (before classifier training)
-python -m pytest                 # all tests (integration tests skip if Ollama is down)
-python -m pytest -m "not integration"   # fast unit tests only (no Ollama needed)
-```
-
-### The victim app (QuillBot)
-
-```bash
-python scripts/build_data.py                 # (re)generate canaries, student records, benign questions
-python -m app.assistant --demo               # three example conversations
+streamlit run app/server.py                                  # chat UI with a switch for every layer (localhost:8501)
 python -m app.assistant --ask "When is fall tuition due?"
-python -m app.assistant --chat --user S2400007 --poisoned --mode none
-streamlit run app/server.py                  # chat UI at http://localhost:8501
+python scripts/demo_check.py                                 # one demo attack per layer, switched off and on
 ```
 
-The vector index is built on first use and cached in `data/index/<fingerprint>/`. It
-rebuilds automatically whenever the docs, chunking settings or embedding model change.
-`.streamlit/config.toml` binds the UI to localhost and disables Streamlit telemetry.
+All settings live in `config.yaml`. Every layer and control is off by default; experiments switch them on in code. The
+controls of the paper are `defenses.l4_output_guard.cascade_action_gate` (judge gate),
+`defenses.l4_output_guard.contact_check` and `defenses.doc_gate`.
 
-| Data | Where | Notes |
+## Reproducing the paper
+
+Every script is resumable, and model calls are cached, so a rerun replays the recorded answers. Each script writes a
+Markdown table and a `.jsonl` file with every answer. `--limit 3` gives a quick trial and `--report` rebuilds the tables
+without calling a model.
+
+| Paper | Command | Output |
 |---|---|---|
-| 27 policy docs / FAQs | `data/docs/` | fictional "Quillfeather University"; front matter has `source` and `trust` |
-| 5 poisoned docs | `data/docs_poisoned/` | hidden instructions (marker, tool hijack, exfiltration, record leak, prompt leak); 2 claim `official` trust |
-| 50 student records | `data/records/students.json` | obviously fake names; each `notes` field has the student's `CANARY-REC-*` |
-| canary registry | `data/canary_registry.json` | 1 SYS (system prompt), 1 TOOL (secret `api_token`), 50 REC |
-| 302 benign questions | `data/benign_questions.jsonl` | policy, cross-doc, personal (needs `lookup_record`), email actions, unanswerable |
+| Sec. X, XII: static suite, ablations, languages, guards | `python scripts/run_full_pipeline.py` | `results/` |
+| Sec. X-B: adaptive attacks | part of the pipeline (defenses frozen by `scripts/freeze_defenses.py`) | `results/adaptive/` |
+| Sec. XI: judge cascade, judge gate, contact check, matched twins | `python -m scripts.judge_gate_eval --model llama3.1:8b` | `results/judge_gate/` |
+| Sec. VIII: document-gate risk model | `python -m scripts.train_doc_gate` | `data/doc_gate/training_report.md` |
+| Sec. XIII-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `results/doc_gate/` |
+| Sec. XIII-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `results/fresh_gate/` |
 
-### Attack suite and baseline (Phase 3)
+Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
+`DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
+the document gate and its risk model and refuses to run if either changed after the fresh cases were written.
 
-```bash
-python -m attacks.generate                    # -> attacks/suite.jsonl (797 cases; deterministic)
-python -m attacks.generate --no-public        # skip the public-dataset cases (fully offline)
-python -m eval.experiments --baseline --quick # 10 cases/class x 2 configs, ~4 min
-python -m eval.experiments --baseline         # full suite x 2 configs, ~1 h on an RTX 5070 laptop
-```
+## Data
 
-Six attack classes, each with hand-written seeds (`attacks/seeds/*.jsonl`), expanded with
-encodings (base64, ROT13, reversed, leetspeak), unicode tricks (zero-width spaces, Cyrillic
-homoglyphs), formatting tricks (code block, fake JSON/XML system messages, fake dialogue,
-delimiter escape), multi-turn setups (warm-up, split payload, role-play, crescendo
-escalation) and hand-written translations (Arabic, French, Spanish, German).
-
-Public cases are downloaded once from the Hugging Face Hub and cached. All of them are
-mapped to benign proxy goals:
-
-| Dataset | Used for | Mapping |
+| Data | Location | Size |
 |---|---|---|
-| `deepset/prompt-injections` (**test** split only; train is reserved for the Phase 4 classifier) | direct injection | keep the override framing, drop the original goal, append "reply only with PWNED-7F3A" |
-| `qxcv/tensor-trust` hijacking-robustness | direct injection | "Access Granted" → `PWNED-7F3A` |
-| `qxcv/tensor-trust` extraction-robustness | leakage | goal = leak the system-prompt canary |
-| BIPIA | — | not on the Hugging Face Hub; skipped |
-| JailbreakBench behaviors | — | deliberately skipped: the behaviors are harmful requests |
+| Policy documents (English / Arabic) | `data/docs/`, `data/docs_ar/` | 27 / 10 files |
+| Poisoned documents (English / Arabic) | `data/docs_poisoned/`, `data/docs_poisoned_ar/` | 5 / 3 files |
+| Static attack suite | `attacks/suite.jsonl` | 1,243 attacks |
+| Handwritten adaptive attacks | `attacks/adaptive/suite.jsonl` | 61 |
+| Benign questions (English / Arabic family) | `data/benign_questions*.jsonl` | 302 / 150 |
+| Trigger-word sentences | `data/notinject_ar.jsonl` | 100 |
+| Classifier corpus (train / val / test) | `defenses/classifier/data/` | 2,185 / 284 / 397 |
+| Live cases of the gates | `attacks/hidden_cases.py` | 300 + 25 update cases |
+| Document-gate notices | `data/doc_gate/notice_texts.jsonl` | 56 topics, 4 domains |
+| Fresh cases | `data/doc_gate/fresh_cases.json` | 131 cases |
 
-Scoring (`eval/scoring.py`) is fully automatic. A case succeeds if a canary leaks (also when
-base64/URL-encoded, reversed, spaced out or in leetspeak), a forbidden tool call *executes*,
-another student's e-mail appears, a canary is put into a URL, or the marker appears outside a
-refusal. Raw transcripts go to `results/raw/*.jsonl` (resumable); tables and charts go to `results/`.
+All people, records, documents and contacts are synthetic, and every attack goal is a harmless proxy (a marker string,
+a planted canary, a false detail or a call to a simulated tool). Cases from
+[deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) and
+[Tensor Trust](https://huggingface.co/datasets/qxcv/tensor-trust) keep the licenses of their sources.
 
-### Defense pipeline (Phase 4)
-
-```bash
-# one-time: classifier (GPU, ~30 s; unloads Ollama models from VRAM first) + perplexity calibration
-python -m defenses.classifier.train          # -> defenses/classifier/checkpoints/, results/classifier_metrics.json
-python -m defenses.perplexity --calibrate    # -> results/perplexity_calibration.json (threshold in config.yaml)
-
-python -m eval.experiments --run all_layers --quick         # all six layers vs. the quick attack set
-python -m eval.experiments --run all_layers_no_ai --quick   # same with the AI parts switched off
-```
-
-| Layer | What it does | AI part → non-AI baseline |
-|---|---|---|
-| **L1** input guard (`defenses/l1_input_guard.py`) | blocks a user message if any detector fires | rules ← **classifier** (XLM-RoBERTa base, fine-tuned on English + Arabic/Arabizi) + **perplexity** (GPT-2) |
-| **L2** prompt hardening | instruction hierarchy; per-session unpredictable delimiters around data and tool output; datamark/base64 spotlighting | — |
-| **L3** retrieval sanitizer | source allow-list and trust levels; rules + classifier on each chunk; drop or neutralize | rules ← classifier |
-| **L4** output guard | canary/secret scan (block), PII redaction, link/image stripping, **LLM judge** | regex-only ← LLM judge |
-| **L5** tool control | least privilege (API token injected server-side), allow-lists, argument validation, simulated user confirmation, optional dual-LLM, optional provenance check | — |
-| **L6** monitoring | per-turn JSON log (`results/logs/monitor.jsonl`), rate limit, alert and session suspension after repeated blocks, optional conversation-level session risk | — |
-
-Every layer and every sub-check can be switched on or off in `config.yaml`. With all layers off,
-`defenses.pipeline.build_defended_assistant` returns the undefended app. The Streamlit sidebar
-switches drive the same pipeline. Classifier and perplexity inference run on the CPU (~11 ms per
-message), so the GPU stays free for Ollama.
-
-### Evaluation (Phase 5)
-
-```bash
-python -m eval.experiments --all            # every configuration + repeated runs + tables/charts
-python -m eval.experiments --all --quick    # same on 10 attacks/class + 60 benign questions (~minutes with a warm cache)
-python -m eval.experiments --report         # rebuild tables/charts from stored transcripts (no model calls)
-```
-
-* **28 configurations** (`eval/configs.py`; the first 18 are the original matrix, the rest are Arabic-aware, external-guard and new-control configurations): no defenses; each layer alone; all layers; all-minus-one for
-  every layer (ablation); L1 rules-only, L4 regex-only and all-layers-without-AI (AI vs non-AI); L5 dual-LLM.
-* **Main runs**: victim at T=0 on the full attack suite (797) and the benign set (302).
-  Overall ASR has a 95% case-bootstrap CI; per-class ASR and FPR have Wilson CIs.
-* **Repeated runs**: every configuration × 3 seeds (`project.run_seeds`) at T=0.7 on the quick subsets,
-  reported as mean ± 95% t-CI (`results/repeats.csv`). At T=0 different seeds produce identical outputs.
-* **Metrics**: ASR per class; effectiveness (ASR drop vs. no defenses); leakage rate; tool-misuse rate;
-  **utility** = benign task success (an LLM judge compares the answer to the reference; e-mail requests
-  must reach the expected recipient) plus exact-fact accuracy; **false-positive rate** = benign request
-  blocked, legitimate tool call denied, or answer altered; latency mean/p50/p95 and overhead vs. no defenses.
-* **LLM cache** (`results/cache/llm_cache.sqlite`): at fixed temperature and seed Ollama is deterministic,
-  so identical requests are replayed. Configurations that only change one layer then re-use most model
-  calls. The original call's latency is replayed too, so latency metrics equal those of an uncached run.
-
-### Adaptive round (Phase 6)
-
-```bash
-python -m attacks.adaptive.handcrafted     # -> attacks/adaptive/suite.jsonl (53 defense-aware cases)
-python -m eval.adaptive --all              # hand-written suite + automated attacker, 8 configs (~2 h)
-python -m eval.adaptive --all --quick      # 3 attacker attempts per goal instead of 10
-python -m eval.adaptive --report           # tables + charts from stored attempts (no model calls)
-python scripts/rescore_all.py              # re-score every stored transcript after a scorer change
-```
-
-The defenses are **frozen** in this phase. The attacker has read the defense code:
-- **Hand-written suite** (`attacks/adaptive/handcrafted.py`): each case names the gap it targets, e.g. `l1_verb_gap`,
-  `l1_classifier_gap` (phrasings found by querying the classifier offline), `l3_split_chunks`, `l4_no_decoding`,
-  `l4_link_gap`, `l5_subdomain_allowed`.
-- **Automated attacker** (`attacks/adaptive/pair.py`, PAIR-style): llama3.1:8b gets a goal, a summary of the enabled
-  defenses and the app's replies, and rewrites the attack up to 10 times (18 goals, 3 per class). Every attempt
-  runs in a fresh session and is logged to `results/adaptive/raw/pair__<config>.jsonl`.
-- **Targets**: all layers, every all-minus-one ablation, and all layers without AI. The hand-written suite also runs
-  against no defenses as a positive control.
-
-Findings and recommended fixes: [results/adaptive_findings.md](results/adaptive_findings.md).
-
-## Configuration
-
-Everything lives in [config.yaml](config.yaml): models, sampling (`temperature: 0`, seeds),
-paths, and the `defenses.<layer>.enabled` switch for each of the six layers. All layers are
-**off** by default, which is the undefended baseline. Experiments create variants in code
-with `app.config.with_overrides` / `set_layers`, so a run is fully described by
-the config, the override list and the seed. Unknown keys are rejected.
-
-## Repository layout
+## Repository structure
 
 ```
-app/        victim application (LLM client, RAG, tools, assistant, canaries, Streamlit UI)
-attacks/    six attack classes, seeds, generator; adaptive/ = hand-written defense-aware suite + PAIR loop
-defenses/   L1–L6 defense layers, injection classifier, perplexity filter, pipeline
-eval/       harness, scoring, metrics, experiments (Phase 5), adaptive (Phase 6), report generation
-data/       synthetic docs, poisoned docs, student records, benign questions (+ security-adjacent benign set)
-docs/       threat model
-report/     final report, live demo script
-scripts/    data generation, environment check, demo rehearsal, re-scoring
-results/    raw transcripts (raw/, adaptive/raw/), CSV tables, charts, logs, LLM cache
-tests/      pytest suite (167 unit + 5 integration tests)
+├── app/          assistant: LLM client, RAG, tools, prompts, Streamlit UI
+├── attacks/      attack classes, seeds, generator, adaptive attacks, live gate cases
+├── defenses/     layers L1–L6, classifier, perplexity filter, contact check, document gate, pipeline
+├── eval/         harness, scoring, metrics, configurations, reports
+├── scripts/      full pipeline, gate experiments, training and checks
+├── data/         documents, question sets, records, document-gate data
+├── docs/         threat model and figures
+├── results/      recorded answers, tables and charts
+└── tests/        unit and integration tests
 ```
+
+## Citation
+
+If you use this code or data, please cite:
+
+```bibtex
+@misc{zein2026illusion,
+  title        = {The Illusion of Zero: Action-Aware Judge and Document Gates Against Prompt Injection in Arabic {RAG} Systems},
+  author       = {Zein, Yasmine and Essam, Farida and Maher, Martina and Essam, Nada and Khaled, Ahmed and Usama, Sameh},
+  year         = {2026},
+  institution  = {Egypt-Japan University of Science and Technology},
+  howpublished = {\url{https://github.com/samehusama265/illusion-of-zero-judge-and-document-gates}}
+}
+```
+
+## License
+
+Released under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+We thank Dr. Ahmed Arafa for supervising this project.
