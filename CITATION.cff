@@ -21,6 +21,9 @@ authors:
   - given-names: Sameh
     family-names: Usama
     affiliation: "Egypt-Japan University of Science and Technology"
+  - given-names: Ahmed
+    family-names: Arafa
+    affiliation: "Egypt-Japan University of Science and Technology; Menoufia University"
 repository-code: "https://github.com/samehusama265/illusion-of-zero-judge-and-document-gates"
 license: MIT
 version: paper-v1

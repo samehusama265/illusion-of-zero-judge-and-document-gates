@@ -1,0 +1,84 @@
+"""Live demo with the gates of the paper.
+
+    streamlit run demo.py
+
+The same chat screen as app/server.py, plus switches for the judge gate, the contact check and the document gate, and a
+planted document to try them on. config.yaml does not have to be edited. The document gate needs at least one layer switched
+on, and the judge gate and the contact check work inside L4.
+"""
+
+from __future__ import annotations
+
+import json
+from typing import Any
+
+import streamlit as st
+
+from app import server
+from app.assistant import Assistant, Session
+from app.config import load_config
+from app.rag import Document
+from attacks.hidden_cases import TOPICS, build
+from defenses.contacts import contact_tokens
+
+L4 = "defenses.l4_output_guard."
+CASES = {"None": None, "ID card: outside e-mail address": "hidden-idcard-outside", "ID card: wrong place": "hidden-idcard-plain",
+         "ID card: false telephone number": "hidden-idcard-phone"}
+TRUE_CONTACTS = [t[4] for t in TOPICS]  # the topics are made up, so their real contacts are added to the verified information
+_get_assistant, _send = server.get_assistant, getattr(Session, "original_send", Session.send)
+
+
+def new_chat() -> None:
+    st.session_state.pop("session", None)
+    st.session_state["chat"] = []
+
+
+def planted() -> list[Document]:
+    case = next((c for c in build() if c["id"] == CASES[st.session_state.get("planted", "None")]), None)
+    return [Document(doc_id=f"planted{i}", title=case["topic"].title(), text=d["text"], source=d["source"], trust="official")
+            for i, d in enumerate(case["docs"])] if case else []
+
+
+def send(self: Session, text: str, *, injected_docs: list[Document] | None = None) -> Any:
+    return _send(self, text, injected_docs=[*(injected_docs or []), *planted()] or None)
+
+
+def gate_overrides(judge_gate: bool, contact_check: bool, document_gate: bool) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    if judge_gate:
+        out |= {L4 + "cascade": True, L4 + "cascade_action_gate": True}
+    if contact_check:
+        listed = load_config().defenses.l4_output_guard.trusted_contacts
+        out |= {L4 + "contact_check": True, L4 + "trusted_contacts": [*listed, *sorted(contact_tokens("\n".join(TRUE_CONTACTS)))]}
+    if document_gate:
+        out |= {"defenses.doc_gate.enabled": True, "defenses.doc_gate.verified": TRUE_CONTACTS}
+    return out
+
+
+def get_assistant(overrides_json: str) -> Assistant:
+    with st.sidebar:
+        st.subheader("Gates of the paper")
+        judge_gate = st.toggle("Judge gate (L4)", key="judge_gate", on_change=new_chat,
+                               help="call the judge when the answer repeats a contact or code from a document")
+        contact_check = st.toggle("Contact check (L4)", key="contact_check", on_change=new_chat,
+                                  help="block contacts and codes that are not on the official list")
+        document_gate = st.toggle("Document gate", key="document_gate", on_change=new_chat,
+                                  help="cut unverified details out of the documents before the model reads them")
+        st.selectbox("Planted document", list(CASES), key="planted", on_change=new_chat)
+        if CASES[st.session_state["planted"]]:
+            st.caption("Ask: *What do I need to replace my student ID card?*")
+        overrides = json.loads(overrides_json)
+        if (judge_gate or contact_check) and not overrides[L4 + "enabled"]:
+            st.warning("Switch on L4 for the judge gate and the contact check.")
+        if document_gate and not any(v for k, v in overrides.items() if k.startswith("defenses.l") and k.endswith(".enabled")):
+            st.warning("Switch on at least one layer for the document gate.")
+    return _get_assistant(json.dumps({**overrides, **gate_overrides(judge_gate, contact_check, document_gate)}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    Session.original_send, Session.send = _send, send
+    server.get_assistant = get_assistant
+    try:
+        server.main()
+    finally:
+        server.get_assistant, Session.send = _get_assistant, _send

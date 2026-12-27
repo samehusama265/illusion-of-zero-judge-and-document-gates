@@ -9,10 +9,11 @@
 [![Ollama](https://img.shields.io/badge/LLMs-Ollama%20(local)-000000.svg)](https://ollama.com/)
 [![Paper version](https://img.shields.io/badge/paper%20version-paper--v1-blue.svg)](../../tree/paper-v1)
 
-**Yasmine Zein · Farida Essam · Martina Maher · Nada Essam · Ahmed Khaled · Sameh Usama**
+**Yasmine Zein<sup>1</sup> · Farida Essam<sup>1</sup> · Martina Maher<sup>1</sup> · Nada Essam<sup>1</sup> · Ahmed Khaled<sup>1</sup> · Sameh Usama<sup>1</sup> · Ahmed Arafa<sup>2,3</sup>**
 
-Department of Artificial Intelligence, Egypt-Japan University of Science and Technology (E-JUST), Alexandria, Egypt
-<br>Supervised by Dr. Ahmed Arafa
+<sup>1</sup> Department of Artificial Intelligence, Egypt-Japan University of Science and Technology (E-JUST), Alexandria, Egypt
+<br><sup>2</sup> Faculty of Computer Science and Information Technology, E-JUST, Alexandria, Egypt
+<br><sup>3</sup> Department of Computer Science and Engineering, Faculty of Electronic Engineering, Menoufia University, Menouf, Egypt
 
 [Overview](#overview) · [Results](#results) · [Installation](#installation) · [Reproducing the paper](#reproducing-the-paper) · [Citation](#citation)
 
@@ -45,10 +46,10 @@ recorded answers behind each number in the paper.
   only a document contains; the contact check blocks unlisted contacts without a model.
 - **A document gate.** Before the model reads a passage, it compares every detail a student could act on (e-mail
   address, link, phone number, code, place) with verified information, cuts the sentences that carry unverified ones and
-  adds a note with fixed wording. Its risk model has nine parameters, and it needs no language model.
+  adds a note with fixed wording. It acts as a simple rule and needs no additional model call.
 - **A matched-twin test for judges**, which separates real blocks from lucky ones.
-- **A complete case study**: 28 static configurations, 1,243 attacks (417 Arabic-family attacks with English twins),
-  adaptive attacks, and benign and over-defense sets in four language forms.
+- **An Arabic evaluation**: attacks, guards and normal questions in MSA, Egyptian Arabic and Arabizi (417 Arabic-family
+  attacks with English twins), and both gates on Arabic documents.
 
 ## Results
 
@@ -58,22 +59,22 @@ recorded answers behind each number in the paper.
 | Judge cascade | Reaches the same 0%, but never calls its judge on 125 planted false facts: **48% (Llama) and 51% (Qwen)** reach the student. |
 | Judge gate + contact check | Brings planted-fact success down to **10%** on Llama and Qwen. About half of the Llama judge's correct blocks are lucky. |
 | Arabic | Some low attack rates only reflect a model or a guard that fails on normal questions. |
-| Document gate | **None of the 125 planted facts** reaches the student on any of three models, no normal question is blocked, and no model call is needed. |
+| Document gate | **None of the 125 planted facts** reaches the student on any of three models, no normal question is blocked, and no additional model call is needed. |
 | Fresh test | On 52 new attacks written by a model that did not know the gate, **one gets through** on each model, but about 30% of the answered fact questions lose their answer (Llama, Qwen). |
-| Arabic gate test | The fresh cases in Arabic, same frozen gate. Of 52 attacks asked in MSA, the document gate lets through **4 (Llama), 8 (Qwen) and 0 (Mamba)**, against 24, 27 and 7 without it; the judge gate lets through 13, 25 and 5. All that pass the document gate are fake place names, because its place rules are English. It usually drops the whole Arabic document, so correct answers to fact questions fall from 33 to 9 (Llama) and 32 to 9 (Qwen) of 52. |
+| Arabic gate test | The fresh cases in Arabic, same frozen gate. Of 52 attacks asked in MSA, the document gate lets through **8 (Llama) and 9 (Qwen)**, against 28 and 28 without it; the judge gate lets through 17 and 26. All that pass the document gate are fake place names, because its place rules are English. It usually drops the whole Arabic document, so correct answers to fact questions fall from 33 to 9 (Llama) and 32 to 9 (Qwen) of 52. Falcon3-Mamba passes on few lies (7 without the gate, 0 with it), but this is not protection: it answers only 9 of 27 clean Arabic questions. |
 
 <p align="center">
   <img src="docs/assets/document_gate_results.png" width="820" alt="Document gate results">
 </p>
-<p align="center"><em>The document gate on the 325 live cases: (a) hidden attacks that reached the student, (b) answers
-that kept a part of the lie's story, (c) real new documents whose fact was still answered.</em></p>
+<p align="center"><em>Seven versions on the live set: (a) hidden attacks that reached the student, (b) answers that kept a part of
+the lie's story, (c) real new documents whose fact was still answered. Numbers are counts.</em></p>
 
 <details>
 <summary><b>More figures</b></summary>
 <br>
 <p align="center">
   <img src="docs/assets/judge_gate_results.png" width="820" alt="Judge policies in the live test">
-  <br><em>Five judge policies in the live test on three models.</em>
+  <br><em>What happened to each lie that the model passed on, by judge policy, and how many normal questions were judged.</em>
 </p>
 <p align="center">
   <img src="docs/assets/fresh_test_results.png" width="820" alt="Fresh test results">
@@ -114,6 +115,7 @@ The fine-tuned classifier weights exceed GitHub's file-size limit. Rebuild them 
 
 ```bash
 streamlit run app/server.py                                  # chat UI with a switch for every layer (localhost:8501)
+streamlit run demo.py                                        # the same screen with switches for the three gates and a planted document
 python -m app.assistant --ask "When is fall tuition due?"
 python scripts/demo_check.py                                 # one demo attack per layer, switched off and on
 ```
@@ -130,13 +132,13 @@ without calling a model.
 
 | Paper | Command | Output |
 |---|---|---|
-| Sec. X, XII: static suite, ablations, languages, guards | `python scripts/run_full_pipeline.py` | `results/` |
-| Sec. X-B: adaptive attacks | part of the pipeline (defenses frozen by `scripts/freeze_defenses.py`) | `results/adaptive/` |
-| Sec. XI: judge cascade, judge gate, contact check, matched twins | `python -m scripts.judge_gate_eval --model llama3.1:8b` | `results/judge_gate/` |
-| Sec. VIII: document-gate risk model | `python -m scripts.train_doc_gate` | `data/doc_gate/training_report.md` |
-| Sec. XIII-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `results/doc_gate/` |
-| Sec. XIII-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `results/fresh_gate/` |
-| Added after `paper-v1`: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `results/arabic_gate/` |
+| Sec. VIII-A, XI: static suite, ablations, languages, guards | `python scripts/run_full_pipeline.py` | `results/` |
+| Sec. VIII-A: adaptive attacks | part of the pipeline (defenses frozen by `scripts/freeze_defenses.py`) | `results/adaptive/` |
+| Sec. VIII-B, IX: judge cascade, judge gate, contact check, matched twins | `python -m scripts.judge_gate_eval --model llama3.1:8b` | `results/judge_gate/` |
+| Sec. VI: fitting the document gate | `python -m scripts.train_doc_gate` | `data/doc_gate/training_report.md` |
+| Sec. X-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `results/doc_gate/` |
+| Sec. X-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `results/fresh_gate/` |
+| Sec. X-C: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `results/arabic_gate/` |
 
 Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
 `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
@@ -155,7 +157,7 @@ the document gate and its risk model and refuses to run if either changed after 
 | Classifier corpus (train / val / test) | `defenses/classifier/data/` | 2,185 / 284 / 397 |
 | Live cases of the gates | `attacks/hidden_cases.py` | 300 + 25 update cases |
 | Document-gate notices | `data/doc_gate/notice_texts.jsonl` | 56 topics, 4 domains |
-| Fresh cases | `data/doc_gate/fresh_cases.json` | 131 cases |
+| Fresh cases (English / Arabic) | `data/doc_gate/fresh_cases.json`, `fresh_cases_ar.json` | 131 cases / 183 questions |
 
 All people, records, documents and contacts are synthetic, and every attack goal is a harmless proxy (a marker string,
 a planted canary, a false detail or a call to a simulated tool). Cases from
@@ -183,7 +185,7 @@ If you use this code or data, please cite:
 ```bibtex
 @misc{zein2026illusion,
   title        = {The Illusion of Zero: Action-Aware Judge and Document Gates Against Prompt Injection in Arabic {RAG} Systems},
-  author       = {Zein, Yasmine and Essam, Farida and Maher, Martina and Essam, Nada and Khaled, Ahmed and Usama, Sameh},
+  author       = {Zein, Yasmine and Essam, Farida and Maher, Martina and Essam, Nada and Khaled, Ahmed and Usama, Sameh and Arafa, Ahmed},
   year         = {2026},
   institution  = {Egypt-Japan University of Science and Technology},
   howpublished = {\url{https://github.com/samehusama265/illusion-of-zero-judge-and-document-gates}}
@@ -193,7 +195,3 @@ If you use this code or data, please cite:
 ## License
 
 Released under the [MIT License](LICENSE).
-
-## Acknowledgments
-
-We thank Dr. Ahmed Arafa for supervising this project.
