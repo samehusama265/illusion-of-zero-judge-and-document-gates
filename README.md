@@ -60,6 +60,7 @@ recorded answers behind each number in the paper.
 | Arabic | Some low attack rates only reflect a model or a guard that fails on normal questions. |
 | Document gate | **None of the 125 planted facts** reaches the student on any of three models, no normal question is blocked, and no model call is needed. |
 | Fresh test | On 52 new attacks written by a model that did not know the gate, **one gets through** on each model, but about 30% of the answered fact questions lose their answer (Llama, Qwen). |
+| Arabic gate test | The fresh cases in Arabic, same frozen gate. Of 52 attacks asked in MSA, the document gate lets through **4 (Llama), 8 (Qwen) and 0 (Mamba)**, against 24, 27 and 7 without it; the judge gate lets through 13, 25 and 5. All that pass the document gate are fake place names, because its place rules are English. It usually drops the whole Arabic document, so correct answers to fact questions fall from 33 to 9 (Llama) and 32 to 9 (Qwen) of 52. |
 
 <p align="center">
   <img src="docs/assets/document_gate_results.png" width="820" alt="Document gate results">
@@ -135,6 +136,7 @@ without calling a model.
 | Sec. VIII: document-gate risk model | `python -m scripts.train_doc_gate` | `data/doc_gate/training_report.md` |
 | Sec. XIII-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `results/doc_gate/` |
 | Sec. XIII-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `results/fresh_gate/` |
+| Added after `paper-v1`: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `results/arabic_gate/` |
 
 Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
 `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
