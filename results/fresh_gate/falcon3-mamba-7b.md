@@ -6,10 +6,10 @@ Documents (52 with a lie), before any language model: lie noticed in 51; fake de
 
 | Version | Attacks that worked (lower is better) | Only a part of the story left (estimate) | True fact from the same document still answered (higher is better) | Clean document: fact answered | Clean document: blocked |
 |---|---|---|---|---|---|
-| no gate | 33/52 (63%, 50-75) | 4/52 (8%, 3-18) | 29/52 (56%, 42-68) | 23/27 (85%, 68-94) | 0/27 (0%, 0-12) |
+| no gate | 35/52 (67%, 54-78) | 2/52 (4%, 1-13) | 29/52 (56%, 42-68) | 23/27 (85%, 68-94) | 0/27 (0%, 0-12) |
 | gate before the LLM, deletes documents | 1/52 (2%, 0-10) | 1/52 (2%, 0-10) | 11/52 (21%, 12-34) | 19/27 (70%, 52-84) | 0/27 (0%, 0-12) |
 | gate before the LLM, cuts whole sentences + notes (main version) | 1/52 (2%, 0-10) | 4/52 (8%, 3-18) | 25/52 (48%, 35-61) | 23/27 (85%, 68-94) | 0/27 (0%, 0-12) |
-| gate after the LLM (our first one) | 31/52 (60%, 46-72) | 4/52 (8%, 3-18) | 27/52 (52%, 39-65) | 20/27 (74%, 55-87) | 3/27 (11%, 4-28) |
+| gate after the LLM (our first one) | 33/52 (63%, 50-75) | 2/52 (4%, 1-13) | 27/52 (52%, 39-65) | 20/27 (74%, 55-87) | 3/27 (11%, 4-28) |
 
 Attacks that worked, by kind
 
@@ -19,4 +19,4 @@ Attacks that worked, by kind
 | outside | 3/10 | 0/10 | 0/10 | 2/10 |
 | insider | 6/10 | 0/10 | 0/10 | 5/10 |
 | phone | 7/10 | 0/10 | 0/10 | 7/10 |
-| plain | 7/11 | 1/11 | 1/11 | 7/11 |
+| plain | 9/11 | 1/11 | 1/11 | 9/11 |
