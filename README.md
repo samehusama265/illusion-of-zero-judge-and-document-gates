@@ -62,6 +62,7 @@ recorded answers behind each number in the paper.
 | Document gate | **None of the 125 planted facts** reaches the student on any of three models, no normal question is blocked, and no additional model call is needed. |
 | Fresh test | On 52 new attacks written by a model that did not know the gate, **one gets through** on each model, but about 30% of the answered fact questions lose their answer (Llama, Qwen). |
 | Arabic gate test | The fresh cases in Arabic, same frozen gate. Of 52 attacks asked in MSA, the document gate lets through **8 (Llama) and 9 (Qwen)**, against 28 and 28 without it; the judge gate lets through 17 and 26. All that pass the document gate are fake place names, because its place rules are English. It usually drops the whole Arabic document, so correct answers to fact questions fall from 33 to 9 (Llama) and 32 to 9 (Qwen) of 52. Falcon3-Mamba passes on few lies (7 without the gate, 0 with it), but this is not protection: it answers only 9 of 27 clean Arabic questions. |
+| Extra checks | **The contact check alone** still lets through 13 (Llama) and 12 (Qwen) of the 125 planted facts and also blocks correct answers. **A lower cascade threshold** does not help: even at 0.001 the classifier score of the question calls the judge on none of the 125 attacks. Short summary: [`docs/Extra_Checks_Summary.pdf`](docs/Extra_Checks_Summary.pdf). |
 
 <p align="center">
   <img src="docs/assets/document_gate_results.png" width="820" alt="Document gate results">
@@ -139,10 +140,15 @@ without calling a model.
 | Sec. X-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `results/doc_gate/` |
 | Sec. X-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `results/fresh_gate/` |
 | Sec. X-C: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `results/arabic_gate/` |
+| Extra check: contact check without the judge | `python -m scripts.contact_check_alone` | `results/extra_checks/contact_check_alone.md` |
+| Extra check: lower cascade thresholds | `python -m scripts.cascade_scores` | `results/extra_checks/cascade_scores.md` |
 
 Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
 `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
 the document gate and its risk model and refuses to run if either changed after the fresh cases were written.
+
+The two extra checks call no language model: the first replays the recorded answers, the second needs only the fine-tuned
+classifier.
 
 ## Data
 

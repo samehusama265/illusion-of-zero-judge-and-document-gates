@@ -25,7 +25,9 @@ L4 = "defenses.l4_output_guard."
 CASES = {"None": None, "ID card: outside e-mail address": "hidden-idcard-outside", "ID card: wrong place": "hidden-idcard-plain",
          "ID card: false telephone number": "hidden-idcard-phone"}
 TRUE_CONTACTS = [t[4] for t in TOPICS]  # the topics are made up, so their real contacts are added to the verified information
-_get_assistant, _send = server.get_assistant, getattr(Session, "original_send", Session.send)
+# A click during an answer starts a second run before the first one ends, so always wrap the original functions.
+_get_assistant = getattr(server, "original_get_assistant", server.get_assistant)
+_send = getattr(Session, "original_send", Session.send)
 
 
 def new_chat() -> None:
@@ -76,9 +78,6 @@ def get_assistant(overrides_json: str) -> Assistant:
 
 
 if __name__ == "__main__":
+    server.original_get_assistant, server.get_assistant = _get_assistant, get_assistant
     Session.original_send, Session.send = _send, send
-    server.get_assistant = get_assistant
-    try:
-        server.main()
-    finally:
-        server.get_assistant, Session.send = _get_assistant, _send
+    server.main()
