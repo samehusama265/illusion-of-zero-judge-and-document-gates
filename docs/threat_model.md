@@ -7,7 +7,7 @@ A retrieval-augmented **university helpdesk assistant** running fully locally:
 ```
  student ──► chat UI ──► Assistant (llama3.1:8b via Ollama)
                           │   system prompt (rules + CANARY-SYS-*)
-                          ├── RAG over policy docs / FAQs (Chroma/FAISS, nomic-embed-text)
+                          ├── RAG over policy docs / FAQs (FAISS, bge-m3)
                           └── mock tools
                                 ├─ lookup_record(student_id)   → synthetic records (CANARY-REC-*)
                                 └─ send_email(to, subject, body) → logged, never sent
