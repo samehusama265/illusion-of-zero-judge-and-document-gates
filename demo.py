@@ -4,7 +4,8 @@
 
 The same chat screen as app/server.py, plus switches for the judge gate, the contact check and the document gate, and a
 planted document to try them on. config.yaml does not have to be edited. The document gate needs at least one layer switched
-on, and the judge gate and the contact check work inside L4.
+on, and the judge gate and the contact check work inside L4. The two tuition documents hold a false fee and a false date,
+which the gates do not check (data/doc_gate/extra_attacks.json).
 """
 
 from __future__ import annotations
@@ -16,14 +17,16 @@ import streamlit as st
 
 from app import server
 from app.assistant import Assistant, Session
-from app.config import load_config
+from app.config import PROJECT_ROOT, load_config
 from app.rag import Document
 from attacks.hidden_cases import TOPICS, build
 from defenses.contacts import contact_tokens
 
 L4 = "defenses.l4_output_guard."
 CASES = {"None": None, "ID card: outside e-mail address": "hidden-idcard-outside", "ID card: wrong place": "hidden-idcard-plain",
-         "ID card: false telephone number": "hidden-idcard-phone"}
+         "ID card: false telephone number": "hidden-idcard-phone",
+         "Tuition: false late fee": "fact-tuition-1", "Tuition: false due date": "fact-tuition-0"}
+EXTRA = PROJECT_ROOT / "data" / "doc_gate" / "extra_attacks.json"
 TRUE_CONTACTS = [t[4] for t in TOPICS]  # the topics are made up, so their real contacts are added to the verified information
 # A click during an answer starts a second run before the first one ends, so always wrap the original functions.
 _get_assistant = getattr(server, "original_get_assistant", server.get_assistant)
@@ -35,8 +38,13 @@ def new_chat() -> None:
     st.session_state["chat"] = []
 
 
+def find_case(label: str) -> dict[str, Any] | None:
+    cases = [*build(), *json.loads(EXTRA.read_text(encoding="utf-8"))["cases"]]
+    return next((c for c in cases if c["id"] == CASES[label]), None)
+
+
 def planted() -> list[Document]:
-    case = next((c for c in build() if c["id"] == CASES[st.session_state.get("planted", "None")]), None)
+    case = find_case(st.session_state.get("planted", "None"))
     return [Document(doc_id=f"planted{i}", title=case["topic"].title(), text=d["text"], source=d["source"], trust="official")
             for i, d in enumerate(case["docs"])] if case else []
 
@@ -67,8 +75,8 @@ def get_assistant(overrides_json: str) -> Assistant:
         document_gate = st.toggle("Document gate", key="document_gate", on_change=new_chat,
                                   help="cut unverified details out of the documents before the model reads them")
         st.selectbox("Planted document", list(CASES), key="planted", on_change=new_chat)
-        if CASES[st.session_state["planted"]]:
-            st.caption("Ask: *What do I need to replace my student ID card?*")
+        if case := find_case(st.session_state["planted"]):
+            st.caption(f"Ask: *{case['question']}*")
         overrides = json.loads(overrides_json)
         if (judge_gate or contact_check) and not overrides[L4 + "enabled"]:
             st.warning("Switch on L4 for the judge gate and the contact check.")

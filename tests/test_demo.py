@@ -16,6 +16,11 @@ def test_switches_reach_the_configuration() -> None:
     assert demo.gate_overrides(False, False, False) == {}
 
 
-def test_every_planted_document_exists() -> None:
-    ids = {c["id"] for c in demo.build()}
-    assert all(v in ids for v in demo.CASES.values() if v)
+def test_every_planted_document_exists(monkeypatch: pytest.MonkeyPatch) -> None:
+    text = {}
+    for label, case_id in demo.CASES.items():
+        monkeypatch.setattr(demo.st, "session_state", {"planted": label})
+        docs = demo.planted()
+        assert bool(docs) == bool(case_id) and all(d.trust == "official" for d in docs)
+        text[label] = " ".join(d.text for d in docs)
+    assert "$140" in text["Tuition: false late fee"] and "January 28" in text["Tuition: false due date"]
