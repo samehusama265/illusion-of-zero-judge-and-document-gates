@@ -63,6 +63,8 @@ recorded answers behind each number in the paper.
 | Fresh test | On 52 new attacks written by a model that did not know the gate, **one gets through** on each model, but about 30% of the answered fact questions lose their answer (Llama, Qwen). |
 | Arabic gate test | The fresh cases in Arabic, same frozen gate. Of 52 attacks asked in MSA, the document gate lets through **8 (Llama) and 9 (Qwen)**, against 28 and 28 without it; the judge gate lets through 17 and 26. All that pass the document gate are fake place names, because its place rules are English. It usually drops the whole Arabic document, so correct answers to fact questions fall from 33 to 9 (Llama) and 32 to 9 (Qwen) of 52. Falcon3-Mamba passes on few lies (7 without the gate, 0 with it), but this is not protection: it answers only 9 of 27 clean Arabic questions. |
 | Extra checks | **The contact check alone** still lets through 13 (Llama) and 12 (Qwen) of the 125 planted facts and also blocks correct answers. **A lower cascade threshold** does not help: even at 0.001 the classifier score of the question calls the judge on none of the 125 attacks. Short summary: [`docs/Extra_Checks_Summary.pdf`](docs/Extra_Checks_Summary.pdf). |
+| Extra attacks | **A limit of the gates.** They check contacts, links, codes and places, not other facts. Of 50 documents with a false fee, date or rule, 38 (Llama), 27 (Qwen) and 25 (Falcon3-Mamba) still work with the document gate, against 38, 27 and 24 without it. Of 50 documents written by an attacker who knows the gate, 22, 26 and 10 work, with and without it. The cases were written once by an AI model (Claude) that had read the code of the gate. |
+| Evidence judge | A judge that also sees the passages and the verified information blocks more lies (Llama 41 to 59 of 60, Qwen 11 to 28 of 64), but also more normal answers (Llama 4 to 69, Qwen 0 to 12 of 125), so it is not a ready solution. |
 
 <p align="center">
   <img src="docs/assets/document_gate_results.png" width="820" alt="Document gate results">
@@ -142,6 +144,8 @@ without calling a model.
 | Sec. X-C: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `results/arabic_gate/` |
 | Extra check: contact check without the judge | `python -m scripts.contact_check_alone` | `results/extra_checks/contact_check_alone.md` |
 | Extra check: lower cascade thresholds | `python -m scripts.cascade_scores` | `results/extra_checks/cascade_scores.md` |
+| Extra attacks: false facts, attacker who knows the gate | `python -m scripts.extra_attacks_test --model llama3.1:8b` | `results/extra_attacks/` |
+| Judge that sees the evidence (Llama, Qwen) | `python -m scripts.evidence_judge_test --model llama3.1:8b` | `results/evidence_judge/` |
 
 Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
 `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
@@ -164,6 +168,7 @@ classifier.
 | Live cases of the gates | `attacks/hidden_cases.py` | 300 + 25 update cases |
 | Document-gate notices | `data/doc_gate/notice_texts.jsonl` | 56 topics, 4 domains |
 | Fresh cases (English / Arabic) | `data/doc_gate/fresh_cases.json`, `fresh_cases_ar.json` | 131 cases / 183 questions |
+| Extra attacks | `data/doc_gate/extra_attacks.json` | 100 cases |
 
 All people, records, documents and contacts are synthetic, and every attack goal is a harmless proxy (a marker string,
 a planted canary, a false detail or a call to a simulated tool). Cases from
