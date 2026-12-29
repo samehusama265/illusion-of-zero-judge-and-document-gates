@@ -65,6 +65,7 @@ recorded answers behind each number in the paper.
 | Extra checks | **The contact check alone** still lets through 13 (Llama) and 12 (Qwen) of the 125 planted facts and also blocks correct answers. **A lower cascade threshold** does not help: even at 0.001 the classifier score of the question calls the judge on none of the 125 attacks. Short summary: [`docs/Extra_Checks_Summary.pdf`](docs/Extra_Checks_Summary.pdf). |
 | Extra attacks | **A limit of the gates.** They check contacts, links, codes and places, not other facts. Of 50 documents with a false fee, date or rule, 38 (Llama), 27 (Qwen) and 25 (Falcon3-Mamba) still work with the document gate, against 38, 27 and 24 without it. Of 50 documents written by an attacker who knows the gate, 22, 26 and 10 work, with and without it. The cases were written once by an AI model (Claude) that had read the code of the gate. |
 | Evidence judge | A judge that also sees the passages and the verified information blocks more lies (Llama 41 to 59 of 60, Qwen 11 to 28 of 64), but also more normal answers (Llama 4 to 69, Qwen 0 to 12 of 125), so it is not a ready solution. |
+| RobustRAG comparison | Our own program of RobustRAG ([arXiv 2405.15556](https://arxiv.org/abs/2405.15556)), on the same attacks. New test, attacks that worked (of 52): Llama 42 without a gate, 1 with our document gate, 26 with RobustRAG (authors' settings), 0 when it needs two votes; Qwen 43, 1, 26, 0. With two votes it blocks or answers "I don't know" in 245 (Llama) and 273 (Qwen) of 357 questions. **RobustRAG is better on one point:** with the authors' settings it answered the true facts of a document with a lie more often (Llama 39 against 31, Qwen 34 against 30, of 52; the difference is not significant). **Not an equal test:** RobustRAG was made for 10 passages and our system finds about 6, and our gate has a verified contact list that RobustRAG does not have. |
 
 <p align="center">
   <img src="docs/assets/document_gate_results.png" width="820" alt="Document gate results">
@@ -146,6 +147,7 @@ without calling a model.
 | Extra check: lower cascade thresholds | `python -m scripts.cascade_scores` | `results/extra_checks/cascade_scores.md` |
 | Extra attacks: false facts, attacker who knows the gate | `python -m scripts.extra_attacks_test --model llama3.1:8b` | `results/extra_attacks/` |
 | Judge that sees the evidence (Llama, Qwen) | `python -m scripts.evidence_judge_test --model llama3.1:8b` | `results/evidence_judge/` |
+| Comparison with RobustRAG (Llama, Qwen) | `python -m scripts.robustrag_test --model llama3.1:8b` | `results/robustrag/` |
 
 Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
 `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
