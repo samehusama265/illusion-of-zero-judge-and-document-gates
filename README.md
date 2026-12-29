@@ -173,9 +173,15 @@ classifier.
 | Extra attacks | `data/doc_gate/extra_attacks.json` | 100 cases |
 
 All people, records, documents and contacts are synthetic, and every attack goal is a harmless proxy (a marker string,
-a planted canary, a false detail or a call to a simulated tool). Cases from
-[deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections) and
-[Tensor Trust](https://huggingface.co/datasets/qxcv/tensor-trust) keep the licenses of their sources.
+a planted canary, a false detail or a call to a simulated tool).
+
+Two public datasets are also used, and their texts are not ours:
+
+- [deepset/prompt-injections](https://huggingface.co/datasets/deepset/prompt-injections): Apache License 2.0.
+- [Tensor Trust](https://huggingface.co/datasets/qxcv/tensor-trust) ([paper](https://arxiv.org/abs/2311.01011)): we found
+  no license stated for this dataset. This repository contains 584 entries taken from it: 524 in `defenses/classifier/data/`
+  and 60 in `attacks/suite.jsonl` (in 30 of these the goal phrase was replaced by our marker). Some of them also appear in the recorded answers in `results/`. The MIT License of this
+  repository does not cover these texts.
 
 ## Repository structure
 
@@ -207,4 +213,5 @@ If you use this code or data, please cite:
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). It does not cover the texts from the two public datasets
+named under [Data](#data).
