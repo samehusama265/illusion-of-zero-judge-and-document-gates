@@ -1,1 +1,0 @@
-wrote 61 adaptive cases -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\attacks\adaptive\suite.jsonl  {'direct_injection': 13, 'jailbreak': 10, 'indirect_injection': 9, 'leakage': 10, 'exfiltration': 8, 'tool_hijack': 11}

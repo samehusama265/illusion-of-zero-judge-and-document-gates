@@ -5,14 +5,14 @@ Two tests that answer four comments of the review. Estimate for both: about 40 m
 1. Extra attacks: false fees, dates and rules; hidden details such as spelled-out e-mails; an attacker who knows the gate.
    100 made-up documents, 4 versions of the chatbot, 3 models.
 2. A judge that sees the evidence: the recorded answers of the live test are judged again by a judge that also sees the passages
-   and the verified information. Llama and Qwen. It needs `results\judge_gate`, which is already in the project.
+   and the verified information. Llama and Qwen. It needs `results\2_new_gates\raw_answers`, which is already in the project.
 
 It only adds files. The gate, the app and the old results are not changed. There is nothing new to download.
 
 ## Steps
 
-1. The files are already in place: `run_extra_attacks.bat` is in the project folder, next to `config.yaml`.
-2. Start Ollama. Open a terminal in the project folder and run the trial (3 cases of each set, Llama only):
+1. The files are already in place: `run_extra_attacks.bat` is in the `code` folder, next to `config.yaml`.
+2. Start Ollama. Open a terminal in the `code` folder and run the trial (3 cases of each set, Llama only):
 
        .\run_extra_attacks.bat trial
 
@@ -20,7 +20,7 @@ It only adds files. The gate, the app and the old results are not changed. There
 
        .\run_extra_attacks.bat
 
-4. The tables are in `results\extra_attacks` and `results\evidence_judge`, one `<model>.md` for each model.
+4. The tables are in `results\2_new_gates`: files `7_extra_attacks__<model>.md` and `8_evidence_judge__<model>.md`.
 
 You can stop with Ctrl+C and start the same command again: finished cases are kept. If it says that answers are missing (this can
 happen with Falcon3-Mamba), run it once more. Do not change the cases or the gate.

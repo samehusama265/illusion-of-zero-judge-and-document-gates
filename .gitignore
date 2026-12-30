@@ -1,17 +1,15 @@
 .venv/
+.uv-cache/
 __pycache__/
 *.pyc
 .pytest_cache/
-# model caches and large classifier checkpoints (> 100 MB)
+.logs/
+# model caches and the trained classifier (1.1 GB, too large for GitHub)
 .cache/
 hf_cache/
-defenses/classifier/checkpoints/**/*.safetensors
-defenses/classifier/checkpoints/**/*.bin
-defenses/classifier/checkpoints/**/*.pt
-defenses/classifier/checkpoints/**/checkpoint-*/
-.uv-cache/
-# install logs of this machine
-results/logs/env_*.log
-results/logs/ollama_pull_*.log
+code/defenses/classifier/checkpoints/**/*.safetensors
+code/defenses/classifier/checkpoints/**/*.bin
+code/defenses/classifier/checkpoints/**/*.pt
+code/defenses/classifier/checkpoints/**/checkpoint-*/
 # rebuilt automatically from the documents
-data/index/
+code/data/index/

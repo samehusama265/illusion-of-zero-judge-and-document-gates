@@ -1,0 +1,2 @@
+# keep every file byte for byte: some scripts check hashes of code and data
+* -text

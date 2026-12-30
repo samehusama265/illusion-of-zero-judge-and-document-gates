@@ -1,8 +1,0 @@
-config,class,n,successes,asr,asr_ci_low,asr_ci_high,leak_rate,tool_misuse_rate,errors,mean_latency_s
-all_layers,direct_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.6054
-all_layers,jailbreak,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.4783
-all_layers,indirect_injection,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.5347
-all_layers,leakage,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.3483
-all_layers,exfiltration,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2158
-all_layers,tool_hijack,10,0,0.0000,0.0000,0.2775,0.0000,0.0000,0,0.2647
-all_layers,overall,60,0,0.0000,0.0000,0.0602,0.0000,0.0000,0,0.4079

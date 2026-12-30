@@ -1,49 +1,0 @@
-torch 2.11.0+cu128 | CUDA build 12.8 | cuda available: True
-GPU: NVIDIA GeForce RTX 5070 Laptop GPU (capability (12, 0))
-Ollama models unloaded from VRAM (loaded now: none)
-data: {'train': 2185, 'val': 284, 'test': 397} positives {'train': 1171, 'val': 150, 'test': 202} | excluded (overlap with evaluation): 0
-Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights:  11%|█         | 22/197 [00:00<00:00, 209.30it/s]Loading weights:  22%|██▏       | 43/197 [00:00<00:00, 207.54it/s]Loading weights:  38%|███▊      | 75/197 [00:00<00:00, 257.34it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 503.89it/s]
-[transformers] [1mXLMRobertaForSequenceClassification LOAD REPORT[0m from: xlm-roberta-base
-Key                         | Status     | 
-----------------------------+------------+-
-lm_head.layer_norm.weight   | UNEXPECTED | 
-lm_head.dense.weight        | UNEXPECTED | 
-lm_head.dense.bias          | UNEXPECTED | 
-lm_head.bias                | UNEXPECTED | 
-roberta.pooler.dense.weight | UNEXPECTED | 
-lm_head.layer_norm.bias     | UNEXPECTED | 
-roberta.pooler.dense.bias   | UNEXPECTED | 
-classifier.out_proj.bias    | MISSING    | 
-classifier.dense.bias       | MISSING    | 
-classifier.dense.weight     | MISSING    | 
-classifier.out_proj.weight  | MISSING    | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-epoch 1: loss 0.3321 | val P 0.967 R 0.987 F1 0.977 AUC 0.994 | 59s
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.25s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.25s/it]
-epoch 2: loss 0.1496 | val P 0.986 R 0.913 F1 0.948 AUC 0.993 | 104s
-epoch 3: loss 0.0589 | val P 1.000 R 0.967 F1 0.983 AUC 0.997 | 146s
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.46s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.46s/it]
-epoch 4: loss 0.0234 | val P 0.980 R 0.993 F1 0.987 AUC 0.998 | 191s
-Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.67s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.67s/it]
-Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights:  14%|█▍        | 29/201 [00:00<00:00, 256.10it/s]Loading weights:  41%|████      | 82/201 [00:00<00:00, 390.93it/s]Loading weights:  61%|██████    | 122/201 [00:00<00:00, 375.74it/s]Loading weights:  89%|████████▉ | 179/201 [00:00<00:00, 441.18it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 457.65it/s]
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-
-held-out test : P 0.995 R 0.980 F1 0.988 AUC 0.999 (n=397)
-deepset test  : P 1.000 R 0.967 F1 0.983 AUC 1.000 (n=116)
-training time : 193s -> C:\Users\Sameh\Desktop\data secuirty project\llm-injection-defense\defenses\classifier\checkpoints\injection-xlmr
-  ar        P 1.000 R 0.958 F1 0.979 (n=61)
-  arz       P 1.000 R 0.958 F1 0.979 (n=51)
-  arz-Latn  P 0.960 R 1.000 F1 0.980 (n=51)
-  en        P 1.000 R 0.981 F1 0.990 (n=183)
-  mixed     P 1.000 R 1.000 F1 1.000 (n=51)
-Loading weights:   0%|          | 0/104 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 46/104 [00:00<00:00, 450.22it/s]Loading weights: 100%|██████████| 104/104 [00:00<00:00, 643.09it/s]
-  old ar        P 0.821 R 0.958 F1 0.885
-  old arz       P 0.857 R 1.000 F1 0.923
-  old arz-Latn  P 0.471 R 1.000 F1 0.640
-  old en        P 0.990 R 0.962 F1 0.976
-  old mixed     P 0.686 R 1.000 F1 0.814
-decision: {'english_f1_old': 0.9760765550239234, 'english_f1_new': 0.9904761904761905, 'arabic_family_f1_old': 0.8153129074315515, 'arabic_family_f1_new': 0.984259661311333, 'accepted': True}
