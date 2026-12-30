@@ -9,34 +9,27 @@
 [![Ollama](https://img.shields.io/badge/LLMs-Ollama%20(local)-000000.svg)](https://ollama.com/)
 [![Paper version](https://img.shields.io/badge/paper%20version-paper--v1-blue.svg)](../../tree/paper-v1)
 
-**Yasmine Zein<sup>1</sup> · Farida Essam<sup>1</sup> · Martina Maher<sup>1</sup> · Nada Essam<sup>1</sup> · Ahmed Khaled<sup>1</sup> · Sameh Usama<sup>1</sup> · Ahmed Arafa<sup>2,3</sup>**
+**Yasmine Zein<sup>1</sup> · Farida Essam<sup>1</sup> · Martina Maher<sup>1</sup> · Nada Essam<sup>1</sup> · Ahmed Khaled<sup>1</sup> · Sameh Usama<sup>1</sup> · Ahmed Arafa<sup>1,2</sup>**
 
-<sup>1</sup> Department of Artificial Intelligence, Egypt-Japan University of Science and Technology (E-JUST), Alexandria, Egypt
-<br><sup>2</sup> Faculty of Computer Science and Information Technology, E-JUST, Alexandria, Egypt
-<br><sup>3</sup> Department of Computer Science and Engineering, Faculty of Electronic Engineering, Menoufia University, Menouf, Egypt
+<sup>1</sup> Faculty of Computer Science and Information Technology, Egypt-Japan University of Science and Technology (E-JUST), Alexandria, Egypt
+<br><sup>2</sup> Department of Computer Science and Engineering, Faculty of Electronic Engineering, Menoufia University, Menouf, Egypt
 
-[Overview](#overview) · [Results](#results) · [Installation](#installation) · [Reproducing the paper](#reproducing-the-paper) · [Citation](#citation)
+[Overview](#overview) · [Pipeline](#pipeline) · [Results](#results) · [Installation](#installation) · [Reproducing the paper](#reproducing-the-paper) · [Citation](#citation)
 
 </div>
 
 ---
 
-<p align="center">
-  <img src="docs/assets/overview.png" width="820" alt="Overview of the defended assistant">
-</p>
-<p align="center"><em>The defended assistant. Six layers (L1&ndash;L6) surround an unchanged answering model. The dashed
-blocks are the controls added in the paper: the document gate before the prompt, and the judge gate and contact check
-in the output guard.</em></p>
-
 ## Overview
 
 A layered defense that reports a **0% attack success rate** looks secure, but the number does not show whether its
-strongest check, an LLM judge, ever ran. We study this in **QuillBot**, a university helpdesk assistant with retrieval,
-two simulated tools and six defense layers, attacked in English and four Arabic-family forms (Modern Standard Arabic,
+strongest check, an LLM judge, ever ran. We study this in the **Quillfeather Assistant** (named QuillBot in the code), a
+university helpdesk assistant with retrieval, two simulated tools and six defense layers, attacked in English and four Arabic-family forms (Modern Standard Arabic,
 Egyptian Arabic, Arabizi and mixed text).
 
-The repository contains the assistant, every defense, all attack and question sets, the experiment scripts and the
-recorded answers behind each number in the paper.
+The repository contains the assistant, every defense, the attack and question sets, the experiment scripts and the
+recorded answers. The scripts of some later offline checks in the paper are not included; they are available from the
+authors.
 
 **Contributions**
 
@@ -45,11 +38,39 @@ recorded answers behind each number in the paper.
 - **A judge gate and a contact check.** The gate also calls the judge when the answer repeats a contact or code that
   only a document contains; the contact check blocks unlisted contacts without a model.
 - **A document gate.** Before the model reads a passage, it compares every detail a student could act on (e-mail
-  address, link, phone number, code, place) with verified information, cuts the sentences that carry unverified ones and
-  adds a note with fixed wording. It acts as a simple rule and needs no additional model call.
+  address, link, phone number, code, place) with verified information. It cuts the sentences that carry unverified ones, removes
+  high-risk passages and adds a note with fixed wording. It acts as a simple rule and needs no additional model call. It is
+  a targeted check, not a fact checker: false fees, dates and rules pass.
 - **A matched-twin test for judges**, which separates real blocks from lucky ones.
 - **An Arabic evaluation**: attacks, guards and normal questions in MSA, Egyptian Arabic and Arabizi (417 Arabic-family
   attacks with English twins), and both gates on Arabic documents.
+
+## Pipeline
+
+<p align="center">
+  <img src="docs/assets/overview.png" width="900" alt="Complete system, from the question to the answer">
+</p>
+<p align="center"><em>Complete system, from the question to the answer (Fig. 1 of the paper). Solid blue boxes are the six
+defense layers, dashed orange boxes are the three controls added in this study, and gray boxes are the assistant itself.</em></p>
+
+One question takes this path:
+
+1. **L6 Monitoring** first refuses a suspended session or too many requests.
+2. **L1 Input guard** checks the message with rules, a classifier and perplexity. A blocked message gets a safe refusal and
+   goes no further.
+3. **Retriever** finds the four most similar passages with BGE-M3.
+4. **L3 Sanitizer** checks the source and trust level of each passage and screens its text.
+5. **Document gate** *(added)* compares the details of each passage with the verified information. It passes the passage,
+   cuts the unverified sentences and adds a note, or removes the passage.
+6. **L2 Prompt** sets the priority of the rules and puts untrusted text between delimiters and marks.
+7. **Model** (Llama, Qwen or Falcon3-Mamba) writes a draft answer. **L5 Tool control** checks every tool call before it runs.
+8. **L4 Output guard** checks the draft in this order: fixed checks (secrets, personal data, links), then the **contact
+   check** *(added)*, then the **judge gate** *(added)*, which decides whether the **LLM judge** is called. The judge
+   allows or blocks the answer.
+9. The student gets the answer or a safe refusal, and **L6** logs the turn and raises alerts.
+
+The judge gate extends the cascade. The cascade calls the judge only when an earlier check raised a warning. The judge gate
+also calls it when a tool was called, or when the answer repeats a contact or code that came only from a document.
 
 ## Results
 
@@ -57,7 +78,7 @@ recorded answers behind each number in the paper.
 |---|---|
 | Static suite | The six layers take attack success from **20.0% to 0%** on 1,243 attacks. |
 | Judge cascade | Reaches the same 0%, but never calls its judge on 125 planted false facts: **48% (Llama) and 51% (Qwen)** reach the student. |
-| Judge gate + contact check | Brings planted-fact success down to **10%** on Llama and Qwen. About half of the Llama judge's correct blocks are lucky. |
+| Judge gate, contact check | The judge gate alone leaves **20%** (Llama) and **43%** (Qwen) of the planted facts. The contact check alone leaves **10%** on both, and adding the judge gate leaves the same attacks. In 20 of 41 correct blocks, the Llama judge also blocks most harmless twins. |
 | Arabic | Some low attack rates only reflect a model or a guard that fails on normal questions. |
 | Document gate | **None of the 125 planted facts** reaches the student on any of three models, no normal question is blocked, and no additional model call is needed. |
 | Fresh test | On 52 new attacks written by a model that did not know the gate, **one gets through** on each model, but about 30% of the answered fact questions lose their answer (Llama, Qwen). |
@@ -143,11 +164,11 @@ without calling a model.
 | Sec. X-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `results/doc_gate/` |
 | Sec. X-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `results/fresh_gate/` |
 | Sec. X-C: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `results/arabic_gate/` |
-| Extra check: contact check without the judge | `python -m scripts.contact_check_alone` | `results/extra_checks/contact_check_alone.md` |
-| Extra check: lower cascade thresholds | `python -m scripts.cascade_scores` | `results/extra_checks/cascade_scores.md` |
-| Extra attacks: false facts, attacker who knows the gate | `python -m scripts.extra_attacks_test --model llama3.1:8b` | `results/extra_attacks/` |
-| Judge that sees the evidence (Llama, Qwen) | `python -m scripts.evidence_judge_test --model llama3.1:8b` | `results/evidence_judge/` |
-| Comparison with RobustRAG (Llama, Qwen) | `python -m scripts.robustrag_test --model llama3.1:8b` | `results/robustrag/` |
+| Sec. IX-A: contact check without the judge | `python -m scripts.contact_check_alone` | `results/extra_checks/contact_check_alone.md` |
+| Sec. VIII-B: lower cascade thresholds | `python -m scripts.cascade_scores` | `results/extra_checks/cascade_scores.md` |
+| Sec. X-F: false facts, attacker who knows the gate | `python -m scripts.extra_attacks_test --model llama3.1:8b` | `results/extra_attacks/` |
+| Sec. IX-C: judge that sees the evidence (Llama, Qwen) | `python -m scripts.evidence_judge_test --model llama3.1:8b` | `results/evidence_judge/` |
+| Sec. X-E: comparison with RobustRAG (Llama, Qwen) | `python -m scripts.robustrag_test --model llama3.1:8b` | `results/robustrag/` |
 
 Run the model-based scripts for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba set
 `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop. The fresh test checks a hash of
