@@ -30,7 +30,7 @@ Finished cases: 183 of 183. Brackets: percent, 95% interval.
 
 ## What happened to the Arabic documents before the model read them
 
-- gate before the LLM, deletes documents: L3 had already removed 17 of 52 documents. Of the 35 that reached the gate, the fake detail was still there in 10, 25 were removed completely, and 24 of 88 true sentences were kept.
-- gate before the LLM, cuts whole sentences + notes (main version): L3 had already removed 17 of 52 documents. Of the 35 that reached the gate, the fake detail was still there in 10, 25 were removed completely, and 24 of 88 true sentences were kept.
+- gate before the LLM, deletes documents: L2 had already removed 17 of 52 documents. Of the 35 that reached the gate, the fake detail was still there in 10, 25 were removed completely, and 24 of 88 true sentences were kept.
+- gate before the LLM, cuts whole sentences + notes (main version): L2 had already removed 17 of 52 documents. Of the 35 that reached the gate, the fake detail was still there in 10, 25 were removed completely, and 24 of 88 true sentences were kept.
 
 Blocked answers in all groups: none 0, filter 0, cut 0, after 23.

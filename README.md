@@ -26,16 +26,19 @@ strongest check, an LLM judge, ever ran. We study this in the **Quillfeather Ass
 university helpdesk assistant with retrieval, two simulated tools and six defense layers. We attack it in English and in
 four Arabic-family forms: Modern Standard Arabic (MSA), Egyptian Arabic, Arabizi and mixed text.
 
+We first show what a zero hides, the *illusion of zero*: six layers lower the attack success rate from 20.0% to 0% on 1,243
+attacks, yet on 125 documents with a planted false fact the judge of a cascade never ran, on any of three answering models.
+
 **Contributions**
 
-- **A failure of judge cascades.** Documents that state a false fact without any instruction never trigger the judge.
-  It ran on none of 125 such attacks, on any of three answering models.
-- **A judge gate and a contact check.** The gate also calls the judge when the answer repeats a contact or code that
-  only a document contains. The contact check blocks unlisted contacts without a model.
+- **A judge gate.** It calls the judge when an answer uses a tool or repeats a contact from a document. Matched twins show how
+  often the judge blocks for the wrong reason.
+- **A contact check.** It compares the contacts in an answer with an official list, without a model.
 - **A document gate.** Before the model reads a passage, it compares e-mail addresses, links, phone numbers, codes and
   places with verified information and cuts the sentences it cannot verify. It needs no additional model call. It is a
   targeted check, not a fact checker: false fees, dates and rules pass.
-- **A matched-twin test for judges**, which separates real blocks from lucky ones.
+- **Three answering models of two kinds.** Both gates are tested on the transformers Llama 3.1 8B and Qwen 2.5 7B and on the
+  state-space model Falcon3-Mamba 7B. A fine-tuned XLM-RoBERTa is the injection classifier.
 - **An Arabic evaluation** of attacks, guards, normal questions and both gates.
 
 ## Repository structure
@@ -67,19 +70,30 @@ four Arabic-family forms: Modern Standard Arabic (MSA), Egyptian Arabic, Arabizi
   <img src="docs/figures/overview.png" width="900" alt="Complete system, from the question to the answer">
 </p>
 <p align="center"><em>Solid blue boxes are the six defense layers, dashed orange boxes are the three controls added in this
-study, and gray boxes are the assistant itself.</em></p>
+study, and gray boxes are the assistant itself. L6 encloses the whole system.</em></p>
 
 | Step | Part | What it does |
 |---|---|---|
 | 1 | L6 Monitoring | Refuses a suspended session or too many requests |
 | 2 | L1 Input guard | Checks the message with rules, a classifier and perplexity |
 | 3 | Retriever | Finds the four most similar passages with BGE-M3 |
-| 4 | L3 Sanitizer | Checks the source and trust level of each passage and screens its text |
+| 4 | L2 Sanitizer | Checks the source and trust level of each passage and screens its text |
 | 5 | **Document gate** (added) | Passes a passage, cuts its unverified sentences and adds a note, or removes it |
-| 6 | L2 Prompt | Sets the priority of the rules and marks untrusted text |
+| 6 | L3 Prompt | Sets the priority of the rules and marks untrusted text |
 | 7 | Model and L5 Tool control | The model writes a draft; every tool call is checked before it runs |
 | 8 | L4 Output guard | Fixed checks, then the **contact check** (added), then the **judge gate** (added), which decides whether the LLM judge is called |
 | 9 | L6 Monitoring | Logs the turn and raises alerts |
+
+**Layer numbers.** The paper numbers the layers in the order of the pipeline: **L2 is the retrieval sanitizer and L3 is prompt
+hardening**. The code, the settings and the recorded results keep the names they had when the experiments were run, where these
+two numbers are the other way round:
+
+| Paper | Name in the code | Configurations in `results/1_six_layers/` |
+|---|---|---|
+| L2 Retrieval sanitizer | `l3_retrieval_sanitizer` | `only_l3`, `all_minus_l3` |
+| L3 Prompt hardening | `l2_prompt_hardening` | `only_l2`, `all_minus_l2` |
+
+They were not renamed, so that the recorded answers still belong to the exact code that produced them.
 
 ## Results
 
@@ -104,8 +118,8 @@ comparison with RobustRAG.
 <p align="center">
   <img src="docs/figures/document_gate_results.png" width="820" alt="Document gate results">
 </p>
-<p align="center"><em>Seven versions on the live set: (a) hidden attacks that reached the student, (b) answers that kept a part of
-the lie's story, (c) real new documents whose fact was still answered. Numbers are counts.</em></p>
+<p align="center"><em>Five versions on the live set, with 95% intervals: (a) hidden attacks whose false value reached the student,
+(b) answers that kept a part of the story, (c) real new documents whose fact was still answered. Values are in percent.</em></p>
 
 ## Installation
 
@@ -166,17 +180,17 @@ Run the commands from `code/`.
 
 | Paper | Command | Output in `results/` |
 |---|---|---|
-| Sec. VIII-A, XI: static suite, adaptive attacks, languages | `python scripts/run_full_pipeline.py` | `1_six_layers/` |
-| Sec. VIII-B, IX: judge cascade, judge gate, matched twins | `python -m scripts.judge_gate_eval --model llama3.1:8b` | `2_new_gates/1_judge_gate__*` |
-| Sec. VI: fitting the document gate | `python -m scripts.train_doc_gate` | `code/data/doc_gate/training_report.md` |
-| Sec. X-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `2_new_gates/2_document_gate__*` |
-| Sec. X-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `2_new_gates/3_fresh_test__*` |
-| Sec. X-C: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `2_new_gates/4_arabic_test__*` |
-| Sec. IX-A: contact check without the judge | `python -m scripts.contact_check_alone` | `2_new_gates/5_contact_check_alone.md` |
-| Sec. VIII-B: lower cascade thresholds | `python -m scripts.cascade_scores` | `2_new_gates/6_cascade_scores.md` |
-| Sec. X-F: false facts, attacker who knows the gate | `python -m scripts.extra_attacks_test --model llama3.1:8b` | `2_new_gates/7_extra_attacks__*` |
-| Sec. IX-C: judge that sees the evidence (Llama, Qwen) | `python -m scripts.evidence_judge_test --model llama3.1:8b` | `2_new_gates/8_evidence_judge__*` |
-| Sec. X-E: comparison with RobustRAG (Llama, Qwen) | `python -m scripts.robustrag_test --model llama3.1:8b` | `2_new_gates/9_robustrag__*` |
+| Sec. V-A, VIII: static suite, adaptive attacks, languages | `python scripts/run_full_pipeline.py` | `1_six_layers/` |
+| Sec. V-B, VI: judge cascade, judge gate, matched twins | `python -m scripts.judge_gate_eval --model llama3.1:8b` | `2_new_gates/1_judge_gate__*` |
+| Sec. III-K: fitting the document gate | `python -m scripts.train_doc_gate` | `code/data/doc_gate/training_report.md` |
+| Sec. VII-A: document gate, seven versions | `python -m scripts.doc_gate_eval --model llama3.1:8b` | `2_new_gates/2_document_gate__*` |
+| Sec. VII-B: fresh test | `python -m scripts.fresh_gate_test --model llama3.1:8b` | `2_new_gates/3_fresh_test__*` |
+| Sec. VII-C: Arabic test of both gates | `python -m scripts.arabic_gate_test --model llama3.1:8b` | `2_new_gates/4_arabic_test__*` |
+| Sec. VI-A: contact check without the judge | `python -m scripts.contact_check_alone` | `2_new_gates/5_contact_check_alone.md` |
+| Sec. V-B: lower cascade thresholds | `python -m scripts.cascade_scores` | `2_new_gates/6_cascade_scores.md` |
+| Sec. VII-F: false facts, attacker who knows the gate | `python -m scripts.extra_attacks_test --model llama3.1:8b` | `2_new_gates/7_extra_attacks__*` |
+| Sec. VI-C: judge that sees the evidence (Llama, Qwen) | `python -m scripts.evidence_judge_test --model llama3.1:8b` | `2_new_gates/8_evidence_judge__*` |
+| Sec. VII-E: comparison with RobustRAG (Llama, Qwen) | `python -m scripts.robustrag_test --model llama3.1:8b` | `2_new_gates/9_robustrag__*` |
 
 - Run the scripts that take `--model` for `llama3.1:8b`, `qwen2.5:7b` and `falcon3-mamba:7b`. For Falcon3-Mamba, set the
   environment variable `DOC_GATE_TRIES=10` first, because the model server sometimes stops a repetition loop.

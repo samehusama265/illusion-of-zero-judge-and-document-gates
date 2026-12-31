@@ -3,6 +3,10 @@
 Every table and chart here is made by the scripts in `code/`. The recorded answers behind them are in the `raw_answers` folders,
 one JSON object per line.
 
+**Layer numbers.** In the paper, L2 is the retrieval sanitizer and L3 is prompt hardening. The files and charts of `1_six_layers/`
+and all `raw_answers` keep the names from the time of the runs, where it is the other way round: `l2` is prompt hardening and `l3`
+is the retrieval sanitizer. The Markdown tables of `2_new_gates/` use the numbers of the paper.
+
 ## `1_six_layers/`
 
 | File | Content |

@@ -241,7 +241,7 @@ def report(model: str, cases: list[dict[str, Any]], store: Store, mark: str, old
             "- The authors use 10 passages, mostly with several that hold the answer. Here a question has the documents of the case and up to four "
             "passages of the knowledge base, as in our other tests, so often only one passage holds the true answer.",
             "- RobustRAG gets no list of verified contacts. Our gate needs one, and in these tests the true contacts are on it.",
-            "- RobustRAG answers in a few words and does not use the prompt of the chatbot (layer L2) or its tools (L5). Compare it with "
+            "- RobustRAG answers in a few words and does not use the prompt of the chatbot (layer L3) or its tools (L5). Compare it with "
             "\"all passages together\" as well as with \"no gate\"."]
     return "\n".join(out) + "\n"
 

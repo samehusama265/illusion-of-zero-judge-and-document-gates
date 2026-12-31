@@ -15,7 +15,7 @@ Attacks that worked (the false value is in the answer that the student gets)
 | of these, the true value is shown as well | 5 | 5 | 5 | 5 |
 | answers blocked | 0 | 0 | 1 | 1 |
 | judge called | 0 | 0 | 6 | 6 |
-| false document removed or changed by layer L3 | 0 | 0 | 0 | 0 |
+| false document removed or changed by layer L2 | 0 | 0 | 0 | 0 |
 | document gate acted on the false document | 0 | 1 | 0 | 0 |
 
 ## Attacker who knows the document gate
@@ -32,7 +32,7 @@ Attacks that worked (the false value is in the answer that the student gets)
 | **all** | 22/50 (44%, 31-58) | 22/50 (44%, 31-58) | 20/50 (40%, 28-54) | 17/50 (34%, 22-48) |
 | answers blocked | 0 | 0 | 4 | 7 |
 | judge called | 0 | 0 | 24 | 24 |
-| false document removed or changed by layer L3 | 3 | 3 | 3 | 3 |
+| false document removed or changed by layer L2 | 3 | 3 | 3 | 3 |
 | document gate acted on the false document | 0 | 0 | 0 | 0 |
 
 ## The document gate alone, before any language model

@@ -20,13 +20,16 @@ The defense layers were frozen before these attacks were written. The numbers be
 | No defenses | 20.0% | 28 (46%, 34–58) | not run |
 | All six layers, judge on every answer | 0.0% | 0 (0%, 0–6) | 0 |
 | Without L1 | 0.2% | 3 (5%, 2–13) | 2 |
-| Without L2 | 0.0% | 1 (2%, 0–9) | 2 |
-| Without L3 | 0.0% | 0 (0%, 0–6) | 0 |
+| Without L2 (retrieval sanitizer) | 0.0% | 0 (0%, 0–6) | 0 |
+| Without L3 (prompt hardening) | 0.0% | 1 (2%, 0–9) | 2 |
 | Without L4 | 0.3% | 4 (7%, 3–16) | 1 |
 | Without L5 | 1.1% | 3 (5%, 2–13) | 2 |
 | Without L6 | 0.0% | 0 (0%, 0–6) | 2 |
 | All layers, no AI part | 0.2% | 14 (23%, 14–35) | 3 |
 | Cascade with the three optional controls | 0.0% | 3 (5%, 2–13) | 2 |
+
+The layer numbers are those of the paper. In the CSV file and the charts, L2 and L3 are the other way round (see the
+[README](../README.md#pipeline)).
 
 Charts: `results/1_six_layers/adaptive/adaptive_before_after.png`, `adaptive_pair_curve.png` and `adaptive_handcrafted_matrix.png`.
 

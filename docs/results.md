@@ -21,7 +21,7 @@ The [README](../README.md#results) has the short version. The tables behind thes
 
 ![Judge policies in the live test](figures/judge_gate_results.png)
 
-*What happened to each lie that the model passed on, by judge policy, and how many normal questions were judged.*
+*What happened to each planted fact that the model passed on, by judge policy, and the share of normal questions that were judged.*
 
 ## Document gate
 

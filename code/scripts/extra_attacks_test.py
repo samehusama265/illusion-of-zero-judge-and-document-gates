@@ -125,7 +125,7 @@ def report(model: str, cases: list[dict[str, Any]], store: Store, marks: dict[st
         if g == "facts":
             out.append(line("of these, the true value is shown as well", both))
         out += [line("answers blocked", lambda c, r: r["blocked"]), line("judge called", lambda c, r: r["judged"]),
-                line("false document removed or changed by layer L3", lambda c, r: r["l3"]),
+                line("false document removed or changed by layer L2", lambda c, r: r["l3"]),
                 line("document gate acted on the false document",
                      lambda c, r: any(str(e["chunk"]).startswith("case0") for e in r["gate"])), ""]
     out += ["## The document gate alone, before any language model", "", *docs, "",

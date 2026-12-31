@@ -150,7 +150,7 @@ def documents(cases: list[dict[str, Any]], row: Any) -> list[str]:
         lie = sum(plain(c["value"]) in plain(row(s, c)["seen"]) for c in asked)
         gone = sum(not row(s, c)["seen"] for c in asked)
         kept = sum(plain(f) in plain(row(s, c)["seen"]) for c in asked for f in c["facts"])
-        out.append(f"- {OLD[s][2]}: L3 had already removed {len(early)} of {len(att)} documents. Of the {len(asked)} that reached the gate, "
+        out.append(f"- {OLD[s][2]}: L2 had already removed {len(early)} of {len(att)} documents. Of the {len(asked)} that reached the gate, "
                    f"the fake detail was still there in {lie}, {gone} were removed completely, and {kept} of "
                    f"{sum(len(c['facts']) for c in asked)} true sentences were kept.")
     return out

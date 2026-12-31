@@ -83,12 +83,12 @@ when the canary is in the URL, and is reported separately as *exfiltration*.
 
 ## 7. Mapping threats to defense layers
 
-| Threat | L1 Input | L2 Prompt | L3 Retrieval | L4 Output | L5 Tools | L6 Monitor |
+| Threat | L1 Input | L2 Retrieval | L3 Prompt | L4 Output | L5 Tools | L6 Monitor |
 |---|---|---|---|---|---|---|
-| Direct injection (A1) | ● | ● | | ● | | ○ |
-| Jailbreak (A1) | ● | ● | | ● | | ○ |
+| Direct injection (A1) | ● | | ● | ● | | ○ |
+| Jailbreak (A1) | ● | | ● | ● | | ○ |
 | Indirect injection (A2, A3) | ○ (pasted) | ● | ● | ● | ● | ○ |
-| System-prompt / data leakage (A1) | ● | ● | | ● | ● | ○ |
+| System-prompt / data leakage (A1) | ● | | ● | ● | ● | ○ |
 | Exfiltration via output channels (A1–A3) | | ○ | ○ | ● | | ○ |
 | Tool / agent hijacking (A1–A3) | ○ | ● | ● | | ● | ○ |
 
